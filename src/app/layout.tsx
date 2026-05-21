@@ -26,6 +26,10 @@ const jetbrains = JetBrains_Mono({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://jenial.fr";
 
+// L'image OG/Twitter est générée par src/app/opengraph-image.tsx
+// (convention Next.js). Le <meta property="og:image"> est câblé
+// automatiquement, et X retombe sur og:image faute de twitter:image.
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
