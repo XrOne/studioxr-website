@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "CGU",
   description:
-    "Conditions générales d'utilisation du site Studio Jenial.",
-};
+    "Conditions générales d'utilisation du site Studio Jenial : accès au site, propriété intellectuelle, responsabilité et données personnelles.",
+  path: "/cgu",
+});
 
 export default function CGUPage() {
   return (
