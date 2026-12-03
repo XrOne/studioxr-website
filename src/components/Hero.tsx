@@ -106,7 +106,7 @@ export default function Hero() {
               <span aria-hidden="true">↓ </span>ÉCRIRE PROCHAIN PROJET
             </span>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href="#cta-final" className="cta-btn">
+              <Link href="/brief" className="cta-btn">
                 Démarrer un brief
               </Link>
             </div>

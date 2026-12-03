@@ -1,10 +1,15 @@
+import Link from "next/link";
+
 interface CTAFinalProps {
   contactEmail?: string;
+  /** URL de prise de RDV (Calendly…). Absente → lien e-mail. */
+  bookingUrl?: string;
   variant?: "light" | "dark";
 }
 
 export default function CTAFinal({
   contactEmail = "contact@jenial.fr",
+  bookingUrl,
   variant = "light",
 }: CTAFinalProps) {
   const dark = variant === "dark";
@@ -57,15 +62,43 @@ export default function CTAFinal({
             margin: "0 auto 40px",
           }}
         >
-          30 minutes pour cadrer ensemble. Sans engagement. On vous dit ce
-          qu&apos;on peut faire — et ce qu&apos;on refuse.
+          Décrivez votre projet en 2 minutes, ou réservez 30 minutes pour
+          cadrer ensemble. Sans engagement. On vous dit ce qu&apos;on peut
+          faire — et ce qu&apos;on refuse.
         </p>
-        <a
-          href={`mailto:${contactEmail}?subject=Brief%20Jenial`}
-          className="cta-btn cta-btn-lg"
+        <div
+          style={{
+            display: "flex",
+            gap: 16,
+            justifyContent: "center",
+            alignItems: "center",
+            flexWrap: "wrap",
+          }}
         >
-          Discuter avec l&apos;équipe
-        </a>
+          <Link href="/brief" className="cta-btn cta-btn-lg">
+            Envoyer mon brief
+          </Link>
+          <a
+            href={
+              bookingUrl ??
+              `mailto:${contactEmail}?subject=${encodeURIComponent("Demande de rendez-vous")}`
+            }
+            {...(bookingUrl
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            style={{
+              padding: "16px 28px",
+              border: `1px solid ${dark ? "var(--anse)" : "var(--abysse)"}`,
+              fontSize: 14,
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+              color: dark ? "var(--air)" : "var(--fg)",
+            }}
+          >
+            {bookingUrl ? "Réserver 30 min" : "Demander un appel"}
+          </a>
+        </div>
       </div>
     </section>
   );
