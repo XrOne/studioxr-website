@@ -79,3 +79,13 @@ Vercel (recommandé) : connecter le repo, ajouter les vars d'env, déployer.
 Direction artistique inspirée de Grandmur et Narrative Coders.
 Typo : Anton (display) + Inter (body) + JetBrains Mono (méta).
 Palette océan : lagon, anse, abysse, sable, corail.
+
+## Tunnel de brief (`/brief`)
+
+- Section **Process 6 étapes** sur la home (`src/components/Process.tsx`, ancre `/#process`).
+- Page **`/brief`** : formulaire minimal (type, diffusion, délai, budget, idée, contact) → `POST /api/brief`.
+- Schéma + validation partagés client/serveur : `src/lib/brief.ts`. Envoi serveur : `src/lib/brief-delivery.ts`.
+- Canaux (variables **serveur**, jamais `NEXT_PUBLIC_`) : `RESEND_API_KEY` + `BRIEF_TO_EMAIL` (+ `BRIEF_FROM_EMAIL`) et/ou `BRIEF_WEBHOOK_URL`. Retries ×2 sur 5xx/réseau.
+- `BRIEF_DRY_RUN=1` : n'envoie rien, logge seulement (auto en dev si aucun canal). En prod sans canal : erreur 502 + repli e-mail affiché, jamais de lead perdu en silence.
+- Anti-spam : honeypot + 5 envois / 10 min / IP.
+- Prise de RDV : champ `calendlyUrl` des Réglages Sanity, sinon `NEXT_PUBLIC_BOOKING_URL`, sinon lien e-mail.
