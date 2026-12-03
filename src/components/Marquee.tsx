@@ -1,5 +1,7 @@
 interface MarqueeProps {
   items?: string[];
+  /** Classe optionnelle (ex. "hero-band" pour le bandeau sous le hero). */
+  className?: string;
 }
 
 const DEFAULT_ITEMS = [
@@ -9,11 +11,12 @@ const DEFAULT_ITEMS = [
   "IA dirigée par les chefs de poste",
 ];
 
-export default function Marquee({ items = DEFAULT_ITEMS }: MarqueeProps) {
+export default function Marquee({ items = DEFAULT_ITEMS, className }: MarqueeProps) {
   // On duplique pour boucle infinie sans saut
   const doubled = [...items, ...items];
   return (
     <div
+      className={className}
       style={{
         background: "var(--abysse)",
         color: "var(--air)",

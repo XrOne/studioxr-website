@@ -1,0 +1,164 @@
+[
+  {
+    "id": "hero-v2",
+    "title": "Hero V2",
+    "src": "/films/hero-v2.mp4",
+    "poster": "/films/hero-v2.jpg"
+  },
+  {
+    "id": "declics-e205-parachute",
+    "title": "Déclics S2 · Le parachute",
+    "src": "/films/declics-e205-parachute.mp4",
+    "poster": "/films/declics-e205-parachute.jpg"
+  },
+  {
+    "id": "thriller-montage",
+    "title": "Thriller · Le couloir",
+    "src": "/films/thriller-montage.mp4",
+    "poster": "/films/thriller-montage.jpg"
+  },
+  {
+    "id": "declics-e202-cafe",
+    "title": "Déclics S2 · Dialogue au café",
+    "src": "/films/declics-e202-cafe.mp4",
+    "poster": "/films/declics-e202-cafe.jpg"
+  },
+  {
+    "id": "declics-e204-contrejour",
+    "title": "Déclics S2 · Extérieur à contre-jour",
+    "src": "/films/declics-e204-contrejour.mp4",
+    "poster": "/films/declics-e204-contrejour.jpg"
+  },
+  {
+    "id": "declics-e202",
+    "title": "Déclics S2 · Essai d’animation E202",
+    "src": "/films/declics-e202.mp4",
+    "poster": "/films/declics-e202.jpg"
+  },
+  {
+    "id": "extrait-01",
+    "title": "Fenêtre sur mer",
+    "src": "/films/extrait-01.mp4",
+    "poster": "/films/extrait-01.jpg"
+  },
+  {
+    "id": "extrait-02",
+    "title": "À l’antenne",
+    "src": "/films/extrait-02.mp4",
+    "poster": "/films/extrait-02.jpg"
+  },
+  {
+    "id": "extrait-03",
+    "title": "La vitre sous la pluie",
+    "src": "/films/extrait-03.mp4",
+    "poster": "/films/extrait-03.jpg"
+  },
+  {
+    "id": "declics-concepts",
+    "title": "Déclics S2 · Concepts de production",
+    "src": "/films/declics-concepts.mp4",
+    "poster": "/films/declics-concepts.jpg"
+  },
+  {
+    "id": "extrait-05",
+    "title": "L’atelier du robot",
+    "src": "/films/extrait-05.mp4",
+    "poster": "/films/extrait-05.jpg"
+  },
+  {
+    "id": "extrait-06",
+    "title": "Portrait en noir et blanc",
+    "src": "/films/extrait-06.mp4",
+    "poster": "/films/extrait-06.jpg"
+  },
+  {
+    "id": "extrait-07",
+    "title": "Au laboratoire",
+    "src": "/films/extrait-07.mp4",
+    "poster": "/films/extrait-07.jpg"
+  },
+  {
+    "id": "extrait-08",
+    "title": "Sous le réverbère",
+    "src": "/films/extrait-08.mp4",
+    "poster": "/films/extrait-08.jpg"
+  },
+  {
+    "id": "extrait-09",
+    "title": "La table de travail",
+    "src": "/films/extrait-09.mp4",
+    "poster": "/films/extrait-09.jpg"
+  },
+  {
+    "id": "extrait-10",
+    "title": "À l’écran",
+    "src": "/films/extrait-10.mp4",
+    "poster": "/films/extrait-10.jpg"
+  },
+  {
+    "id": "extrait-11",
+    "title": "Au-dessus de la ville",
+    "src": "/films/extrait-11.mp4",
+    "poster": "/films/extrait-11.jpg"
+  },
+  {
+    "id": "extrait-13",
+    "title": "Le coffret",
+    "src": "/films/extrait-13.mp4",
+    "poster": "/films/extrait-13.jpg"
+  },
+  {
+    "id": "extrait-14",
+    "title": "Le lac gelé",
+    "src": "/films/extrait-14.mp4",
+    "poster": "/films/extrait-14.jpg"
+  },
+  {
+    "id": "extrait-15",
+    "title": "Face au téléviseur",
+    "src": "/films/extrait-15.mp4",
+    "poster": "/films/extrait-15.jpg"
+  },
+  {
+    "id": "extrait-16",
+    "title": "Course en savane",
+    "src": "/films/extrait-16.mp4",
+    "poster": "/films/extrait-16.jpg"
+  },
+  {
+    "id": "extrait-17",
+    "title": "Le bouton rouge",
+    "src": "/films/extrait-17.mp4",
+    "poster": "/films/extrait-17.jpg"
+  },
+  {
+    "id": "extrait-18",
+    "title": "Dans la forêt",
+    "src": "/films/extrait-18.mp4",
+    "poster": "/films/extrait-18.jpg"
+  },
+  {
+    "id": "extrait-19",
+    "title": "Sur le quai",
+    "src": "/films/extrait-19.mp4",
+    "poster": "/films/extrait-19.jpg"
+  },
+  {
+    "id": "extrait-20",
+    "title": "Derrière la vitre",
+    "src": "/films/extrait-20.mp4",
+    "poster": "/films/extrait-20.jpg"
+  },
+  {
+    "id": "extrait-23",
+    "title": "Dans le conduit",
+    "src": "/films/extrait-23.mp4",
+    "poster": "/films/extrait-23.jpg"
+  },
+  {
+    "id": "extrait-24",
+    "title": "Au téléphone",
+    "src": "/films/extrait-24.mp4",
+    "poster": "/films/extrait-24.jpg"
+  }
+]
