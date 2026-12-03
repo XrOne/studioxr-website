@@ -1,22 +1,27 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/seo";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jenial.fr";
+type Entry = {
+  path: string;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+  priority: number;
+};
+
+// Pages publiques indexables. /studio et /api sont exclues (cf. robots.ts).
+const ROUTES: Entry[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/manifeste", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/mentions-legales", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/confidentialite", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/cgu", changeFrequency: "yearly", priority: 0.2 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return [
-    {
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/manifeste`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  return ROUTES.map(({ path, changeFrequency, priority }) => ({
+    url: absoluteUrl(path),
+    lastModified: now,
+    changeFrequency,
+    priority,
+  }));
 }

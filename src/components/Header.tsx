@@ -72,7 +72,7 @@ export default function Header() {
 
           <div className="hidden md:block">
             <Link
-              href="#cta-final"
+              href="/#cta-final"
               className="cta-btn"
               aria-label="Démarrer un brief de projet"
             >
@@ -148,7 +148,7 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="#cta-final"
+              href="/#cta-final"
               className="cta-btn"
               aria-label="Démarrer un brief de projet"
               onClick={() => setOpen(false)}

@@ -23,8 +23,7 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jenial.fr";
+import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/seo";
 
 // L'image OG/Twitter est générée par src/app/opengraph-image.tsx
 // (convention Next.js). Le <meta property="og:image"> est câblé
@@ -34,10 +33,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: "%s · Jenial",
-    default: "Jenial — Du script au pixel.",
+    default: DEFAULT_TITLE,
   },
-  description:
-    "Studio GenAI cinéma. Workflows IA pour la prépa, le tournage et la post-prod. Onze ans à diriger les outils. Du script au pixel, la vision reste humaine.",
+  description: DEFAULT_DESCRIPTION,
   keywords: [
     "GenAI cinéma",
     "IA cinéma",
@@ -50,24 +48,28 @@ export const metadata: Metadata = {
     "Cinemia",
     "studio audiovisuel",
   ],
-  authors: [{ name: "Jenial" }],
-  alternates: { canonical: SITE_URL },
+  authors: [{ name: SITE_NAME }],
+  // Pas de canonical global : chaque page déclare le sien (via pageMetadata),
+  // sinon toutes les pages hériteraient du canonical de l'accueil.
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: SITE_URL,
-    siteName: "Jenial",
-    title: "Jenial — Du script au pixel.",
-    description:
-      "Studio GenAI cinéma. Workflows IA pour la prépa, le tournage et la post-prod. Onze ans à diriger les outils. Du script au pixel, la vision reste humaine.",
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jenial",
-    description:
-      "Studio GenAI cinéma. Du script au pixel, la vision reste humaine.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+  formatDetection: { telephone: false },
 };
 
 export default function RootLayout({
