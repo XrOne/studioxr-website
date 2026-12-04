@@ -6,19 +6,19 @@ const stages = [
     "label": "Prépa prod",
     "href": "/parcours/prepa-prod",
     "poster": "/films/extrait-03.jpg",
-    "description": "Voir votre film avant de le tourner : storyboard, essais, budget."
+    "description": "Découpage, storyboard, animatique, images pour le financement."
   },
   {
     "label": "Tournage",
     "href": "/parcours/tournage",
     "poster": "/films/extrait-18.jpg",
-    "description": "Réussir les plans difficiles et ajouter ceux qui manquent."
+    "description": "Previz des plans à effets, plans manquants, raccords météo."
   },
   {
     "label": "Post-prod",
     "href": "/parcours/post-prod",
     "poster": "/films/extrait-14.jpg",
-    "description": "Sauver une prise, réparer le son, finir le film."
+    "description": "Récupérer un plan, sauver un dialogue, composer la musique."
   }
 ];
 

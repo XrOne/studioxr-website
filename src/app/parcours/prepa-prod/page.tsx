@@ -1,7 +1,47 @@
 import Link from "next/link";
 import Realisations from "@/components/Realisations";
+import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata = { title: "Prépa prod", alternates: { canonical: "/parcours/prepa-prod" } };
+
+const offers: Offer[] = [
+  {
+    name: "Découper et storyboarder",
+    problem: "Le scénario est prêt, mais personne ne voit encore les plans. Le tournage ne peut pas se préparer.",
+    work: "Découpage technique séquence par séquence : valeur de plan, axe, mouvement, optique. Puis une image par plan. Sur Ado, 19 pages de scénario ont donné 245 plans.",
+    deliverable: "Le découpage en tableur et le storyboard en PDF, numérotés comme votre scénario.",
+  },
+  {
+    name: "Monter une animatique",
+    problem: "Vérifier le rythme et la durée d’une séquence avant de la tourner.",
+    work: "Les plans du storyboard montés à leur durée réelle, avec voix témoin et son temporaire. Mouvements de caméra simulés si besoin.",
+    deliverable: "L’animatique en MP4, et l’EDL pour la reprendre dans votre montage.",
+  },
+  {
+    name: "Tester vos repérages",
+    problem: "Un décor trouvé, mais impossible de savoir s’il marche à l’heure, dans la lumière et la saison du scénario.",
+    work: "Essais de cadre, de lumière, d’heure et de saison sur vos photos de repérage. Premières pistes de décor à construire ou de VFX.",
+    deliverable: "Des planches par décor, avec les options à valider par la réalisation et l’image.",
+  },
+  {
+    name: "Convaincre les financeurs",
+    problem: "Un dossier CNC, un diffuseur ou un coproducteur à convaincre, avant d’avoir tourné une image.",
+    work: "Images clés, bible visuelle des personnages et des décors, teaser ou séquence test.",
+    deliverable: "Les images en haute définition, la bible en PDF, le teaser en ProRes et MP4.",
+  },
+  {
+    name: "Dépouiller et chiffrer",
+    problem: "Estimer les journées et le coût des effets dès la première version du scénario.",
+    work: "Dépouillement par séquence : rôles, décors, accessoires, figuration, effets. Hypothèses de journées et chiffrage des variantes, validés par la production.",
+    deliverable: "Le dépouillement en tableur et les éléments pour le devis prévisionnel du dossier CNC.",
+  },
+  {
+    name: "Analyser le scénario",
+    problem: "Des incohérences de continuité ou de personnages repérées trop tard, en tournage.",
+    work: "Lecture de structure et de continuité, fiches de personnages, pistes de casting à valider avec la direction de casting.",
+    deliverable: "Une note d’analyse et une bible des personnages. Le scénario peut être traité en local, sans sortir de nos machines.",
+  },
+];
 
 export default function Page() {
   return (
@@ -10,18 +50,11 @@ export default function Page() {
         <img className="phase-still" src="/films/extrait-03.jpg" alt="" /><div className="wrap">
         <p className="context">Prépa prod</p>
         <h1 tabIndex={-1}>Voir votre film avant de le tourner.</h1>
-        <p className="intro">Avec votre scénario ou vos photos de repérage, on fabrique les images qui aident à décider : storyboard, essais de décors, budget.</p>
+        <p className="intro">À partir du scénario et de vos photos de repérage : découpage, storyboard, animatique, essais de décors et dossier visuel pour le financement.</p>
         <div className="lead-links"><Link className="button" href="/#cta-final">Parler de mon projet</Link><a href="#realisations">Voir les réalisations</a></div>
       </div></header>
       <Realisations />
-      <section id="prepa-services" className="section" aria-labelledby="prepa-services-titre"><div className="wrap">
-        <div className="section-heading"><h2 id="prepa-services-titre" tabIndex={-1}>Ce qu’on prépare avec vous</h2></div>
-        <div className="grid">
-          <div className="panel"><h3>Scénario et personnages</h3><p>Analyse de structure et de continuité, bible d’univers et de personnages, fiches de rôles et préparation de pistes de casting à valider avec la direction de casting.</p></div>
-          <div className="panel"><h3>Planning et budget</h3><p>Fiches par séquence, besoins par poste, hypothèses de journées et chiffrage des variantes. Aide à la construction du devis prévisionnel pour le dossier CNC, sous validation de la production.</p></div>
-          <div className="panel"><h3>Images et storyboard</h3><p>Tests de plans sur photos de repérage, moodboards, storyboard, découpage technique à partir du scénario, animatique, teaser et séquences tests. Premières hypothèses de décor et de VFX.</p></div>
-        </div>
-      </div></section>
+      <Offers id="prepa-services" title="Ce qu’on prépare avec vous" intro="Une fiche par livrable. Vous ne prenez que ce dont la production a besoin." offers={offers} />
       <section className="section"><div className="wrap">
         <div className="section-heading"><h2>Vos documents restent confidentiels</h2><p>Selon les exigences de confidentialité, un LLM peut traiter localement le scénario et les documents de production. Les obligations de transparence applicables au contenu livré sont examinées séparément avec la production. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=fr">Règlement européen sur l’IA, article 50</a>.</p></div>
         <Link className="button secondary" href="/manifeste">Lire les engagements du studio</Link>

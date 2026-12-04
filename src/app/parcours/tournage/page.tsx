@@ -1,7 +1,47 @@
 import WeatherComparison from "@/components/WeatherComparison";
 import Link from "next/link";
+import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata = { title: "Tournage", alternates: { canonical: "/parcours/tournage" } };
+
+const offers: Offer[] = [
+  {
+    name: "Préparer un plan à effets",
+    problem: "Foule, incendie, cascade, accident ou tempête : un plan cher, qu’on ne peut tourner qu’une fois.",
+    work: "Previz animée avec la focale, la hauteur et le mouvement de caméra prévus. Test d’échelle et d’axes, liste des plaques et références à tourner.",
+    deliverable: "La previz en MP4 annotée (focale, axe, durée) et la liste des plaques pour le plateau et la supervision VFX.",
+  },
+  {
+    name: "Tester décors, costumes et maquillage",
+    problem: "Choisir entre plusieurs options sans construire, confectionner ou maquiller pour rien.",
+    work: "Essais sur vos photos de repérage et d’essayage, avec la lumière prévue par l’image.",
+    deliverable: "Des planches comparatives, une par option, pour valider avec la réalisation et les chefs de poste.",
+  },
+  {
+    name: "Fabriquer un plan manquant",
+    problem: "Au montage, il manque un insert, un plan de coupe ou un plan d’établissement, et le décor n’est plus disponible.",
+    work: "Fabrication à partir de vos rushes : mêmes accessoires, même lumière, même optique. On l’essaie monté entre ses plans voisins.",
+    deliverable: "Le plan en ProRes au format du projet. Si la scène exige un nouveau jeu ou un autre cadre, on vous conseille de retourner.",
+  },
+  {
+    name: "Raccorder météo et lumière",
+    problem: "Soleil sur un plan, pluie sur le suivant. Ou une heure de la journée qui ne raccorde pas.",
+    work: "Changement de ciel, de pluie, de neige, de saison ou d’heure, calé sur l’étalonnage de la séquence.",
+    deliverable: "Les plans raccordés, testés dans la séquence montée.",
+  },
+  {
+    name: "Étendre ou dater un décor",
+    problem: "Un décor trop petit, une rue moderne dans un film d’époque.",
+    work: "Extension de décor, retrait des éléments modernes, reconstitution d’après vos documents d’archives.",
+    deliverable: "Les plans traités, avec les mattes sur demande.",
+  },
+  {
+    name: "Apprendre le style du film",
+    problem: "Les images générées doivent avoir le grain, les optiques et la couleur de vos rushes.",
+    work: "Avec votre accord écrit, entraînement d’un LoRA sur une sélection de vos images, choisie avec l’image et l’étalonnage. Comparaison avec des plans de contrôle.",
+    deliverable: "Un modèle dédié au projet, utilisé seulement pour votre film, selon les conditions du contrat.",
+  },
+];
 
 export default function Page() {
   return (
@@ -9,17 +49,10 @@ export default function Page() {
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-18.jpg" alt="" /><div className="wrap">
         <p className="context">Tournage</p><h1 tabIndex={-1}>Les plans difficiles. Et ceux qui manquent.</h1>
-        <p className="intro">On prépare avec votre équipe les plans à effets. Il manque un plan au montage ? On le fabrique et on vérifie qu’il raccorde, avant de payer un nouveau tournage.</p>
+        <p className="intro">Previz des plans à effets avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.</p>
         <div className="lead-links"><Link className="button" href="/#cta-final">Faire évaluer un plan</Link><Link href="/parcours/tournage#methode">Voir la méthode de raccord</Link></div>
       </div></header>
-      <section className="section"><div className="wrap">
-        <div className="section-heading"><h2>Ce qu’on prépare avec le plateau</h2></div>
-        <div className="grid">
-          <div className="panel"><h3>Plans à effets</h3><p>Prévisualisation de foules, incendies, accidents de fiction ou changements météo. Tests d’axes et d’échelle, repérage des plaques et références utiles au compositing.</p></div>
-          <div className="panel"><h3>Décors, costumes, maquillage</h3><p>Essais de lumière, de décor et de maquillage sur les références convenues avec l’image et les postes concernés. Comparaison avant validation de plateau.</p></div>
-          <div className="panel"><h3>Plans manquants</h3><p>Plan de coupe manquant, raccord météo ou extension de décor. Essai sur les plans adjacents et diagnostic avec le montage. Le reshoot reste l’option si la prise exige un nouveau jeu ou un nouveau cadrage.</p></div>
-        </div>
-      </div></section>
+      <Offers id="interventions" title="Ce qu’on fait pour le tournage" intro="Avant le plateau pour préparer les plans difficiles. Après, pour combler ce qui manque au montage." offers={offers} />
       <section className="section"><div className="wrap">
         <div className="section-heading"><h2>Exemples</h2></div>
         <div className="examples">
@@ -46,9 +79,8 @@ export default function Page() {
           <p className="context">Méthode et provenance</p><h2 id="methode-titre" tabIndex={-1}>Vos rushes restent la référence.</h2>
           <p className="intro">L’équipe définit ce qui doit rester fidèle à la prise de vue et ce qui peut être traité. Le test se juge dans la séquence, avec les chefs de poste.</p>
         </div>
-        <div className="grid">
+        <div className="examples">
           <div className="panel"><h3>Partir de vos images</h3><p>Plans adjacents, rushes autorisés, chartes, optiques, focale, lumière, LUT de visualisation, espace couleur, étalonnage de référence et émulation pellicule. La direction photo et l’étalonnage fixent les critères d’acceptation.</p></div>
-          <div className="panel"><h3>Apprendre le style du film</h3><p>Si les tests le justifient et après autorisation écrite, nos agents préparent un jeu de références choisi avec les chefs de poste, entraînent une adaptation légère du modèle et comparent les essais à des plans de contrôle. Le LoRA est dédié au projet et son usage suit les conditions convenues avec la production.</p></div>
           <div className="panel"><h3>Valider avec vos chefs de poste</h3><p>Confrontation au rush, puis lecture en contexte de montage. On vérifie au fil des images le grain, la perspective, le mouvement, les reflets et la stabilité. Chaque poste valide sa part. La réalisation garde la décision artistique finale.</p></div>
         </div>
       </div></section>
