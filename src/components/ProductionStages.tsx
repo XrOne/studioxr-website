@@ -6,19 +6,19 @@ const stages = [
     "label": "Prépa prod",
     "href": "/parcours/prepa-prod",
     "poster": "/films/extrait-03.jpg",
-    "description": "Du scénario aux essais de mise en scène, au plan de travail et au devis."
+    "description": "Voir votre film avant de le tourner : storyboard, essais, budget."
   },
   {
     "label": "Tournage",
     "href": "/parcours/tournage",
     "poster": "/films/extrait-18.jpg",
-    "description": "Préparer les plans complexes, tester les VFX ou compléter les rushes."
+    "description": "Réussir les plans difficiles et ajouter ceux qui manquent."
   },
   {
     "label": "Post-prod",
     "href": "/parcours/post-prod",
     "poster": "/films/extrait-14.jpg",
-    "description": "Raccorder l’image, récupérer le son, doubler et composer pour le film."
+    "description": "Sauver une prise, réparer le son, finir le film."
   }
 ];
 
