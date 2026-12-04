@@ -6,9 +6,8 @@
 .production .screen-type { width:100%; padding-block:4rem 2rem; }
 .production .screen h1 { font-size:clamp(3.75rem,9vw,9rem); }
 .production .word-cycle { color:#ffac87; }
-.production .reel-tools, .production .transport, .production .reel-caption { display:flex; align-items:center; gap:1rem; }
-.production .reel-tools { justify-content:space-between; padding-block:.7rem; }
-.production .reel-caption small { color:var(--soft); font-variant-numeric:tabular-nums; }
+.production .reel-tools, .production .transport { display:flex; align-items:center; gap:1rem; }
+.production .reel-tools { justify-content:flex-end; padding-block:.7rem; }
 .production .transport { gap:.25rem; }
 .production .transport button, .production .transport a { min-height:44px; min-width:44px; padding:0 .7rem; border:1px solid var(--edge); cursor:pointer; }
 .production .reel-thumbs { position:relative; display:flex; overflow-x:auto; gap:.45rem; padding-bottom:.9rem; scrollbar-color:var(--edge) transparent; }

@@ -188,7 +188,6 @@ export default function Hero() {
         </div>
       </div>
       <div className="reel-tools container-x">
-        <div className="reel-caption"><span>{film.title}</span><small>{index + 1} / {reel.length}</small></div>
         <div className="transport">
           <button aria-label="Extrait précédent" onClick={() => select(prev(index))}>‹</button>
           {failed ? <a href={film.src}>Ouvrir l’extrait</a> :

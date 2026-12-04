@@ -6,40 +6,22 @@
     "poster": "/films/hero-v2.jpg"
   },
   {
-    "id": "declics-e205-parachute",
-    "title": "Déclics S2 · Le parachute",
-    "src": "/films/declics-e205-parachute.mp4",
-    "poster": "/films/declics-e205-parachute.jpg"
-  },
-  {
     "id": "thriller-montage",
     "title": "Thriller · Le couloir",
     "src": "/films/thriller-montage.mp4",
     "poster": "/films/thriller-montage.jpg"
   },
   {
-    "id": "declics-e202-cafe",
-    "title": "Déclics S2 · Dialogue au café",
-    "src": "/films/declics-e202-cafe.mp4",
-    "poster": "/films/declics-e202-cafe.jpg"
-  },
-  {
-    "id": "declics-e204-contrejour",
-    "title": "Déclics S2 · Extérieur à contre-jour",
-    "src": "/films/declics-e204-contrejour.mp4",
-    "poster": "/films/declics-e204-contrejour.jpg"
-  },
-  {
-    "id": "declics-e202",
-    "title": "Déclics S2 · Essai d’animation E202",
-    "src": "/films/declics-e202.mp4",
-    "poster": "/films/declics-e202.jpg"
-  },
-  {
     "id": "extrait-01",
     "title": "Fenêtre sur mer",
     "src": "/films/extrait-01.mp4",
     "poster": "/films/extrait-01.jpg"
+  },
+  {
+    "id": "extrait-20",
+    "title": "Derrière la vitre",
+    "src": "/films/extrait-20.mp4",
+    "poster": "/films/extrait-20.jpg"
   },
   {
     "id": "extrait-02",
@@ -54,16 +36,16 @@
     "poster": "/films/extrait-03.jpg"
   },
   {
-    "id": "declics-concepts",
-    "title": "Déclics S2 · Concepts de production",
-    "src": "/films/declics-concepts.mp4",
-    "poster": "/films/declics-concepts.jpg"
-  },
-  {
     "id": "extrait-05",
     "title": "L’atelier du robot",
     "src": "/films/extrait-05.mp4",
     "poster": "/films/extrait-05.jpg"
+  },
+  {
+    "id": "extrait-09",
+    "title": "La table de travail",
+    "src": "/films/extrait-09.mp4",
+    "poster": "/films/extrait-09.jpg"
   },
   {
     "id": "extrait-06",
@@ -84,12 +66,6 @@
     "src": "/films/extrait-08.mp4",
     "poster": "/films/extrait-08.jpg",
     "start": 0.25
-  },
-  {
-    "id": "extrait-09",
-    "title": "La table de travail",
-    "src": "/films/extrait-09.mp4",
-    "poster": "/films/extrait-09.jpg"
   },
   {
     "id": "extrait-10",
@@ -146,12 +122,6 @@
     "title": "Sur le quai",
     "src": "/films/extrait-19.mp4",
     "poster": "/films/extrait-19.jpg"
-  },
-  {
-    "id": "extrait-20",
-    "title": "Derrière la vitre",
-    "src": "/films/extrait-20.mp4",
-    "poster": "/films/extrait-20.jpg"
   },
   {
     "id": "extrait-23",
