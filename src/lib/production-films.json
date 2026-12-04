@@ -12,16 +12,10 @@
     "poster": "/films/thriller-montage.jpg"
   },
   {
-    "id": "extrait-01",
+    "id": "blonde-fenetre",
     "title": "Fenêtre sur mer",
-    "src": "/films/extrait-01.mp4",
-    "poster": "/films/extrait-01.jpg"
-  },
-  {
-    "id": "extrait-20",
-    "title": "Derrière la vitre",
-    "src": "/films/extrait-20.mp4",
-    "poster": "/films/extrait-20.jpg"
+    "src": "/films/blonde-fenetre.mp4",
+    "poster": "/films/blonde-fenetre.jpg"
   },
   {
     "id": "extrait-02",
