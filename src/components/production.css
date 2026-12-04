@@ -62,12 +62,16 @@
 .phase-page .weather-overlay img { filter:brightness(.77) saturate(.72) contrast(.9); }
 .phase-page .rain-field { position:absolute; inset:12% 0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='193' height='147' viewBox='0 0 193 147'%3E%3Cpath stroke='%23d4e4ea' stroke-opacity='.45' stroke-linecap='round' d='m10 22 -6 15 m68 -31 -3 8 m41 24 -7 18 m53 -28 -4 10 m-127 46 -6 16 m60 -22 -3 8 m61 14 -6 14 m19 3 -5 12 m-102 -14 -3 7'/%3E%3C/svg%3E"); }
 
-.production .screen { min-height:0; height:clamp(260px,60svh,740px); background:#071016; }
-.production .screen video { object-fit:contain; object-position:50% 56%; }
+/* Hero bord à bord : la vidéo prend toute la largeur, la hauteur suit le 16/9.
+   On ne rogne que si l'écran est trop bas pour le 16/9, et toujours par le bas. */
+.production .screen { min-height:0; height:min(56.25vw, calc(100svh - 73px)); overflow:hidden; background:#071016; }
+.production .screen video { object-fit:cover; object-position:50% 0; opacity:0; transition:opacity .45s ease; }
+.production .screen video.is-active { opacity:1; }
+@media(prefers-reduced-motion:reduce) { .production .screen video { transition:none; } }
 .production .reel-thumbs img { object-position:center 30%; }
 .phase-page .animation-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1.35rem; margin-top:1.5rem; }
 .phase-page .animation-grid video { aspect-ratio:16/9; object-fit:contain; background:#071016; }
-@media (max-width:720px) { .production .screen { height:auto; min-height:0; aspect-ratio:16/10; } .production .screen h1 { font-size:clamp(2rem,8vw,3.8rem); } }
+@media (max-width:720px) { .production .screen { height:auto; min-height:0; aspect-ratio:16/9; } .production .screen h1 { font-size:clamp(2rem,8vw,3.8rem); } }
 
 /* Bandeau défilant sous le hero (repris de studioxr.one) : sur le hero sombre,
    un filet clair et un fond légèrement relevé le détachent du lecteur. */
