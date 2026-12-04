@@ -1,125 +1,209 @@
-import Link from "next/link";
+"use client";
 
-const CYCLE_WORDS = ["BRIEF", "SCRIPT", "PLAN", "PREVIZ", "TEASER"];
+import { useCallback, useEffect, useRef, useState } from "react";
+import films from "@/lib/production-films.json";
+import "./production.css";
 
+const words = ["BRIEF", "SCRIPT", "PLAN", "PREVIZ", "TEASER"];
+
+type Film = { id: string; title: string; src: string; poster: string; start?: number };
+const reel = films as Film[];
+
+/** Durée du fondu enchaîné entre deux plans (ms). Doit rester alignée sur production.css. */
+const FADE_MS = 450;
+const next = (i: number) => (i + 1) % reel.length;
+const prev = (i: number) => (i + reel.length - 1) % reel.length;
+
+/**
+ * Lecteur du hero en double tampon : deux balises <video> superposées.
+ * Le plan suivant est préchargé dans la balise cachée, calé sur sa première
+ * image utile (`start`), puis on lance sa lecture et on fond les deux balises.
+ * Plus de démontage de la balise ni d'affiche entre deux plans : c'était la
+ * cause des « sauts » au début de chaque plan.
+ */
 export default function Hero() {
+  // Film chargé dans chaque tampon, et tampon visible.
+  const [slots, setSlots] = useState<[number, number]>([0, next(0)]);
+  const [active, setActive] = useState<0 | 1>(0);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  const videos = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)];
+  const strip = useRef<HTMLDivElement>(null);
+  const wantsPlay = useRef(false);
+  const switching = useRef(false);
+  const reduceMotion = useRef(false);
+
+  const index = slots[active];
+  const film = reel[index];
+  const el = (slot: 0 | 1) => videos[slot].current;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduceMotion.current = preference.matches;
+    wantsPlay.current = !preference.matches;
+    if (wantsPlay.current) el(0)?.play().catch(() => {});
+    function motionChanged() {
+      reduceMotion.current = preference.matches;
+      if (preference.matches) {
+        wantsPlay.current = false;
+        el(0)?.pause();
+        el(1)?.pause();
+      }
+    }
+    preference.addEventListener("change", motionChanged);
+    return () => preference.removeEventListener("change", motionChanged);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Garde la vignette active visible dans la bande.
+  useEffect(() => {
+    const row = strip.current;
+    const thumb = row?.children[index] as HTMLElement | undefined;
+    if (row && thumb) row.scrollLeft = thumb.offsetLeft - row.offsetLeft;
+  }, [index]);
+
+  // Seul le tampon visible a le son.
+  useEffect(() => {
+    const a = el(active);
+    const b = el(active === 0 ? 1 : 0);
+    if (a) a.muted = muted;
+    if (b) b.muted = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [muted, active]);
+
+  /** Bascule vers `target` : préchargé dans le tampon caché, lancé, puis fondu. */
+  const crossfadeTo = useCallback(
+    (target: number) => {
+      if (switching.current) return;
+      const hidden: 0 | 1 = active === 0 ? 1 : 0;
+      const incoming = el(hidden);
+      const outgoing = el(active);
+      if (!incoming) return;
+      switching.current = true;
+      setFailed(false);
+
+      const go = () => {
+        incoming.muted = muted;
+        const start = () => {
+          setActive(hidden);
+          window.setTimeout(() => {
+            outgoing?.pause();
+            if (outgoing) outgoing.muted = true;
+            // Précharge le plan d'après dans le tampon qui vient de disparaître.
+            setSlots((s) => {
+              const copy: [number, number] = [s[0], s[1]];
+              copy[active] = next(target);
+              return copy;
+            });
+            switching.current = false;
+          }, reduceMotion.current ? 0 : FADE_MS);
+        };
+        if (wantsPlay.current) incoming.play().then(start, start);
+        else start();
+      };
+
+      if (slots[hidden] === target && incoming.readyState >= 2) go();
+      else {
+        setSlots((s) => {
+          const copy: [number, number] = [s[0], s[1]];
+          copy[hidden] = target;
+          return copy;
+        });
+        const ready = () => {
+          incoming.removeEventListener("loadeddata", ready);
+          go();
+        };
+        incoming.addEventListener("loadeddata", ready);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [active, slots, muted],
+  );
+
+  function select(target: number) {
+    wantsPlay.current = true;
+    if (target === index) {
+      el(active)?.play().catch(() => {});
+      return;
+    }
+    crossfadeTo(target);
+  }
+
+  /** Cale un tampon sur la première image utile de son plan. */
+  function cue(slot: 0 | 1) {
+    const v = el(slot);
+    const s = reel[slots[slot]].start ?? 0;
+    if (v && s > 0 && v.currentTime < s) v.currentTime = s;
+  }
+
+  function onTimeUpdate(slot: 0 | 1) {
+    if (slot !== active || !wantsPlay.current || switching.current) return;
+    const v = el(slot);
+    if (!v || !Number.isFinite(v.duration)) return;
+    // Démarre le fondu juste avant la fin pour ne jamais montrer d'image figée.
+    if (v.duration - v.currentTime <= FADE_MS / 1000 + 0.05) crossfadeTo(next(index));
+  }
+
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "90vh",
-        display: "flex",
-        alignItems: "flex-end",
-        padding: "140px 0 60px",
-        overflow: "hidden",
-        background:
-          "linear-gradient(180deg, var(--air) 0%, #fff 100%)",
-      }}
-    >
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 0,
-          background:
-            "radial-gradient(900px circle at 15% 30%, rgba(94,200,214,0.18), transparent 65%), radial-gradient(700px circle at 85% 75%, rgba(14,124,155,0.14), transparent 65%)",
-          animation: "drift 20s ease-in-out infinite alternate",
-        }}
-      />
-
-      <div
-        className="container-x"
-        style={{ position: "relative", zIndex: 1, width: "100%" }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginBottom: 32,
-            flexWrap: "wrap",
-            gap: 16,
-          }}
-        >
-          <span className="mono" style={{ color: "var(--lagon-text)" }}>
-            <span aria-hidden="true">↳ </span>JENIAL · STUDIO GENAI CINÉMA · ONZE ANS À DIRIGER LES OUTILS
-          </span>
-          <span className="mono" style={{ color: "var(--muted)" }}>
-            DE CANNES À PARIS · 11 ANS DE PRODUCTION HYBRIDE
-          </span>
-        </div>
-
-        <h1
-          className="display"
-          style={{
-            fontSize: "clamp(64px, 12vw, 180px)",
-            color: "var(--fg)",
-          }}
-        >
-          DU{" "}
-          <span className="sr-only">
-            brief, du script, du plan, du previz ou du teaser,
-          </span>
-          <span className="word-cycle" aria-hidden="true">
-            {CYCLE_WORDS.map((word) => (
-              <span key={word}>{word}</span>
-            ))}
-          </span>
-          <br />
-          <span style={{ color: "var(--lagon)" }}>AU PIXEL.</span>
-        </h1>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 32,
-            marginTop: 48,
-            alignItems: "end",
-          }}
-          className="hero-sub-grid"
-        >
-          <p
-            style={{
-              fontSize: 19,
-              color: "var(--muted)",
-              maxWidth: 560,
-              lineHeight: 1.5,
-            }}
-          >
-            Studio GenAI cinéma. On accompagne réalisateurs et producteurs
-            du développement à la post-production — pour avancer plus vite,{" "}
-            <strong style={{ color: "var(--fg)" }}>
-              sans laisser la machine décider à la place du cinéaste.
-            </strong>
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              gap: 16,
-            }}
-            className="hero-actions"
-          >
-            <span className="mono" style={{ color: "var(--muted)" }}>
-              <span aria-hidden="true">↓ </span>ÉCRIRE PROCHAIN PROJET
-            </span>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href="#cta-final" className="cta-btn">
-                Démarrer un brief
-              </Link>
-            </div>
-          </div>
+    <section className="production cinema-reel" aria-label="Films du studio">
+      <div className="screen">
+        {([0, 1] as const).map((slot) => {
+          const clip = reel[slots[slot]];
+          const visible = slot === active;
+          return (
+            <video
+              key={slot}
+              ref={videos[slot]}
+              className={visible ? "is-active" : undefined}
+              muted
+              playsInline
+              preload="auto"
+              src={clip.src}
+              poster={slot === 0 && slots[0] === 0 ? clip.poster : undefined}
+              aria-hidden={!visible}
+              aria-label={visible ? clip.title : undefined}
+              tabIndex={-1}
+              onLoadedMetadata={() => cue(slot)}
+              onTimeUpdate={() => onTimeUpdate(slot)}
+              onPlay={() => visible && setPlaying(true)}
+              onPause={() => visible && setPlaying(false)}
+              onEnded={() => visible && !switching.current && crossfadeTo(next(index))}
+              onError={() => {
+                if (visible) {
+                  setFailed(true);
+                  setPlaying(false);
+                }
+              }}
+            />
+          );
+        })}
+        <div className="screen-type container-x">
+          <h1 className="display">
+            DU <span className="sr-only">brief, du script, du plan, du previz ou du teaser,</span>
+            <span className="word-cycle" aria-hidden="true">{words.map((word) => <span key={word}>{word}</span>)}</span>
+            <br />AU PIXEL.
+          </h1>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .hero-sub-grid { grid-template-columns: 1fr !important; }
-          .hero-actions { align-items: flex-start !important; }
-        }
-      `}</style>
+      <div className="reel-tools container-x">
+        <div className="transport">
+          <button aria-label="Extrait précédent" onClick={() => select(prev(index))}>‹</button>
+          {failed ? <a href={film.src}>Ouvrir l’extrait</a> :
+            <button onClick={() => {
+              const v = el(active);
+              if (playing) { wantsPlay.current = false; v?.pause(); }
+              else { wantsPlay.current = true; v?.play().catch(() => {}); }
+            }}>{playing ? "Pause" : "Lecture"}</button>}
+          <button aria-label={muted ? "Activer le son" : "Couper le son"} aria-pressed={!muted} onClick={() => setMuted(!muted)}>Son</button>
+          <button aria-label="Extrait suivant" onClick={() => select(next(index))}>›</button>
+        </div>
+      </div>
+      <div className="reel-thumbs container-x" ref={strip} role="group" aria-label="Choisir un extrait">
+        {reel.map((clip, i) => <button key={clip.id} aria-label={clip.title} aria-pressed={i === index}
+          onClick={() => select(i)}><img alt="" src={clip.poster} loading="lazy" width="160" height="90" /></button>)}
+      </div>
     </section>
   );
 }
