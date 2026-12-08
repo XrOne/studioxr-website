@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "CGU",
   description:
-    "Conditions générales d'utilisation du site Studio Jenial.",
-};
+    "Conditions générales d'utilisation du site Studio Jenial : accès au site, propriété intellectuelle, responsabilité et données personnelles.",
+  path: "/cgu",
+});
 
 export default function CGUPage() {
   return (
@@ -43,7 +45,7 @@ export default function CGUPage() {
             <div style={proseStyle}>
               <p>
                 Les présentes conditions régissent l&apos;utilisation du
-                site jenial.fr édité par XR-ONE SAS, exploitant la marque
+                site studio.jenial.fr édité par XR-ONE SAS, exploitant la marque
                 Studio Jenial. En accédant au site, vous acceptez ces
                 conditions sans réserve.
               </p>
