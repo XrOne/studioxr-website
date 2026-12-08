@@ -83,7 +83,7 @@ export default function Logiciels() {
     >
       <div className="container-x">
         <div className="section-eyebrow dark">
-          <span className="mono">LOGICIELS · 04</span>
+          <span className="mono">LOGICIELS</span>
         </div>
         <h2
           id="logiciels-title"

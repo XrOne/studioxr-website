@@ -3,19 +3,19 @@ import "./production.css";
 
 const stages = [
   {
-    "label": "Prépa prod",
+    "label": "Anticiper",
     "href": "/parcours/prepa-prod",
     "poster": "/films/extrait-03.jpg",
     "description": "Découpage, storyboard, animatique, images pour le financement."
   },
   {
-    "label": "Tournage",
+    "label": "Ajouter",
     "href": "/parcours/tournage",
     "poster": "/films/extrait-18.jpg",
     "description": "Previz des plans à effets, plans manquants, raccords météo."
   },
   {
-    "label": "Post-prod",
+    "label": "Affiner",
     "href": "/parcours/post-prod",
     "poster": "/films/extrait-14.jpg",
     "description": "Récupérer un plan, sauver un dialogue, composer la musique."

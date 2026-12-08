@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Offers, Steps, type Offer, type Step } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Post-prod",
+  title: "Affiner",
   description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, doublage et musique, livrés au format de votre conformation.",
   path: "/parcours/post-prod",
 });
@@ -60,7 +60,7 @@ export default function Page() {
     <article>
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-14.jpg" alt="" /><div className="wrap">
-        <p className="context">Post-prod</p><h1 tabIndex={-1}>Sauver une prise. Finir le film.</h1>
+        <p className="context">Affiner</p><h1 tabIndex={-1}>Sauver une prise. Finir le film.</h1>
         <p className="intro">Plan sous-exposé, perche dans le champ, réplique couverte par le vent, musique temporaire. On traite le plan ou la piste, on le teste dans votre montage, et on livre au format de votre conformation.</p>
         <div className="lead-links"><Link className="button" href="/brief">Envoyer un plan à tester</Link><Link href="/manifeste">Lire nos engagements sur les interprètes</Link></div>
       </div></header>
@@ -76,7 +76,7 @@ export default function Page() {
           <dl><dt>Fabrication</dt><dd>Modèle, origine et version, LoRA éventuel, paramètres utiles, opérations et versions.</dd><dt>Sources</dt><dd>Identifiants des rushes et références autorisées, périmètre d’usage et accès aux autorisations.</dd><dt>Validation et livraison</dt><dd>Version approuvée, postes ayant donné leur accord, journal des interventions et informations de transparence utiles à la diffusion.</dd></dl>
         </div>
       </div></section>
-      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/prepa-prod">Prépa prod</Link><Link className="button secondary" href="/parcours/tournage">Tournage</Link></div></div></section>
+      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/prepa-prod">Anticiper</Link><Link className="button secondary" href="/parcours/tournage">Ajouter</Link></div></div></section>
     </article>
   );
 }

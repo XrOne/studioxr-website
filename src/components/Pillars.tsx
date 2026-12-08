@@ -1,5 +1,4 @@
 interface Pillar {
-  num: string;
   tag: string;
   title: string;
   intro: string;
@@ -8,8 +7,7 @@ interface Pillar {
 
 const PILLARS: Pillar[] = [
   {
-    num: "01",
-    tag: "PRÉPA PROD",
+    tag: "ANTICIPER",
     title: "Voir avant.",
     intro:
       "Décors. Storyboards. Animatics. Continuité. Le tournage commence ici.",
@@ -21,8 +19,7 @@ const PILLARS: Pillar[] = [
     ],
   },
   {
-    num: "02",
-    tag: "PRODUCTION HYBRIDE",
+    tag: "AJOUTER",
     title: "Augmenter sans perturber.",
     intro:
       "Plans IA dans vos rushes. Outils par corps de métier. Le récit reste roi.",
@@ -34,8 +31,7 @@ const PILLARS: Pillar[] = [
     ],
   },
   {
-    num: "03",
-    tag: "POST PROD & CONSEIL",
+    tag: "AFFINER",
     title: "Étalonner. Transmettre.",
     intro:
       "Pipeline HDR. Audits workflow. Formations équipes. Le plateau, ensuite.",
@@ -53,7 +49,7 @@ export default function Pillars() {
     <section style={{ padding: "160px 0", background: "#fff" }}>
       <div className="container-x">
         <div className="section-eyebrow">
-          <span className="mono">MÉTHODE · 02</span>
+          <span className="mono">MÉTHODE</span>
         </div>
         <h2 className="display section-title">
           TROIS MÉTIERS.
@@ -74,7 +70,7 @@ export default function Pillars() {
         >
           {PILLARS.map((p) => (
             <div
-              key={p.num}
+              key={p.tag}
               style={{
                 position: "relative",
                 padding: "48px 40px",
@@ -82,17 +78,6 @@ export default function Pillars() {
                 transition: "background .3s",
               }}
             >
-              <div
-                className="display"
-                style={{
-                  fontSize: 96,
-                  color: "var(--anse)",
-                  lineHeight: 0.8,
-                  marginBottom: 24,
-                }}
-              >
-                {p.num}
-              </div>
               <span
                 className="mono"
                 style={{

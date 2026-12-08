@@ -5,7 +5,7 @@ import Realisations from "@/components/Realisations";
 import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Prépa prod",
+  title: "Anticiper",
   description: "Découpage technique, storyboard, animatique, essais sur vos repérages et dossier visuel pour le financement, à partir de votre scénario.",
   path: "/parcours/prepa-prod",
 });
@@ -54,7 +54,7 @@ export default function Page() {
     <article>
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-03.jpg" alt="" /><div className="wrap">
-        <p className="context">Prépa prod</p>
+        <p className="context">Anticiper</p>
         <h1 tabIndex={-1}>Voir votre film avant de le tourner.</h1>
         <p className="intro">À partir du scénario et de vos photos de repérage : découpage, storyboard, animatique, essais de décors et dossier visuel pour le financement.</p>
         <div className="lead-links"><Link className="button" href="/brief">Parler de mon projet</Link><a href="#realisations">Voir les réalisations</a></div>
@@ -65,7 +65,7 @@ export default function Page() {
         <div className="section-heading"><h2>Vos documents restent confidentiels</h2><p>Selon les exigences de confidentialité, un LLM peut traiter localement le scénario et les documents de production. Les obligations de transparence applicables au contenu livré sont examinées séparément avec la production. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=fr">Règlement européen sur l’IA, article 50</a>.</p></div>
         <Link className="button secondary" href="/manifeste">Lire les engagements du studio</Link>
       </div></section>
-      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/tournage">Tournage</Link><Link className="button secondary" href="/parcours/post-prod">Post-prod</Link></div></div></section>
+      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/tournage">Ajouter</Link><Link className="button secondary" href="/parcours/post-prod">Affiner</Link></div></div></section>
     </article>
   );
 }

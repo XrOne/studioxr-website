@@ -41,8 +41,8 @@ export function Steps({ title, steps }: { title: string; steps: Step[] }) {
     <section className="section"><div className="wrap">
       <div className="section-heading"><h2>{title}</h2></div>
       <ol className="steps">
-        {steps.map((step, i) => (
-          <li key={step.title}><span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><strong>{step.title}</strong><p>{step.text}</p></li>
+        {steps.map((step) => (
+          <li key={step.title}><strong>{step.title}</strong><p>{step.text}</p></li>
         ))}
       </ol>
     </div></section>
