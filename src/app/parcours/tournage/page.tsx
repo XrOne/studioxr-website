@@ -56,7 +56,7 @@ export default function Page() {
         <img className="phase-still" src="/films/extrait-18.jpg" alt="" /><div className="wrap">
         <p className="context">Tournage</p><h1 tabIndex={-1}>Les plans difficiles. Et ceux qui manquent.</h1>
         <p className="intro">Previz des plans à effets avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.</p>
-        <div className="lead-links"><Link className="button" href="/#cta-final">Faire évaluer un plan</Link><Link href="/parcours/tournage#methode">Voir la méthode de raccord</Link></div>
+        <div className="lead-links"><Link className="button" href="/brief">Faire évaluer un plan</Link><Link href="/parcours/tournage#methode">Voir la méthode de raccord</Link></div>
       </div></header>
       <Offers id="interventions" title="Ce qu’on fait pour le tournage" intro="Avant le plateau pour préparer les plans difficiles. Après, pour combler ce qui manque au montage." offers={offers} />
       <section className="section"><div className="wrap">

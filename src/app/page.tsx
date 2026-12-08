@@ -5,6 +5,7 @@ import CasesStrip from "@/components/CasesStrip";
 import ManifesteTeaser from "@/components/ManifesteTeaser";
 import ProductionStages from "@/components/ProductionStages";
 import Pillars from "@/components/Pillars";
+import Process from "@/components/Process";
 import ManifesteDifference from "@/components/ManifesteDifference";
 import CaseStudies from "@/components/CaseStudies";
 import Pionniers from "@/components/Pionniers";
@@ -38,6 +39,7 @@ import {
   type PartnerFallback,
   type SettingsFallback,
 } from "@/lib/content-fallback";
+import { resolveBookingUrl } from "@/lib/booking";
 
 export const revalidate = 60;
 
@@ -164,6 +166,7 @@ export default async function HomePage() {
     contactEmail: settings.contactEmail,
     linkedinUrl: settings.linkedinUrl,
   });
+  const bookingUrl = resolveBookingUrl(settings.calendlyUrl);
 
   return (
     <>
@@ -182,16 +185,20 @@ export default async function HomePage() {
         <CasesStrip partners={partners} />
         <ManifesteTeaser />
         <Pillars />
+        <Process />
         <ManifesteDifference />
         <CaseStudies caseStudies={caseStudies} />
         <Pionniers projects={legacyProjects} />
         <Logiciels />
-        <CTAFinal contactEmail={settings.contactEmail} />
+        <CTAFinal
+          contactEmail={settings.contactEmail}
+          bookingUrl={bookingUrl}
+        />
       </main>
       <Footer
         contactEmail={settings.contactEmail}
         linkedinUrl={settings.linkedinUrl}
-        calendlyUrl={settings.calendlyUrl}
+        calendlyUrl={bookingUrl}
       />
     </>
   );

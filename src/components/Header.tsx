@@ -6,6 +6,7 @@ import Link from "next/link";
 const NAV_ITEMS: { label: string; href: string }[] = [
   { label: "Studio", href: "/#pionniers" },
   { label: "Parcours", href: "/#capacities" },
+  { label: "Process", href: "/#process" },
   { label: "Études", href: "/#cases" },
   { label: "Logiciels", href: "/#logiciels" },
   { label: "Manifeste", href: "/manifeste" },
@@ -72,7 +73,7 @@ export default function Header() {
 
           <div className="hidden md:block">
             <Link
-              href="/#cta-final"
+              href="/brief"
               className="cta-btn"
               aria-label="Démarrer un brief de projet"
             >
@@ -148,7 +149,7 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/#cta-final"
+              href="/brief"
               className="cta-btn"
               aria-label="Démarrer un brief de projet"
               onClick={() => setOpen(false)}

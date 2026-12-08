@@ -57,7 +57,7 @@ export default function Page() {
         <p className="context">Prépa prod</p>
         <h1 tabIndex={-1}>Voir votre film avant de le tourner.</h1>
         <p className="intro">À partir du scénario et de vos photos de repérage : découpage, storyboard, animatique, essais de décors et dossier visuel pour le financement.</p>
-        <div className="lead-links"><Link className="button" href="/#cta-final">Parler de mon projet</Link><a href="#realisations">Voir les réalisations</a></div>
+        <div className="lead-links"><Link className="button" href="/brief">Parler de mon projet</Link><a href="#realisations">Voir les réalisations</a></div>
       </div></header>
       <Realisations />
       <Offers id="prepa-services" title="Ce qu’on prépare avec vous" intro="Une fiche par livrable. Vous ne prenez que ce dont la production a besoin." offers={offers} />

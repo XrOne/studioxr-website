@@ -10,6 +10,7 @@ type Entry = {
 // Pages publiques indexables. /studio et /api sont exclues (cf. robots.ts).
 const ROUTES: Entry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/brief", changeFrequency: "monthly", priority: 0.9 },
   { path: "/manifeste", changeFrequency: "monthly", priority: 0.8 },
   { path: "/parcours/prepa-prod", changeFrequency: "monthly", priority: 0.8 },
   { path: "/parcours/tournage", changeFrequency: "monthly", priority: 0.8 },

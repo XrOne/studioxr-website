@@ -275,7 +275,7 @@ export default function Realisations() {
             <p className="rz-meta rz-takes-title">Les prises · régénérer ajoute une version, rien n’est écrasé</p>
             <Takes list={perroquetTakes} selected={vdp} onPick={setVdp} ratio="3/2" />
             <div className="rz-cta">
-              <a className="button" href="/#cta-final">Le même pour mon film</a>
+              <a className="button" href="/brief">Le même pour mon film</a>
               <a className="button secondary" href="https://jenial.app/#beta-form">Le faire moi-même</a>
               <span className="rz-meta">Outils : Storyboard · Personnages cohérents · Versions</span>
             </div>
