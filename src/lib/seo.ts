@@ -7,7 +7,7 @@ import type { Metadata } from "next";
  */
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://jenial.fr"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://studio.jenial.fr"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Jenial";

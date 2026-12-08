@@ -1,6 +1,6 @@
-# SETUP — Mise en ligne de Jenial sur `studioxr.one`
+# SETUP — Mise en ligne de Jenial sur `studio.jenial.fr`
 
-Guide pas à pas pour passer du scaffold local à un site en production sur le domaine **studioxr.one**.
+Guide pas à pas pour passer du scaffold local à un site en production sur le domaine **studio.jenial.fr**.
 
 Durée estimée : **20 à 30 minutes** (hors propagation DNS).
 
@@ -79,48 +79,41 @@ Dans le dashboard Vercel → projet `jenial-site` → **Settings → Environment
 | Nom                | Valeur                       | Environnements        |
 | ------------------ | ---------------------------- | --------------------- |
 | `RESEND_API_KEY`   | `re_xxx...` (depuis Resend)  | Production, Preview   |
-| `CONTACT_TO_EMAIL` | `contact@studioxr.one`       | Production, Preview   |
+| `CONTACT_TO_EMAIL` | `contact@jenial.fr`          | Production, Preview   |
+| `NEXT_PUBLIC_SITE_URL` | `https://studio.jenial.fr` | Production uniquement |
+
+> `NEXT_PUBLIC_SITE_URL` fixe les canonicals, le sitemap et les images de partage. Sans `/` final. Ne pas la définir en Preview : les previews ne doivent pas se déclarer canoniques.
 
 Redéployer pour appliquer les variables (Deployments → ··· → **Redeploy**).
 
 ---
 
-## Étape 6 — Ajouter le domaine `studioxr.one`
+## Étape 6 — Ajouter le domaine `studio.jenial.fr`
 
-Dans Vercel → projet → **Settings → Domains** :
+Dans Vercel → projet `jenial-site` → **Settings → Domains** :
 
-1. Saisir `studioxr.one` → **Add**
-2. Saisir `www.studioxr.one` → **Add** (Vercel proposera une redirection vers l'apex, accepter)
-
-Vercel affiche les enregistrements DNS à configurer.
+1. Saisir `studio.jenial.fr` → **Add** → environnement **Production**
+2. Vercel affiche l'enregistrement DNS attendu (un `CNAME`). Noter la valeur exacte affichée.
 
 ---
 
-## Étape 7 — Configurer le DNS chez le registrar
+## Étape 7 — Configurer le DNS chez le registrar de `jenial.fr`
 
-Chez le registrar de `studioxr.one` (OVH, Gandi, Namecheap, etc.), zone DNS :
+Dans la zone DNS de `jenial.fr` (OVH, Gandi, etc.), ajouter **un seul** enregistrement :
 
-### Option A — Apex via A record (recommandée Vercel)
+| Type    | Nom (sous-domaine) | Valeur                                   | TTL  |
+| ------- | ------------------ | ---------------------------------------- | ---- |
+| `CNAME` | `studio`           | valeur affichée par Vercel (ex. `cname.vercel-dns.com.`) | 3600 |
 
-| Type    | Nom    | Valeur               | TTL    |
-| ------- | ------ | -------------------- | ------ |
-| `A`     | `@`    | `76.76.21.21`        | 3600   |
-| `CNAME` | `www`  | `cname.vercel-dns.com.` | 3600 |
+- **`jenial.fr` héberge déjà un autre site** : ne modifier, ne supprimer et ne rediriger **aucun** enregistrement existant (`@`, `www`, `MX`, `TXT`…). Seul le sous-domaine `studio` est ajouté. Ne pas ajouter `jenial.fr` lui-même dans Vercel.
+- Supprimer un éventuel `A` ou `CNAME` existant sur `studio` avant d'ajouter le nouveau.
+- Si le registrar ajoute automatiquement le domaine, saisir `studio` et non `studio.jenial.fr`.
 
-### Option B — Tout chez Vercel (nameservers)
+**Propagation DNS** : 5 min à quelques heures. Vérifier avec `dig studio.jenial.fr CNAME` ou [https://dnschecker.org](https://dnschecker.org). Le domaine passe en **Valid Configuration** dans Vercel, qui émet seul le certificat HTTPS.
 
-Pointer les nameservers du domaine vers :
+Ajouter enfin `https://studio.jenial.fr` dans Sanity → [sanity.io/manage](https://sanity.io/manage) → **API → CORS Origins** (avec *Allow credentials*) pour que `/studio` fonctionne en prod.
 
-```
-ns1.vercel-dns.com
-ns2.vercel-dns.com
-```
-
-**Propagation DNS** : 5 min à 24 h selon le registrar. Vérifier sur [https://dnschecker.org](https://dnschecker.org).
-
-Une fois les DNS propagés, Vercel émet automatiquement un certificat **Let's Encrypt** (HTTPS).
-
-Le site est en ligne sur **https://studioxr.one**.
+Le site est en ligne sur **https://studio.jenial.fr**.
 
 ---
 
@@ -129,8 +122,8 @@ Le site est en ligne sur **https://studioxr.one**.
 - **Analytics** : activer Vercel Analytics dans Settings → Analytics
 - **Speed Insights** : activer Speed Insights pour mesurer le LCP/INP réel
 - **Branche `preview`** : chaque PR génère une URL de preview automatique
-- **Custom domain redirect** : forcer `www.studioxr.one` → `studioxr.one` (ou inverse)
-- **Resend** : créer un compte sur [resend.com](https://resend.com), vérifier le domaine `studioxr.one` (DKIM/SPF), récupérer la clé API
+- **Ancien domaine** : si `studioxr.one` pointe encore vers le projet, le rediriger en 308 vers `studio.jenial.fr` (Settings → Domains → Edit → Redirect to)
+- **Resend** : créer un compte sur [resend.com](https://resend.com), vérifier le domaine `jenial.fr` (DKIM/SPF), récupérer la clé API
 
 ---
 

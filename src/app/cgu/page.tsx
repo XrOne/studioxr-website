@@ -45,7 +45,7 @@ export default function CGUPage() {
             <div style={proseStyle}>
               <p>
                 Les présentes conditions régissent l&apos;utilisation du
-                site jenial.fr édité par XR-ONE SAS, exploitant la marque
+                site studio.jenial.fr édité par XR-ONE SAS, exploitant la marque
                 Studio Jenial. En accédant au site, vous acceptez ces
                 conditions sans réserve.
               </p>
