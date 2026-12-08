@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import Marquee from "@/components/Marquee";
@@ -15,11 +16,12 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Manifeste",
   description:
     "Tourner à l'ère de l'IA. Sans la subir. Sans la fétichiser. Onze ans à manipuler les outils — Studio Jenial.",
-};
+  path: "/manifeste",
+});
 
 interface SanityManifestoVideo {
   isEnabled?: boolean;
@@ -125,6 +127,7 @@ export default async function ManifestePage() {
         </div>
       </header>
 
+      <main id="content">
       {/* HERO — pattern affiche cinéma : image dominante, titre assumé */}
       <section
         style={{
@@ -629,6 +632,7 @@ export default async function ManifestePage() {
           "Plus juste. Plus humain.",
         ]}
       />
+      </main>
 
       <style>{`
         /* Hero /manifeste — couche mobile dédiée (cf. champ Sanity mobileImage) */

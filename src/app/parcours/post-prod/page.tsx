@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Offers, Steps, type Offer, type Step } from "@/components/Offers";
 
-export const metadata = { title: "Post-prod", alternates: { canonical: "/parcours/post-prod" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Post-prod",
+  description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, doublage et musique, livrés au format de votre conformation.",
+  path: "/parcours/post-prod",
+});
 
 const offers: Offer[] = [
   {

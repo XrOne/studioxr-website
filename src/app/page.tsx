@@ -12,6 +12,14 @@ import Logiciels from "@/components/Logiciels";
 import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 
+import type { Metadata } from "next";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  organizationJsonLd,
+  pageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import {
   ALL_CASE_STUDIES_QUERY,
@@ -32,6 +40,12 @@ import {
 } from "@/lib/content-fallback";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = pageMetadata({
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  socialTitle: DEFAULT_TITLE,
+});
 
 interface SanityCaseStudy {
   _id: string;
@@ -146,8 +160,17 @@ export default async function HomePage() {
       }
     : FALLBACK_SETTINGS;
 
+  const jsonLd = organizationJsonLd({
+    contactEmail: settings.contactEmail,
+    linkedinUrl: settings.linkedinUrl,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <a href="#content" className="skip-link">
         Aller au contenu
       </a>

@@ -87,7 +87,7 @@ export default async function OpengraphImage() {
             textTransform: "uppercase",
           }}
         >
-          jenial.fr · de Cannes à Paris · 11 ans
+          studio.jenial.fr · de Cannes à Paris · 11 ans
         </div>
       </div>
     ),

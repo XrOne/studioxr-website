@@ -52,7 +52,7 @@ Ouvrir `.env.local` et remplir :
 NEXT_PUBLIC_SANITY_PROJECT_ID=abc123de
 NEXT_PUBLIC_SANITY_DATASET=production
 SANITY_API_TOKEN=
-NEXT_PUBLIC_SITE_URL=https://studioxr.one
+NEXT_PUBLIC_SITE_URL=https://studio.jenial.fr
 ```
 
 Pour `SANITY_API_TOKEN` (optionnel, requis pour le mode preview) :
@@ -96,7 +96,7 @@ Recommandation : **Vercel**.
 2. Connecter le repo sur [vercel.com](https://vercel.com)
 3. Ajouter les variables d'env dans **Settings → Environment Variables**
 4. Déployer
-5. Ajouter le domaine final (ex: `studioxr.one`) dans Vercel + Sanity CORS Origins
+5. Ajouter le domaine final `studio.jenial.fr` dans Vercel + Sanity CORS Origins (voir `SETUP.md`, étapes 6 et 7)
 
 ## Aide
 
