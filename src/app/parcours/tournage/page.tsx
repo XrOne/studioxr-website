@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ajouter",
+  title: "Tournage",
   description: "Previz des plans à effets, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
   path: "/parcours/tournage",
 });
@@ -54,7 +54,7 @@ export default function Page() {
     <article>
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-18.jpg" alt="" /><div className="wrap">
-        <p className="context">Ajouter</p><h1 tabIndex={-1}>Les plans difficiles. Et ceux qui manquent.</h1>
+        <p className="context">Tournage</p><h1 tabIndex={-1}>Les plans difficiles. Et ceux qui manquent.</h1>
         <p className="intro">Previz des plans à effets avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.</p>
         <div className="lead-links"><Link className="button" href="/brief">Faire évaluer un plan</Link><Link href="/parcours/tournage#methode">Voir la méthode de raccord</Link></div>
       </div></header>
@@ -90,7 +90,7 @@ export default function Page() {
           <div className="panel"><h3>Valider avec vos chefs de poste</h3><p>Confrontation au rush, puis lecture en contexte de montage. On vérifie au fil des images le grain, la perspective, le mouvement, les reflets et la stabilité. Chaque poste valide sa part. La réalisation garde la décision artistique finale.</p></div>
         </div>
       </div></section>
-      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/prepa-prod">Anticiper</Link><Link className="button secondary" href="/parcours/post-prod">Affiner</Link></div></div></section>
+      <section className="section"><div className="wrap more"><h2>Autres étapes</h2><div><Link className="button secondary" href="/parcours/prepa-prod">Prépa prod</Link><Link className="button secondary" href="/parcours/post-prod">Post-prod</Link></div></div></section>
     </article>
   );
 }
