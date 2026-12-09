@@ -321,7 +321,7 @@ footer *:focus-visible {
 }
 .process-step {
   background: #fff;
-  padding: 40px 32px;
+  padding: 0 32px 36px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -374,12 +374,31 @@ footer *:focus-visible {
   gap: 24px;
   flex-wrap: wrap;
 }
+/* Visuel de chaque étape : médias réels, 16:9, collé en haut de la carte. */
+.process-media { margin: 0 -32px 10px; }
+.process-media > video, .process-grid4, .process-formats, .process-script {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--abysse);
+}
+.process-media figcaption { font-size: 10.5px; color: var(--muted); padding: 8px 32px 0; letter-spacing: .06em; }
+.process-grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.process-grid4 img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.process-formats { display: flex; align-items: center; justify-content: center; gap: 4%; padding: 0 5%; box-sizing: border-box; }
+.process-formats img { object-fit: cover; height: 100%; outline: 1px solid rgba(255,255,255,.35); }
+.process-formats .f169 { aspect-ratio: 16 / 9; height: 42%; }
+.process-formats .f11 { aspect-ratio: 1; height: 42%; }
+.process-formats .f916 { aspect-ratio: 9 / 16; height: 78%; }
+.process-script { background: #f4efe6; color: #1b1b1b; font-family: "Courier New", Courier, monospace; font-size: 14px; line-height: 1.55; padding: 9% 10%; box-sizing: border-box; }
+.process-script p { margin: 0 0 .5em; }
+.process-script .process-slug { font-weight: 700; text-transform: uppercase; }
+.process-step-head { align-items: center; }
 @media (max-width: 1024px) {
   .process-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .process-grid { grid-template-columns: 1fr; }
-  .process-step { padding: 32px 24px; }
+  .process-step { padding: 0 24px 32px; }
+  .process-media { margin: 0 -24px 10px; }
+  .process-media figcaption { padding-inline: 24px; }
 }
 
 /* === Page brief === */
