@@ -58,9 +58,14 @@
 @media(max-width:720px) { .stage-grid,.phase-page .grid,.phase-page .stages,.phase-page .examples,.phase-page .case-layout,.phase-page .stamp { grid-template-columns:1fr; } .production .screen-type,.production .reel-tools,.production .reel-thumbs,.stage-index .container-x { padding-inline:1rem; } .production .screen-type { padding-bottom:1rem; } .phase-page .comparison-images { grid-template-columns:1fr; } .phase-page .detail::before { background:#081520c7; } }
 @media(prefers-reduced-motion:reduce) { .production .word-cycle span { animation:none!important; opacity:0!important; } .production .word-cycle span:nth-child(2) { opacity:1!important; } }
 .phase-page .weather-study { margin-block:1.5rem; }
+.phase-page .compare-frame video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#071016; }
 .phase-page .weather-overlay { position:absolute; inset:0; overflow:hidden; }
-.phase-page .weather-overlay img { filter:brightness(.77) saturate(.72) contrast(.9); }
-.phase-page .rain-field { position:absolute; inset:12% 0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='193' height='147' viewBox='0 0 193 147'%3E%3Cpath stroke='%23d4e4ea' stroke-opacity='.45' stroke-linecap='round' d='m10 22 -6 15 m68 -31 -3 8 m41 24 -7 18 m53 -28 -4 10 m-127 46 -6 16 m60 -22 -3 8 m61 14 -6 14 m19 3 -5 12 m-102 -14 -3 7'/%3E%3C/svg%3E"); }
+.phase-page .weather-cut { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--chalk); box-shadow:0 0 0 1px #0006; pointer-events:none; }
+.phase-page .weather-tag { position:absolute; top:.75rem; padding:.2rem .55rem; font-size:.8rem; background:#071016b3; color:var(--chalk); border-radius:2px; pointer-events:none; }
+.phase-page .weather-tag-left { left:.75rem; } .phase-page .weather-tag-right { right:.75rem; }
+.phase-page .weather-switch { display:flex; gap:.5rem; margin-bottom:.75rem; }
+.phase-page .weather-switch button { min-height:44px; padding:.4rem 1rem; border:1px solid currentColor; background:transparent; color:inherit; cursor:pointer; font:inherit; }
+.phase-page .weather-switch button[aria-pressed="true"] { background:var(--corail); border-color:var(--corail); color:var(--night); }
 
 /* Hero bord à bord : la vidéo prend toute la largeur, la hauteur suit le 16/9.
    On ne rogne que si l'écran est trop bas pour le 16/9, et toujours par le bas. */

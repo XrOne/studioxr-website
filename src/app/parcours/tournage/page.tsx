@@ -28,7 +28,7 @@ export default function Page() {
         </div>
       </div></section>
       <section className="section"><div className="wrap">
-        <h2>Raccord météo en forêt</h2><WeatherComparison />
+        <div className="section-heading"><h2>Même plan, autre météo</h2><p>Le plan a été tourné par temps gris. On le refait sous la neige ou sous une pluie forte, sans changer le cadre ni le jeu de l’acteur.</p></div><WeatherComparison />
       </div></section>
       <section className="method">
         <div className="wrap">
