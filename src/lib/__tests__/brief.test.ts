@@ -3,10 +3,10 @@ import { validateBrief, formatBriefText } from "../brief";
 import { resolveBookingUrl } from "../booking";
 
 const valid = {
-  projectType: "pub",
-  usage: "web-social",
+  projectType: "long-metrage",
+  needs: ["hybride", "workflow-ia"],
   deadline: "1-mois",
-  budget: "5-15k",
+  budget: "10-50k",
   message: "Un spot de 20 s",
   name: "  Alex Martin ",
   company: "Acme",
@@ -32,7 +32,7 @@ describe("validateBrief", () => {
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(Object.keys(r.errors).sort()).toEqual(
-        ["budget", "consent", "deadline", "email", "name", "projectType", "usage"].sort()
+        ["budget", "consent", "deadline", "email", "name", "needs", "projectType"].sort()
       );
     }
   });
@@ -44,6 +44,12 @@ describe("validateBrief", () => {
       expect(r.errors.projectType).toBeDefined();
       expect(r.errors.email).toBeDefined();
     }
+  });
+
+  it("refuse un besoin inconnu et dédoublonne", () => {
+    expect(validateBrief({ ...valid, needs: ["hack"] }).ok).toBe(false);
+    const r = validateBrief({ ...valid, needs: ["sfx", "sfx"] });
+    expect(r.ok && r.data.needs).toEqual(["sfx"]);
   });
 
   it("exige consent === true (pas une chaîne)", () => {
@@ -65,8 +71,9 @@ describe("validateBrief", () => {
     const r = validateBrief(valid);
     if (!r.ok) throw new Error("invalid");
     const t = formatBriefText(r.data);
-    expect(t).toContain("Pub / film de marque");
-    expect(t).toContain("5 à 15 k€");
+    expect(t).toContain("Long métrage cinéma");
+    expect(t).toContain("Tournage hybride (plans IA + plans tournés), Workflow IA pour vos équipes");
+    expect(t).toContain("10 à 50 k€");
   });
 });
 

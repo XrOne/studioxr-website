@@ -2,8 +2,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const valid = {
-  projectType: "clip",
-  usage: "web-social",
+  projectType: "serie-tv",
+  needs: ["storyboard", "sfx"],
   deadline: "urgent",
   budget: "inconnu",
   message: "",
