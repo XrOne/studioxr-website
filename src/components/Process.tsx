@@ -101,8 +101,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: "06",
     title: "Livraison",
-    what: "On exporte dans tous les formats dont vous avez besoin (16:9, 9:16, 1:1…). Les retouches sont prévues dès le départ.",
-    deliverable: "Des fichiers prêts à diffuser, et vos sources archivées.",
+    what: "On livre aux normes de votre diffusion : cinéma, TV ou plateforme, puis les déclinaisons promo si besoin. Les retouches sont prévues dès le départ.",
+    deliverable: "Des masters prêts à diffuser, et vos sources archivées.",
     checkpoint: false,
     visual: {
       kind: "formats",

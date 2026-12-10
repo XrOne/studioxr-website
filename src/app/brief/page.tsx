@@ -13,7 +13,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata({
   title: "Démarrer un projet",
   description:
-    "Pub, réseaux sociaux, clip, prévisualisation : décrivez votre projet vidéo en 2 minutes. Proposition claire sous 48 h, ou réservez 30 minutes avec l'équipe Jenial.",
+    "Long métrage, série TV, plateforme : storyboard, tournage hybride, SFX, workflow IA. Décrivez votre projet en 2 minutes, proposition sous 48 h ou 30 minutes avec l'équipe Jenial.",
   path: "/brief",
 });
 

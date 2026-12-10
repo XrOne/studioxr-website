@@ -104,7 +104,7 @@ export async function deliverBrief(b: BriefInput): Promise<DeliveryResult> {
   if (dryRun) {
     console.info("[brief] DRY-RUN — brief non envoyé", {
       projectType: b.projectType,
-      usage: b.usage,
+      needs: b.needs,
       deadline: b.deadline,
       budget: b.budget,
       emailDomain: b.email.split("@")[1],

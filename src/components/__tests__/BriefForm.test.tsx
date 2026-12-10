@@ -27,13 +27,13 @@ describe("BriefForm", () => {
       />
     );
     const u = userEvent.setup();
-    await u.click(screen.getByLabelText("Clip musical"));
-    await u.click(screen.getByLabelText("Web & réseaux sociaux"));
+    await u.click(screen.getByLabelText("Série TV"));
+    await u.click(screen.getByLabelText("SFX / effets visuels"));
     await u.click(screen.getByLabelText("D'ici 1 mois"));
-    await u.click(screen.getByLabelText("5 à 15 k€"));
+    await u.click(screen.getByLabelText("10 à 50 k€"));
     await u.type(screen.getByLabelText(/nom et prénom/i), "Alex Martin");
     await u.type(screen.getByLabelText(/e-mail professionnel/i), "alex@acme.fr");
-    await u.click(screen.getByRole("checkbox"));
+    await u.click(screen.getByLabelText(/J.accepte que Jenial/));
     await u.click(screen.getByRole("button", { name: /envoyer mon brief/i }));
 
     expect(fetchMock).toHaveBeenCalledWith("/api/brief", expect.anything());

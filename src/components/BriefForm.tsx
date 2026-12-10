@@ -7,7 +7,7 @@ import {
   DEADLINES,
   LIMITS,
   PROJECT_TYPES,
-  USAGES,
+  NEEDS,
   validateBrief,
   type BriefErrors,
   type BriefField,
@@ -24,7 +24,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 const EMPTY = {
   projectType: "",
-  usage: "",
+  needs: [] as string[],
   deadline: "",
   budget: "",
   message: "",
@@ -44,6 +44,7 @@ function ChoiceGroup({
   hint,
   options,
   value,
+  multiple = false,
   error,
   onChange,
 }: {
@@ -51,10 +52,14 @@ function ChoiceGroup({
   legend: string;
   hint?: string;
   options: BriefOption[];
-  value: string;
+  /** Choix unique (string) ou multiple (string[]). */
+  value: string | string[];
+  multiple?: boolean;
   error?: string;
   onChange: (v: string) => void;
 }) {
+  const isOn = (v: string) =>
+    Array.isArray(value) ? value.includes(v) : value === v;
   return (
     <fieldset
       className="brief-fieldset"
@@ -68,13 +73,13 @@ function ChoiceGroup({
         {options.map((o) => (
           <label
             key={o.value}
-            className={`brief-chip${value === o.value ? " is-selected" : ""}`}
+            className={`brief-chip${isOn(o.value) ? " is-selected" : ""}`}
           >
             <input
-              type="radio"
+              type={multiple ? "checkbox" : "radio"}
               name={name}
               value={o.value}
-              checked={value === o.value}
+              checked={isOn(o.value)}
               onChange={() => onChange(o.value)}
             />
             {o.label}
@@ -218,19 +223,28 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
     >
       <ChoiceGroup
         name="projectType"
-        legend="1. Quel type de projet ?"
+        legend="1. Quel est votre projet ?"
         options={PROJECT_TYPES}
         value={form.projectType}
         error={errors.projectType}
         onChange={(v) => set("projectType", v)}
       />
       <ChoiceGroup
-        name="usage"
-        legend="2. Où sera-t-il diffusé ?"
-        options={USAGES}
-        value={form.usage}
-        error={errors.usage}
-        onChange={(v) => set("usage", v)}
+        name="needs"
+        legend="2. De quoi avez-vous besoin ?"
+        hint="Plusieurs choix possibles."
+        options={NEEDS}
+        value={form.needs}
+        multiple
+        error={errors.needs}
+        onChange={(v) =>
+          set(
+            "needs",
+            form.needs.includes(v)
+              ? form.needs.filter((n) => n !== v)
+              : [...form.needs, v]
+          )
+        }
       />
       <ChoiceGroup
         name="deadline"
@@ -261,7 +275,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
           maxLength={LIMITS.message}
           value={form.message}
           onChange={(e) => set("message", e.target.value)}
-          placeholder="Ex. : un spot de 20 s pour lancer notre nouvelle gamme, ambiance nocturne et urbaine."
+          placeholder="Ex. : série 6 × 52 min pour une plateforme, 15 plans d’effets à prévisualiser avant le tournage de mars."
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
         />

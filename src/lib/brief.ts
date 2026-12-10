@@ -12,22 +12,24 @@ export interface BriefOption {
   label: string;
 }
 
+/** Format du projet — cinéma, séries et plateformes en priorité. */
 export const PROJECT_TYPES: BriefOption[] = [
+  { value: "long-metrage", label: "Long métrage cinéma" },
+  { value: "serie-tv", label: "Série TV" },
+  { value: "plateforme", label: "Série ou film plateforme (streaming, VOD)" },
+  { value: "court-metrage", label: "Court métrage" },
   { value: "pub", label: "Pub / film de marque" },
-  { value: "social", label: "Contenus réseaux sociaux" },
-  { value: "clip", label: "Clip musical" },
-  { value: "previz", label: "Prévisualisation avant tournage" },
-  { value: "moodboard", label: "Moodboard / images clés" },
-  { value: "conseil", label: "Conseil & workflow IA" },
-  { value: "autre", label: "Autre / je ne sais pas encore" },
+  { value: "autre", label: "Autre" },
 ];
 
-export const USAGES: BriefOption[] = [
-  { value: "web-social", label: "Web & réseaux sociaux" },
-  { value: "tv-cinema", label: "TV / cinéma" },
-  { value: "evenement", label: "Événement / salon" },
-  { value: "interne", label: "Usage interne / pitch" },
-  { value: "a-definir", label: "À définir" },
+/** Ce dont la production a besoin (plusieurs choix possibles). */
+export const NEEDS: BriefOption[] = [
+  { value: "storyboard", label: "Storyboard & prévisualisation" },
+  { value: "hybride", label: "Tournage hybride (plans IA + plans tournés)" },
+  { value: "sfx", label: "SFX / effets visuels" },
+  { value: "plans-ia", label: "Plans ou séquences IA" },
+  { value: "direction-artistique", label: "Moodboard & direction artistique" },
+  { value: "workflow-ia", label: "Workflow IA pour vos équipes" },
 ];
 
 export const DEADLINES: BriefOption[] = [
@@ -38,11 +40,11 @@ export const DEADLINES: BriefOption[] = [
 ];
 
 export const BUDGETS: BriefOption[] = [
-  { value: "lt-5k", label: "Moins de 5 k€" },
-  { value: "5-15k", label: "5 à 15 k€" },
-  { value: "15-50k", label: "15 à 50 k€" },
-  { value: "gt-50k", label: "Plus de 50 k€" },
-  { value: "inconnu", label: "Je ne sais pas encore" },
+  { value: "lt-10k", label: "Moins de 10 k€" },
+  { value: "10-50k", label: "10 à 50 k€" },
+  { value: "50-150k", label: "50 à 150 k€" },
+  { value: "gt-150k", label: "Plus de 150 k€" },
+  { value: "inconnu", label: "À définir ensemble" },
 ];
 
 export const LIMITS = {
@@ -55,7 +57,7 @@ export const LIMITS = {
 
 export interface BriefInput {
   projectType: string;
-  usage: string;
+  needs: string[];
   deadline: string;
   budget: string;
   message: string;
@@ -98,7 +100,9 @@ export function validateBrief(raw: unknown): BriefValidation {
 
   const data: BriefInput = {
     projectType: str(r.projectType),
-    usage: str(r.usage),
+    needs: Array.isArray(r.needs)
+      ? Array.from(new Set(r.needs.filter((n): n is string => typeof n === "string")))
+      : [],
     deadline: str(r.deadline),
     budget: str(r.budget),
     message: str(r.message),
@@ -114,8 +118,8 @@ export function validateBrief(raw: unknown): BriefValidation {
 
   if (!inOptions(data.projectType, PROJECT_TYPES))
     errors.projectType = "Choisissez un type de projet.";
-  if (!inOptions(data.usage, USAGES))
-    errors.usage = "Indiquez où la vidéo sera diffusée.";
+  if (data.needs.length === 0 || !data.needs.every((n) => inOptions(n, NEEDS)))
+    errors.needs = "Choisissez au moins un besoin.";
   if (!inOptions(data.deadline, DEADLINES))
     errors.deadline = "Indiquez un délai.";
   if (!inOptions(data.budget, BUDGETS))
@@ -146,8 +150,8 @@ export function formatBriefText(b: BriefInput): string {
   return [
     `Nouveau brief Jenial`,
     ``,
-    `Type de projet : ${labelOf(b.projectType, PROJECT_TYPES)}`,
-    `Diffusion      : ${labelOf(b.usage, USAGES)}`,
+    `Format         : ${labelOf(b.projectType, PROJECT_TYPES)}`,
+    `Besoins        : ${b.needs.map((n) => labelOf(n, NEEDS)).join(", ")}`,
     `Délai          : ${labelOf(b.deadline, DEADLINES)}`,
     `Budget         : ${labelOf(b.budget, BUDGETS)}`,
     ``,
