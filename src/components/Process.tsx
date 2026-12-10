@@ -91,7 +91,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
       kind: "image",
       src: "/realisations/nb-dj-final.jpg",
       alt: "Le plan final du DJ zombie",
-      caption: "3. le plan final (vidéo en cours de rendu)",
+      caption: "3. le plan final",
     },
   },
   {
