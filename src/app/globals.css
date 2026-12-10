@@ -391,6 +391,14 @@ footer *:focus-visible {
 .process-script p { margin: 0 0 .5em; }
 .process-script .process-slug { font-weight: 700; text-transform: uppercase; }
 .process-step-head { align-items: center; }
+.process-genres { margin-top: 56px; }
+.process-genres-title { font-size: 17px; color: var(--muted); margin: 0 0 16px; }
+.process-genres ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.process-genres figure { margin: 0; }
+.process-genres video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--abysse); }
+.process-genres figcaption { font-size: 10.5px; color: var(--muted); padding-top: 8px; letter-spacing: .06em; }
+@media (max-width: 1024px) { .process-genres ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .process-genres ul { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 1024px) {
   .process-grid { grid-template-columns: repeat(2, 1fr); }
 }
