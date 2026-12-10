@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Ancien domaine : tout le trafic studioxr.one part en 308 vers le
+  // domaine canonique, chemin et query conservés (SEO : une seule copie).
+  async redirects() {
+    return ["studioxr.one", "www.studioxr.one"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://studio.jenial.fr/:path*",
+      permanent: true,
+    }));
+  },
 };
 
 export default nextConfig;
