@@ -1,136 +1,105 @@
 interface Pillar {
-  num: string;
-  tag: string;
-  title: string;
-  intro: string;
-  bullets: string[];
+  /** Le verbe : c'est le titre de la colonne. */
+  verb: string;
+  /** Une ligne de bénéfice, sans jargon. */
+  benefit: string;
+  /** Deux exemples concrets au maximum. */
+  bullets: [string, string];
+  href: string;
+  /** Visuel réel tiré de nos projets (public/realisations, public/films). */
+  image: { src: string; alt: string };
 }
 
 const PILLARS: Pillar[] = [
   {
-    num: "01",
-    tag: "PRÉPA PROD",
-    title: "Voir avant.",
-    intro:
-      "Décors. Storyboards. Animatics. Continuité. Le tournage commence ici.",
-    bullets: [
-      "Décors IA avant / après",
-      "Storyboards & animatics",
-      "Découpage technique",
-      "Moodboards alignés brief",
-    ],
+    verb: "Anticiper",
+    benefit: "Voir le film avant de le tourner.",
+    bullets: ["Storyboard et animatique", "Essais de décors sur vos repérages"],
+    href: "/parcours/prepa-prod",
+    image: { src: "/realisations/perroquet-storyboard.jpg", alt: "Planche de storyboard au crayon : un garçon et un perroquet dans un salon" },
   },
   {
-    num: "02",
-    tag: "PRODUCTION HYBRIDE",
-    title: "Augmenter sans perturber.",
-    intro:
-      "Plans IA dans vos rushes. Outils par corps de métier. Le récit reste roi.",
-    bullets: [
-      "Plans IA insertion rushes",
-      "Apps par corps de métier",
-      "Assistant scripte / cadre",
-      "VR · AR · expériences immersives",
-    ],
+    verb: "Ajouter",
+    benefit: "Les plans impossibles ou manquants, sans retourner.",
+    bullets: ["Foules, effets, météo", "Le plan qui manque au montage"],
+    href: "/parcours/tournage",
+    image: { src: "/realisations/ajouter-explosion.jpg", alt: "Un homme court devant une explosion, plan généré pour une séquence d’action" },
   },
   {
-    num: "03",
-    tag: "POST PROD & CONSEIL",
-    title: "Étalonner. Transmettre.",
-    intro:
-      "Pipeline HDR. Audits workflow. Formations équipes. Le plateau, ensuite.",
-    bullets: [
-      "Profondeur 8 → 32 bits float",
-      "Pipeline HDR & EXR",
-      "Audit workflow IA",
-      "Formations équipes prod",
-    ],
+    verb: "Affiner",
+    benefit: "Sauver une prise et finir le film.",
+    bullets: ["Image et son réparés", "Musique et versions étrangères"],
+    href: "/parcours/post-prod",
+    image: { src: "/realisations/affiner-reverbere.jpg", alt: "Rue de nuit sous un réverbère, plan sombre étalonné" },
   },
 ];
 
 export default function Pillars() {
   return (
-    <section style={{ padding: "160px 0", background: "#fff" }}>
+    <section style={{ padding: "120px 0", background: "#fff" }}>
       <div className="container-x">
-        <div className="section-eyebrow">
-          <span className="mono">MÉTHODE · 02</span>
-        </div>
         <h2 className="display section-title">
-          TROIS MÉTIERS.
+          ANTICIPER.
           <br />
-          UNE SEULE
+          AJOUTER.
           <br />
-          MÉTHODE.
+          AFFINER.
         </h2>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
             gap: 1,
             background: "var(--line)",
             border: "1px solid var(--line)",
           }}
         >
           {PILLARS.map((p) => (
-            <div
-              key={p.num}
+            <a
+              key={p.verb}
+              href={p.href}
               style={{
-                position: "relative",
-                padding: "48px 40px",
+                display: "block",
+                padding: "0 0 36px",
                 background: "#fff",
-                transition: "background .3s",
+                color: "inherit",
+                textDecoration: "none",
               }}
             >
-              <div
-                className="display"
-                style={{
-                  fontSize: 96,
-                  color: "var(--anse)",
-                  lineHeight: 0.8,
-                  marginBottom: 24,
-                }}
-              >
-                {p.num}
-              </div>
-              <span
-                className="mono"
-                style={{
-                  color: "var(--muted)",
-                  marginBottom: 16,
-                  display: "block",
-                }}
-              >
-                {p.tag}
-              </span>
+              <img
+                src={p.image.src}
+                alt={p.image.alt}
+                loading="lazy"
+                width={960}
+                height={540}
+                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", marginBottom: 28 }}
+              />
+              <div style={{ padding: "0 36px" }}>
               <h3
                 className="display"
-                style={{
-                  fontSize: 32,
-                  marginBottom: 16,
-                  letterSpacing: "0.02em",
-                }}
+                style={{ fontSize: 40, marginBottom: 12, letterSpacing: "0.02em" }}
               >
-                {p.title}
+                {p.verb}
               </h3>
               <p
                 style={{
-                  color: "var(--muted)",
-                  fontSize: 15.5,
-                  marginBottom: 24,
-                  lineHeight: 1.6,
+                  color: "var(--fg)",
+                  fontSize: 17,
+                  marginBottom: 20,
+                  lineHeight: 1.5,
                 }}
               >
-                {p.intro}
+                {p.benefit}
               </p>
-              <ul style={{ listStyle: "none", marginBottom: 24 }}>
+              <ul style={{ listStyle: "none", margin: 0 }}>
                 {p.bullets.map((b) => (
                   <li
                     key={b}
                     style={{
                       padding: "8px 0 8px 20px",
-                      fontSize: 14,
-                      color: "var(--fg)",
+                      fontSize: 14.5,
+                      color: "var(--muted)",
                       borderTop: "1px solid var(--line)",
                       position: "relative",
                     }}
@@ -151,7 +120,8 @@ export default function Pillars() {
                   </li>
                 ))}
               </ul>
-            </div>
+              </div>
+            </a>
           ))}
         </div>
       </div>

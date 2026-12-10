@@ -127,7 +127,7 @@ export default function Capacities({ capacities }: CapacitiesProps) {
     >
       <div className="container-x">
         <div className="section-eyebrow">
-          <span className="mono">CAPACITÉS · 01</span>
+          <span className="mono">CAPACITÉS</span>
         </div>
         <h2 className="display section-title">
           UNE BOÎTE

@@ -21,7 +21,7 @@ export default function CaseStudies({ caseStudies }: CaseStudiesProps) {
     >
       <div className="container-x">
         <div className="section-eyebrow">
-          <span className="mono">ÉTUDES DE CAS · 03</span>
+          <span className="mono">ÉTUDES DE CAS</span>
         </div>
         <h2 className="display section-title">
           LA PREUVE,

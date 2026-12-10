@@ -13,6 +13,7 @@ import {
   FALLBACK_ENGAGEMENTS,
   type EngagementFallback,
 } from "@/lib/content-fallback";
+import { resolveBookingUrl } from "@/lib/booking";
 
 export const revalidate = 60;
 
@@ -37,6 +38,7 @@ interface SanityManifestoVideo {
 
 interface SanitySettings {
   contactEmail?: string;
+  calendlyUrl?: string;
   engagements?: { number?: string; title?: string; description?: string }[];
   manifestoVideo?: SanityManifestoVideo;
 }
@@ -622,7 +624,11 @@ export default async function ManifestePage() {
         </div>
       </section>
 
-      <CTAFinal contactEmail={contactEmail} variant="dark" />
+      <CTAFinal
+        contactEmail={contactEmail}
+        bookingUrl={resolveBookingUrl(settings?.calendlyUrl)}
+        variant="dark"
+      />
 
       <Marquee
         items={[

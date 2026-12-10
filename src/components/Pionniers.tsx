@@ -22,7 +22,7 @@ export default function Pionniers({ projects }: PionniersProps) {
     >
       <div className="container-x">
         <div className="section-eyebrow">
-          <span className="mono">PIONNIERS · 05</span>
+          <span className="mono">PIONNIERS</span>
         </div>
         <h2 className="display section-title">
           DEPUIS 2014,
