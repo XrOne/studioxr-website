@@ -61,14 +61,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     deliverable: "La planche de vos plans, à valider image par image.",
     checkpoint: true,
     visual: {
-      kind: "grid",
-      images: [
-        { src: "/realisations/nb-01b.jpg", alt: "Le DJ et la soirée blanche autour de la piscine" },
-        { src: "/realisations/nb-03a.jpg", alt: "La star descend l’escalier avec sa famille" },
-        { src: "/realisations/nb-04a.jpg", alt: "La salle du restaurant face à la mer" },
-        { src: "/realisations/nb-23a.jpg", alt: "La star souffle les bougies de ses 70 ans" },
-      ],
-      caption: "Nuit blanche : 4 des 51 images clés",
+      kind: "image",
+      src: "/realisations/nb-dj-storyboard.jpg",
+      alt: "Storyboard du plan du DJ zombie : la main sur la platine, puis le DJ",
+      caption: "Nuit blanche, le DJ : 1. l’image du storyboard",
     },
   },
   {
@@ -79,10 +75,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: false,
     visual: {
       kind: "video",
-      src: "/realisations/nb-previz.mp4",
-      poster: "/realisations/nb-previz.jpg",
-      alt: "Previz 3D du plan de l’escalier : la caméra suit la famille",
-      caption: "Nuit blanche : la previz 3D cale la caméra",
+      src: "/realisations/nb-dj-previz.mp4",
+      poster: "/realisations/nb-dj-previz.jpg",
+      alt: "Previz 3D du même plan : travelling arrière de la main au DJ",
+      caption: "2. la previz 3D : caméra et personnage",
     },
   },
   {
@@ -93,9 +89,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: true,
     visual: {
       kind: "image",
-      src: "/realisations/nb-look35.jpg",
-      alt: "Le même plan avant et après l’étalonnage pellicule 35 mm",
-      caption: "Nuit blanche : image brute, puis look pellicule 35 mm",
+      src: "/realisations/nb-dj-final.jpg",
+      alt: "Le plan final du DJ zombie",
+      caption: "3. le plan final (vidéo en cours de rendu)",
     },
   },
   {
