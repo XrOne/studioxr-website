@@ -10,6 +10,7 @@ export type ProcessVisual =
   | { kind: "script"; slug: string; lines: string[]; meta: string }
   | { kind: "grid"; images: { src: string; alt: string }[]; caption: string }
   | { kind: "video"; src: string; poster: string; alt: string; caption: string }
+  | { kind: "image"; src: string; alt: string; caption: string }
   | { kind: "formats"; src: string; alt: string; caption: string };
 
 export interface ProcessStep {
@@ -31,9 +32,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: true,
     visual: {
       kind: "script",
-      slug: "INT. Maison d’Ugi — Jour",
-      lines: ["UGI, 10 ans, et PACO, le perroquet vert et bleu.", "Couleurs chaudes. Objets marocains, cubains, manouches."],
-      meta: "Point de départ réel : La Voix du Perroquet",
+      slug: "EXT. Pont piscine du paquebot — Nuit",
+      lines: ["Soirée blanche en pleine mer. Au restaurant, une star fête ses 70 ans.", "Une contagion gagne le navire, plan après plan."],
+      meta: "Nuit blanche : 41 plans, 2 min 51",
     },
   },
   {
@@ -45,12 +46,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
     visual: {
       kind: "grid",
       images: [
-        { src: "/realisations/ado-p001-v1.jpg", alt: "Piste de style 1 pour le premier plan d’Ado" },
-        { src: "/realisations/ado-p001-v2.jpg", alt: "Piste de style 2 pour le même plan" },
-        { src: "/realisations/ado-p001-v3.jpg", alt: "Piste de style 3 pour le même plan" },
-        { src: "/realisations/ado-p001-v4.jpg", alt: "Piste de style 4 pour le même plan" },
+        { src: "/realisations/nb-fiche-star.jpg", alt: "Fiche personnage de la star de 70 ans" },
+        { src: "/realisations/nb-fiche-famille.jpg", alt: "Fiche des petits-enfants" },
+        { src: "/realisations/nb-fiche-zombie.jpg", alt: "Fiche de référence du style des zombies" },
+        { src: "/realisations/nb-fiche-horde.jpg", alt: "Essai des zombies en situation sur le pont" },
       ],
-      caption: "Ado : quatre pistes pour un même plan",
+      caption: "Nuit blanche : fiches personnages et zombies",
     },
   },
   {
@@ -62,12 +63,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
     visual: {
       kind: "grid",
       images: [
-        { src: "/realisations/declics-3c-planche.jpg", alt: "Planche du plan 3C de Déclics" },
-        { src: "/realisations/declics-1d-planche.jpg", alt: "Planche du plan 1D de Déclics" },
-        { src: "/realisations/declics-3b-planche.jpg", alt: "Planche du plan 3B de Déclics" },
-        { src: "/realisations/perroquet-storyboard.jpg", alt: "Planche de La Voix du Perroquet" },
+        { src: "/realisations/nb-01b.jpg", alt: "Le DJ et la soirée blanche autour de la piscine" },
+        { src: "/realisations/nb-03a.jpg", alt: "La star descend l’escalier avec sa famille" },
+        { src: "/realisations/nb-04a.jpg", alt: "La salle du restaurant face à la mer" },
+        { src: "/realisations/nb-23a.jpg", alt: "La star souffle les bougies de ses 70 ans" },
       ],
-      caption: "Déclics et Perroquet : la planche avant l’animation",
+      caption: "Nuit blanche : 4 des 51 images clés",
     },
   },
   {
@@ -78,10 +79,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: false,
     visual: {
       kind: "video",
-      src: "/realisations/process-animation.mp4",
-      poster: "/realisations/process-animation.jpg",
-      alt: "Le plan 3C de Déclics, animé à partir de sa planche",
-      caption: "Déclics : la planche 3C devenue plan",
+      src: "/realisations/nb-previz.mp4",
+      poster: "/realisations/nb-previz.jpg",
+      alt: "Previz 3D du plan de l’escalier : la caméra suit la famille",
+      caption: "Nuit blanche : la previz 3D cale la caméra",
     },
   },
   {
@@ -91,11 +92,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     deliverable: "Le film monté, à relire avec nous.",
     checkpoint: true,
     visual: {
-      kind: "video",
-      src: "/realisations/process-montage.mp4",
-      poster: "/realisations/process-montage.jpg",
-      alt: "Raccord monté entre deux plans d’une femme à la fenêtre",
-      caption: "Deux plans raccordés au montage",
+      kind: "image",
+      src: "/realisations/nb-look35.jpg",
+      alt: "Le même plan avant et après l’étalonnage pellicule 35 mm",
+      caption: "Nuit blanche : image brute, puis look pellicule 35 mm",
     },
   },
   {
@@ -205,6 +205,14 @@ function ProcessMedia({ visual }: { visual: ProcessVisual }) {
     return (
       <figure className="process-media">
         <video src={visual.src} poster={visual.poster} muted loop autoPlay playsInline preload="none" aria-label={visual.alt} />
+        <figcaption className="mono">{visual.caption}</figcaption>
+      </figure>
+    );
+  }
+  if (visual.kind === "image") {
+    return (
+      <figure className="process-media">
+        <img src={visual.src} alt={visual.alt} loading="lazy" width={960} height={540} />
         <figcaption className="mono">{visual.caption}</figcaption>
       </figure>
     );

@@ -376,7 +376,7 @@ footer *:focus-visible {
 }
 /* Visuel de chaque étape : médias réels, 16:9, collé en haut de la carte. */
 .process-media { margin: 0 -32px 10px; }
-.process-media > video, .process-grid4, .process-formats, .process-script {
+.process-media > video, .process-media > img, .process-grid4, .process-formats, .process-script {
   display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--abysse);
 }
 .process-media figcaption { font-size: 10.5px; color: var(--muted); padding: 8px 32px 0; letter-spacing: .06em; }
