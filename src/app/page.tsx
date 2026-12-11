@@ -12,6 +12,7 @@ import Pionniers from "@/components/Pionniers";
 import Logiciels from "@/components/Logiciels";
 import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
+import StartupSupport from "@/components/StartupSupport";
 
 import type { Metadata } from "next";
 import {
@@ -194,6 +195,7 @@ export default async function HomePage() {
           contactEmail={settings.contactEmail}
           bookingUrl={bookingUrl}
         />
+        <StartupSupport />
       </main>
       <Footer
         contactEmail={settings.contactEmail}
