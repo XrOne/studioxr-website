@@ -34,7 +34,7 @@ interface SanitySettings {
 const NEXT_STEPS = [
   ["48 h", "On lit votre brief et on vous envoie une première proposition : approche, budget, planning."],
   ["30 min", "Un appel pour affiner ensemble. On vous dit ce qu'on peut faire, et ce qu'on déconseille."],
-  ["Go", "Vous validez, on lance l'étape 02 : la direction créative."],
+  ["Go", "Vous validez, on lance l'étape 02 : la direction artistique."],
 ] as const;
 
 export default async function BriefPage() {

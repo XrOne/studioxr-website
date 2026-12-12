@@ -1,48 +1,58 @@
 import type { Metadata } from "next";
-import {
-  Anton,
-  IBM_Plex_Sans_Arabic,
-  Inter,
-  JetBrains_Mono,
-  Noto_Kufi_Arabic,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
+// Polices hébergées dans le site (src/app/fonts/README.md) : le build ne
+// télécharge rien chez Google Fonts. Graisses écrites en toutes lettres
+// (next/font refuse les expressions).
+const anton = localFont({
+  src: [{ path: "../fonts/anton-latin-400.woff2", weight: "400", style: "normal" }],
   display: "swap",
   variable: "--font-anton",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const inter = localFont({
+  src: [
+    { path: "../fonts/inter-latin-var.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/inter-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inter-latin-var.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/inter-latin-var.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/inter-latin-var.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-inter",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrains = localFont({
+  src: [
+    { path: "../fonts/jetbrains-mono-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/jetbrains-mono-latin-var.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-jetbrains",
 });
 
 // Arabe : Inter et Anton n'ont pas de glyphes arabes. IBM Plex Sans Arabic
-// (texte) et Noto Kufi Arabic (titres) ; preload désactivé pour que seules
-// les pages /ar téléchargent ces fichiers.
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+// (texte) et Noto Kufi Arabic (titres), sous-ensemble arabe ; preload
+// désactivé pour que seules les pages /ar téléchargent ces fichiers.
+const plexArabic = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-sans-arabic-arabic-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic-arabic-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic-arabic-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/ibm-plex-sans-arabic-arabic-700.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   preload: false,
   variable: "--font-arabic",
 });
 
-const kufiArabic = Noto_Kufi_Arabic({
-  subsets: ["arabic"],
-  weight: ["600", "700", "800"],
+const kufiArabic = localFont({
+  src: [
+    { path: "../fonts/noto-kufi-arabic-arabic-var.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/noto-kufi-arabic-arabic-var.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/noto-kufi-arabic-arabic-var.woff2", weight: "800", style: "normal" },
+  ],
   display: "swap",
   preload: false,
   variable: "--font-arabic-display",

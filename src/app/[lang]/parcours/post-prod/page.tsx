@@ -12,7 +12,7 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     title: "Post-prod",
-    description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, doublage et musique, livrés au format de votre conformation.",
+    description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, étalonnage, upscale et HDR, livrés au format de votre conformation.",
     path: "/parcours/post-prod",
   });
 }
@@ -58,7 +58,7 @@ const offers: Offer[] = [
 
 const steps: Step[] = [
   { title: "Vous envoyez le plan", text: "Le rush, l’EDL ou un export du montage, et vos références d’étalonnage." },
-  { title: "On fait un essai", text: "Sur un plan, lu dans votre montage, avec les plans voisins." },
+  { title: "On fait un test", text: "Sur un plan, lu dans votre montage, avec les plans voisins." },
   { title: "Vous validez", text: "Image, son, montage : chaque poste valide sa part. Le chiffrage se fait au plan." },
   { title: "On livre", text: "Au format de votre conformation, avec une fiche de provenance par plan." },
 ];
@@ -69,7 +69,7 @@ export default function Page() {
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-14.jpg" alt="" /><div className="wrap">
         <p className="context">Post-prod</p><h1 tabIndex={-1}>Sauver une prise. Finir le film.</h1>
-        <p className="intro">Plan sous-exposé, perche dans le champ, réplique couverte par le vent, musique temporaire. On traite le plan ou la piste, on le teste dans votre montage, et on livre au format de votre conformation.</p>
+        <p className="intro">Plan sous-exposé, perche dans le champ, réplique couverte par le vent, archive HD à livrer en 4K. On traite le plan ou la piste, on le teste dans votre montage, et on livre au format de votre conformation.</p>
         <div className="lead-links"><Link className="button" href="/brief">Envoyer un plan à tester</Link><Link href="/manifeste">Lire nos engagements sur les interprètes</Link></div>
       </div></header>
       <Offers id="interventions" title="Ce qu’on traite" intro="Une fiche par intervention. Chaque plan est testé dans votre montage avant d’être livré." offers={offers} />

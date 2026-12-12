@@ -53,7 +53,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
     img: "/realisations/declics-1d-planche.jpg",
     alt: "Planche de découpage d'un plan de Déclics",
     title: "Dépouillement & découpage",
-    desc: "Le scénario devient une liste de plans, de décors et d'effets à produire.",
+    desc: "Le scénario devient une liste de plans, de décors et de SFX à produire.",
   },
   {
     img: "/realisations/perroquet-storyboard.jpg",

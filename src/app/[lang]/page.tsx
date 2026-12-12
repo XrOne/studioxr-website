@@ -10,6 +10,7 @@ import Process from "@/components/Process";
 import ManifesteDifference from "@/components/ManifesteDifference";
 import Pionniers from "@/components/Pionniers";
 import Logiciels from "@/components/Logiciels";
+import Workflow from "@/components/Workflow";
 import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 import StartupSupport from "@/components/StartupSupport";
@@ -163,6 +164,7 @@ export default async function HomePage() {
         <ManifesteDifference />
         <Pionniers projects={legacyProjects} />
         <Logiciels />
+        <Workflow />
         <CTAFinal
           contactEmail={settings.contactEmail}
           bookingUrl={bookingUrl}
