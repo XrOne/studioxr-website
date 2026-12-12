@@ -4,10 +4,10 @@ import Marquee from "@/components/Marquee";
 import CasesStrip from "@/components/CasesStrip";
 import ManifesteTeaser from "@/components/ManifesteTeaser";
 import ProductionStages from "@/components/ProductionStages";
+import GenreReel from "@/components/GenreReel";
 import Pillars from "@/components/Pillars";
 import Process from "@/components/Process";
 import ManifesteDifference from "@/components/ManifesteDifference";
-import CaseStudies from "@/components/CaseStudies";
 import Pionniers from "@/components/Pionniers";
 import Logiciels from "@/components/Logiciels";
 import CTAFinal from "@/components/CTAFinal";
@@ -24,18 +24,15 @@ import {
 } from "@/lib/seo";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import {
-  ALL_CASE_STUDIES_QUERY,
   ALL_LEGACY_PROJECTS_QUERY,
   ALL_PARTNERS_QUERY,
   SETTINGS_QUERY,
 } from "@/sanity/lib/queries";
 
 import {
-  FALLBACK_CASE_STUDIES,
   FALLBACK_LEGACY_PROJECTS,
   FALLBACK_PARTNERS,
   FALLBACK_SETTINGS,
-  type CaseStudyFallback,
   type LegacyProjectFallback,
   type PartnerFallback,
   type SettingsFallback,
@@ -49,18 +46,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   socialTitle: DEFAULT_TITLE,
 });
-
-interface SanityCaseStudy {
-  _id: string;
-  title: string;
-  slug?: string;
-  client?: string;
-  production?: string;
-  tag?: string;
-  category?: string;
-  order?: number;
-  shortDescription?: string;
-}
 
 interface SanityPartner {
   _id: string;
@@ -89,15 +74,10 @@ interface SanitySettings {
 
 export default async function HomePage() {
   const [
-    caseStudiesRes,
     legacyProjectsRes,
     partnersRes,
     settingsRes,
   ] = await Promise.all([
-    fetchSanity<SanityCaseStudy[]>({
-      query: ALL_CASE_STUDIES_QUERY,
-      tags: ["caseStudy"],
-    }),
     fetchSanity<SanityLegacyProject[]>({
       query: ALL_LEGACY_PROJECTS_QUERY,
       tags: ["legacyProject"],
@@ -111,22 +91,6 @@ export default async function HomePage() {
       tags: ["settings"],
     }),
   ]);
-
-  const caseStudies: CaseStudyFallback[] =
-    caseStudiesRes && caseStudiesRes.length > 0
-      ? caseStudiesRes.map((cs, i) => ({
-          _id: cs._id,
-          title: cs.title,
-          slug: cs.slug || cs._id,
-          client: cs.client,
-          production: cs.production,
-          tag: cs.tag || "",
-          category: cs.category || "tournage-hybride",
-          order: cs.order ?? i,
-          shortDescription: cs.shortDescription || "",
-          bgVariant: ((i % 3) + 1) as 1 | 2 | 3,
-        }))
-      : FALLBACK_CASE_STUDIES;
 
   const legacyProjects: LegacyProjectFallback[] =
     legacyProjectsRes && legacyProjectsRes.length > 0
@@ -183,12 +147,12 @@ export default async function HomePage() {
         <Hero />
         <Marquee className="hero-band" />
         <ProductionStages />
+        <GenreReel />
         <CasesStrip partners={partners} />
         <ManifesteTeaser />
         <Pillars />
         <Process />
         <ManifesteDifference />
-        <CaseStudies caseStudies={caseStudies} />
         <Pionniers projects={legacyProjects} />
         <Logiciels />
         <CTAFinal

@@ -174,7 +174,7 @@ export default function Realisations() {
           <article className="rz-card" aria-labelledby="rz-declics">
             <div className="rz-split">
               <div className="rz-text">
-                <p className="rz-meta">01 · Série · ARTE · 13 × 26 min · 2025</p>
+                <p className="rz-meta">Série · ARTE · 13 × 26 min · 2025</p>
                 <h3 id="rz-declics" className="display">Déclics</h3>
                 <p className="rz-tag">Là où est né Jenial</p>
                 <p>
@@ -238,7 +238,7 @@ export default function Realisations() {
 
         {show("previs") && (
           <article className="rz-card" aria-labelledby="rz-perroquet">
-            <p className="rz-meta">02 · Prévisualisation · long métrage en préparation</p>
+            <p className="rz-meta">Prévisualisation · long métrage en préparation</p>
             <h3 id="rz-perroquet" className="display">La Voix du Perroquet</h3>
             <p className="rz-tag">Storyboard réaliste · fait dans Cinem-IA</p>
             <div className="rz-split">
@@ -284,7 +284,7 @@ export default function Realisations() {
 
         {show("court") && (
           <article className="rz-card" aria-labelledby="rz-ado">
-            <p className="rz-meta">03 · Court métrage IA · en préparation</p>
+            <p className="rz-meta">Court métrage IA · en préparation</p>
             <h3 id="rz-ado" className="display">Ado</h3>
             <p className="rz-tag">Fait avec Jenial Studio</p>
             <dl className="rz-stats">

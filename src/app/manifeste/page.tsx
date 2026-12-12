@@ -185,17 +185,21 @@ export default async function ManifestePage() {
             }}
           />
         ) : (
-          /* Fallback cinématique si aucun média Sanity n'est configuré */
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              zIndex: 0,
-              background:
-                "radial-gradient(1200px circle at 30% 40%, rgba(14,124,155,0.5), transparent 60%), radial-gradient(900px circle at 75% 65%, rgba(94,200,214,0.3), transparent 60%), linear-gradient(135deg, #061421 0%, #0A1F2C 50%, #0E2A3D 100%)",
-            }}
-          />
+          /* Sans média Sanity : une image réelle de nos films, assombrie pour le titre */
+          <>
+            <Image
+              src="/films/hero-v2.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              style={{ objectFit: "cover", objectPosition: "center 30%", zIndex: 0 }}
+            />
+            <div
+              aria-hidden="true"
+              style={{ position: "absolute", inset: 0, zIndex: 0, background: "rgba(10,31,44,0.55)" }}
+            />
+          </>
         )}
 
         {/* 1b. Couche mobile dédiée — affichée < 768px uniquement si configurée */}
@@ -493,7 +497,7 @@ export default async function ManifestePage() {
                 </span>{" "}
                 vraiment.
               </h3>
-              <ol style={posListStyle} start={1}>
+              <ul style={posListStyle}>
                 {[
                   "Les décors deviennent visualisables avant tournage. Plus de mauvaises surprises sur site.",
                   "Le découpage technique se construit en heures, plus en jours.",
@@ -503,13 +507,13 @@ export default async function ManifestePage() {
                   "Le standard cinéma monte. Le médiocre devient instantanément visible.",
                 ].map((line, i) => (
                   <li key={i} style={posListItemStyle}>
-                    <span style={posIndexStyle}>
-                      {String(i + 1).padStart(2, "0")}
+                    <span style={posIndexStyle} aria-hidden="true">
+                      —
                     </span>
                     <span>{line}</span>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
             <div style={posCol}>
               <h3
@@ -525,7 +529,7 @@ export default async function ManifestePage() {
                 <span style={{ color: "var(--corail)" }}>nous</span>{" "}
                 engageons.
               </h3>
-              <ol style={posListStyle} start={1}>
+              <ul style={posListStyle}>
                 {[
                   "Onze ans d'images. Avant que l'IA générative ne devienne un argument commercial.",
                   "Maîtrise complète : développement, pré-prod, tournage, post-prod, formation des équipes.",
@@ -535,13 +539,13 @@ export default async function ManifestePage() {
                   "Conseil indépendant : on vous dit ce qu'il vaut mieux ne pas automatiser.",
                 ].map((line, i) => (
                   <li key={i} style={posListItemStyle}>
-                    <span style={posIndexStyle}>
-                      {String(i + 1).padStart(2, "0")}
+                    <span style={posIndexStyle} aria-hidden="true">
+                      —
                     </span>
                     <span>{line}</span>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </div>
         </div>
@@ -576,7 +580,7 @@ export default async function ManifestePage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
               gap: 1,
               background: "rgba(10,31,44,0.08)",
               border: "1px solid rgba(10,31,44,0.08)",
@@ -588,17 +592,6 @@ export default async function ManifestePage() {
                 key={e.number}
                 style={{ padding: "48px 40px", background: "#fff" }}
               >
-                <div
-                  className="display"
-                  style={{
-                    fontSize: 80,
-                    color: "var(--anse)",
-                    lineHeight: 0.8,
-                    marginBottom: 24,
-                  }}
-                >
-                  {e.number}
-                </div>
                 <h4
                   className="display"
                   style={{

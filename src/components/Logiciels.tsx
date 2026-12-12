@@ -8,7 +8,8 @@ interface Software {
 }
 
 interface PipelineStep {
-  num: string;
+  img: string;
+  alt: string;
   title: string;
   desc: string;
 }
@@ -49,24 +50,28 @@ const SOFTWARES: Software[] = [
 
 const PIPELINE_STEPS: PipelineStep[] = [
   {
-    num: "01",
-    title: "Dépouillement & découpage technique",
-    desc: "Lecture du scénario, extraction des éléments à produire (décors, costumes, accessoires, casting, effets), liste des plans avec valeur, mouvement, raccord. Sortie : fiche scènes + plan de travail prévisionnel.",
+    img: "/realisations/declics-1d-planche.jpg",
+    alt: "Planche de découpage d'un plan de Déclics",
+    title: "Dépouillement & découpage",
+    desc: "Le scénario devient une liste de plans, de décors et d'effets à produire.",
   },
   {
-    num: "02",
+    img: "/realisations/perroquet-storyboard.jpg",
+    alt: "Storyboard au crayon de La Voix du Perroquet",
     title: "Storyboard & animatic",
-    desc: "Illustration des plans clés en 4 traitements selon la cible : crayon (réa), animation (chefs de poste), photoréaliste (production / diffuseur), animatic (timing + son temp).",
+    desc: "Les plans clés dessinés, puis montés au bon rythme.",
   },
   {
-    num: "03",
+    img: "/realisations/nb-dj-previz.jpg",
+    alt: "Previz 3D du plan du DJ dans Nuit blanche",
     title: "Prévisualisation",
-    desc: "Habillage IA des photos de repérage. Previz décor, previz casting, prélighting, plan au sol caméra & électro. Validation avant réunion chefs de poste.",
+    desc: "Caméra, décor et lumière calés avant la réunion des chefs de poste.",
   },
   {
-    num: "04",
+    img: "/realisations/declics-1d-plan.jpg",
+    alt: "Plan final de Déclics issu de la même planche",
     title: "Pré-séquence test",
-    desc: "Séquence vidéo IA conforme au brief (ambiance, casting, décor) — la production valide le concept avant le premier jour de tournage.",
+    desc: "Une séquence vidéo pour valider le concept avant le premier jour de tournage.",
   },
 ];
 
@@ -256,23 +261,26 @@ export default function Logiciels() {
           >
             {PIPELINE_STEPS.map((step) => (
               <li
-                key={step.num}
+                key={step.title}
                 style={{
-                  padding: "36px 32px",
+                  padding: "16px 16px 28px",
                   background: "var(--abysse)",
                 }}
               >
-                <div
-                  className="display"
+                <img
+                  src={step.img}
+                  alt={step.alt}
+                  loading="lazy"
+                  width={480}
+                  height={270}
                   style={{
-                    fontSize: 64,
-                    color: "var(--anse)",
-                    lineHeight: 0.85,
-                    marginBottom: 16,
+                    display: "block",
+                    width: "100%",
+                    aspectRatio: "16 / 9",
+                    objectFit: "cover",
+                    marginBottom: 20,
                   }}
-                >
-                  {step.num}
-                </div>
+                />
                 <h4
                   className="display"
                   style={{
