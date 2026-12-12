@@ -5,19 +5,22 @@ const stages = [
   {
     "label": "Prépa prod",
     "href": "/parcours/prepa-prod",
-    "poster": "/films/extrait-03.jpg",
+    "poster": "/methode/03-images-cles-neo-noir_v001.jpg",
+    "loop": "03-images-cles-neo-noir_v001",
     "description": "Découpage, storyboard, animatique, images pour le financement."
   },
   {
     "label": "Tournage",
     "href": "/parcours/tournage",
-    "poster": "/films/extrait-18.jpg",
+    "poster": "/methode/tournage-foret_v001.jpg",
+    "loop": "tournage-foret_v001",
     "description": "Previz des plans à effets, plans manquants, raccords météo."
   },
   {
     "label": "Post-prod",
     "href": "/parcours/post-prod",
-    "poster": "/films/extrait-14.jpg",
+    "poster": "/methode/06-livraison-film-musical_v001.jpg",
+    "loop": "06-livraison-film-musical_v001",
     "description": "Récupérer un plan, sauver un dialogue, composer la musique."
   }
 ];
@@ -30,7 +33,10 @@ export default function ProductionStages() {
         <div className="stage-grid">
           {stages.map(stage => (
             <Link href={stage.href} key={stage.href} className="stage-card">
-              <img src={stage.poster} alt="" loading="lazy" width="640" height="360" />
+              <video poster={stage.poster} muted loop autoPlay playsInline preload="none" aria-hidden="true" width="640" height="360">
+                <source src={`/methode/${stage.loop}.webm`} type="video/webm" />
+                <source src={`/methode/${stage.loop}.mp4`} type="video/mp4" />
+              </video>
               <div><h3 className="display">{stage.label}</h3><p>{stage.description}</p></div>
             </Link>
           ))}
