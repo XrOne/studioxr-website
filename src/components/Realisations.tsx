@@ -174,7 +174,7 @@ export default function Realisations() {
           <article className="rz-card" aria-labelledby="rz-declics">
             <div className="rz-split">
               <div className="rz-text">
-                <p className="rz-meta">Série · ARTE · 13 × 24 min · 2025</p>
+                <p className="rz-meta">Série · ARTE · 13 × 24 min · mai à décembre 2025</p>
                 <h3 id="rz-declics" className="display">Déclics</h3>
                 <p className="rz-tag">Là où est né Jenial</p>
                 <dl className="rz-stats">
@@ -187,6 +187,16 @@ export default function Realisations() {
                   Saison 2 de la série de vulgarisation scientifique d’ARTE, en théâtre d’ombres. Le plus dur :
                   des silhouettes qui doivent rester lisibles et identiques d’un plan à l’autre. Nous avons
                   construit nos propres workflows pour y arriver, puis livré la série pour la diffusion.
+                </p>
+                <p className="rz-talk">
+                  Retour d’expérience présenté au SATIS 2025.{" "}
+                  <a
+                    href="https://www.moovee.tech/content/agents-ia-et-metiers-audiovisuels"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Voir la table ronde « Agents IA et métiers audiovisuels »
+                  </a>
                 </p>
                 <p className="rz-chain">
                   Storyboard → tri des plans → style par lumière et décor → composition → génération par lots →
