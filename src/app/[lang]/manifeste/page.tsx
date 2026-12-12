@@ -164,8 +164,10 @@ export default async function ManifestePage({
       </header>
 
       <main id="content">
-      {/* HERO — pattern affiche cinéma : image dominante, titre assumé */}
+      {/* HERO — pattern affiche cinéma : image dominante, titre assumé.
+          data-no-zoom : le fond du hero ne s'agrandit pas au clic (MediaLightbox). */}
       <section
+        data-no-zoom
         style={{
           position: "relative",
           minHeight: "100vh",
