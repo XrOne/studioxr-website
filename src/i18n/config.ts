@@ -17,7 +17,7 @@ export const DEFAULT_LOCALE: Locale = "fr";
  *
  * Surcharge possible sans code : NEXT_PUBLIC_PUBLISHED_LOCALES="fr,en,es".
  */
-const PUBLISHED_DEFAULT: Locale[] = ["fr"];
+const PUBLISHED_DEFAULT: Locale[] = ["fr", "en", "es"];
 
 export const PUBLISHED_LOCALES: Locale[] = (() => {
   const raw = process.env.NEXT_PUBLIC_PUBLISHED_LOCALES;
