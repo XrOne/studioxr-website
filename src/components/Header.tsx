@@ -34,7 +34,7 @@ export default function Header() {
             className="display"
             style={{ fontSize: 24, letterSpacing: "0.04em" }}
           >
-            JEN<span style={{ color: "var(--corail)" }}>IA</span>L
+            <img src="/brand/jenial-logo-fond-clair.svg" alt="Jenial" width={145} height={34} style={{ display: "block", height: 34, width: "auto" }} />
           </Link>
 
           <div

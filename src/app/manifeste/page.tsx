@@ -116,7 +116,7 @@ export default async function ManifestePage() {
                 letterSpacing: "0.04em",
               }}
             >
-              JEN<span style={{ color: "var(--corail)" }}>IA</span>L
+              <img src="/brand/jenial-logo-fond-sombre.svg" alt="Jenial" width={137} height={32} style={{ display: "block", height: 32, width: "auto" }} />
             </Link>
             <Link
               href="/"

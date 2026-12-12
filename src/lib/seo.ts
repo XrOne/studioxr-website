@@ -20,15 +20,16 @@ export const DEFAULT_DESCRIPTION =
 export const DEFAULT_CONTACT_EMAIL = "contact@jenial.fr";
 
 /**
- * Image de partage générée par src/app/opengraph-image.tsx. Déclarée
- * explicitement car une page qui définit son propre `openGraph` n'hérite
- * plus de l'image du layout racine.
+ * Vignette de partage : src/app/opengraph-image.jpg (logo à la loutre,
+ * générée par /mnt/project-files/brand/scripts/make_brand_assets.cjs).
+ * Déclarée explicitement car une page qui définit son propre `openGraph`
+ * n'hérite plus de l'image du layout racine.
  */
 const OG_IMAGE = {
-  url: `${SITE_URL}/opengraph-image`,
+  url: `${SITE_URL}/opengraph-image.jpg`,
   width: 1200,
   height: 630,
-  alt: "Studio Jenial — GenAI cinéma, du script au pixel",
+  alt: "Logo Jenial, la loutre : du script au pixel, pour le cinéma, les séries et les plateformes",
 };
 
 /** URL absolue à partir d'un chemin ("/manifeste" → "https://…/manifeste"). */
@@ -49,7 +50,7 @@ interface PageMetadataInput {
 
 /**
  * Metadata par page : canonical propre à la page + Open Graph / X cohérents.
- * L'image OG pointe vers src/app/opengraph-image.tsx.
+ * L'image OG pointe vers src/app/opengraph-image.jpg.
  */
 export function pageMetadata({
   title,
@@ -117,8 +118,8 @@ export function organizationJsonLd({
         alternateName: "Studio Jenial",
         legalName: "XR-ONE SAS",
         url: SITE_URL,
-        logo: absoluteUrl("/images/brand/jenial-wordmark.svg"),
-        image: absoluteUrl("/opengraph-image"),
+        logo: absoluteUrl("/brand/icon-512.png"),
+        image: absoluteUrl("/opengraph-image.jpg"),
         description: DEFAULT_DESCRIPTION,
         email: contactEmail,
         foundingDate: "2014",
