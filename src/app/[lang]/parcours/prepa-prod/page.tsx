@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import Realisations from "@/components/Realisations";
 import { Offers, type Offer } from "@/components/Offers";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Prépa prod",
-  description: "Découpage technique, storyboard, animatique, essais sur vos repérages et dossier visuel pour le financement, à partir de votre scénario.",
-  path: "/parcours/prepa-prod",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Prépa prod",
+    description: "Découpage technique, storyboard, animatique, essais sur vos repérages et dossier visuel pour le financement, à partir de votre scénario.",
+    path: "/parcours/prepa-prod",
+  });
+}
 
 const offers: Offer[] = [
   {

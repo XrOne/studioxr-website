@@ -1,4 +1,13 @@
 import type { Metadata } from "next";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_INFO,
+  PUBLISHED_LOCALES,
+  isLocale,
+  isPublished,
+  localePath,
+  type Locale,
+} from "@/i18n/config";
 
 /**
  * Source unique pour tout ce qui touche au SEO (URL canonique, metadata
@@ -45,6 +54,25 @@ interface PageMetadataInput {
   path: string;
   /** Titre complet pour Open Graph / X si différent du <title>. */
   socialTitle?: string;
+  /** Langue de la page (français par défaut, URL sans préfixe). */
+  locale?: Locale;
+}
+
+/** Normalise le paramètre de route [lang] (valeur inconnue → français). */
+export function asLocale(value: string | undefined): Locale {
+  return isLocale(value) ? value : DEFAULT_LOCALE;
+}
+
+/**
+ * Liens hreflang d'une page : une entrée par langue publiée + x-default
+ * (français). Vide tant qu'une seule langue est publiée.
+ */
+export function languageAlternates(path: string): Record<string, string> | undefined {
+  if (PUBLISHED_LOCALES.length < 2) return undefined;
+  const map: Record<string, string> = {};
+  for (const l of PUBLISHED_LOCALES) map[LOCALE_INFO[l].hreflang] = localePath(l, path);
+  map["x-default"] = localePath(DEFAULT_LOCALE, path);
+  return map;
 }
 
 /**
@@ -56,18 +84,31 @@ export function pageMetadata({
   description,
   path,
   socialTitle,
+  locale = DEFAULT_LOCALE,
 }: PageMetadataInput): Metadata {
   const fullTitle =
     socialTitle ?? (title ? `${title} · ${SITE_NAME}` : DEFAULT_TITLE);
+  const url = localePath(locale, path);
+  const published = isPublished(locale);
+  const languages = published ? languageAlternates(path) : undefined;
   return {
     ...(title ? { title } : {}),
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
+    // Langue pas encore traduite et relue : consultable, mais hors index.
+    ...(published ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
-      locale: "fr_FR",
+      locale: LOCALE_INFO[locale].ogLocale,
+      ...(published
+        ? {
+            alternateLocale: PUBLISHED_LOCALES.filter((l) => l !== locale).map(
+              (l) => LOCALE_INFO[l].ogLocale,
+            ),
+          }
+        : {}),
       siteName: SITE_NAME,
-      url: path,
+      url,
       title: fullTitle,
       description,
       images: [OG_IMAGE],

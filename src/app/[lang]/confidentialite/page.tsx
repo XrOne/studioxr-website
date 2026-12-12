@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Confidentialité",
-  description:
-    "Politique de confidentialité Studio Jenial — données collectées, finalités, droits RGPD, hébergement.",
-  path: "/confidentialite",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Confidentialité",
+    description:
+      "Politique de confidentialité Studio Jenial — données collectées, finalités, droits RGPD, hébergement.",
+    path: "/confidentialite",
+  });
+}
 
 export default function ConfidentialitePage() {
   return (

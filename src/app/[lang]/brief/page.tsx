@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BriefForm from "@/components/BriefForm";
@@ -10,12 +10,20 @@ import { resolveBookingUrl } from "@/lib/booking";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Démarrer un projet",
-  description:
-    "Long métrage, série TV, plateforme : storyboard, tournage hybride, SFX, workflow IA. Décrivez votre projet en 2 minutes, proposition sous 48 h ou 30 minutes avec l'équipe Jenial.",
-  path: "/brief",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Démarrer un projet",
+    description:
+      "Long métrage, série TV, plateforme : storyboard, tournage hybride, SFX, workflow IA. Décrivez votre projet en 2 minutes, proposition sous 48 h ou 30 minutes avec l'équipe Jenial.",
+    path: "/brief",
+  });
+}
 
 interface SanitySettings {
   contactEmail?: string;

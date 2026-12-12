@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import Marquee from "@/components/Marquee";
@@ -17,12 +17,20 @@ import { resolveBookingUrl } from "@/lib/booking";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Manifeste",
-  description:
-    "Tourner à l'ère de l'IA. Sans la subir. Sans la fétichiser. Onze ans à manipuler les outils — Studio Jenial.",
-  path: "/manifeste",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Manifeste",
+    description:
+      "Tourner à l'ère de l'IA. Sans la subir. Sans la fétichiser. Onze ans à manipuler les outils — Studio Jenial.",
+    path: "/manifeste",
+  });
+}
 
 interface SanityManifestoVideo {
   isEnabled?: boolean;

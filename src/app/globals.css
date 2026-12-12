@@ -587,3 +587,63 @@ footer *:focus-visible {
   border: 1px solid var(--line);
   font-size: 17px;
 }
+
+/* === Langues (i18n) ======================================================
+   Sélecteur de langue (en-tête), bandeau « traduction en cours », arabe/RTL.
+   ========================================================================= */
+.lang-menu { position: relative; }
+.lang-menu__button {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 10px;
+  background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); cursor: pointer;
+  font: 500 13px/1 var(--font-inter), system-ui, sans-serif; letter-spacing: 0.06em;
+  transition: color .2s, border-color .2s;
+}
+.lang-menu__button:hover, .lang-menu__button[aria-expanded="true"] { color: var(--fg); border-color: rgba(10,31,44,.25); }
+.lang-menu__list {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60;
+  min-width: 190px; margin: 0; padding: 6px; list-style: none;
+  background: var(--air); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(10,31,44,.14);
+}
+.lang-menu__item {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; padding: 10px 12px; border-radius: 8px;
+  color: var(--fg); font-size: 15px; text-decoration: none;
+}
+.lang-menu__item:hover, .lang-menu__item:focus-visible { background: rgba(14,124,155,.08); }
+.lang-menu__item[aria-current="true"] { color: var(--lagon-text); font-weight: 600; }
+.lang-menu__item[aria-current="true"]::after { content: "✓"; margin-inline-start: 4px; }
+.lang-menu__code { font-size: 11px; letter-spacing: .08em; color: var(--muted); font-family: var(--font-jetbrains), monospace; }
+.lang-menu__item[aria-current="true"] .lang-menu__code { display: none; }
+
+.lang-pills { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.lang-pills__label {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+}
+.lang-pills__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--fg); font-size: 15px; font-weight: 500; text-decoration: none;
+}
+.lang-pill[aria-current="true"] { background: var(--abysse); border-color: var(--abysse); color: var(--air); }
+
+.locale-draft-notice {
+  background: var(--sable); color: var(--abysse);
+  padding: 8px 16px; text-align: center; font-size: 13px;
+}
+
+/* --- Arabe ---------------------------------------------------------------
+   Polices : voir arabicFontStack() dans app/[lang]/layout.tsx. Jamais
+   d'interlettrage : il casse la liaison des lettres arabes. */
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ar"] .display,
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; }
+
+/* Lien d'évitement côté début de ligne (droite en arabe). */
+[dir="rtl"] .skip-link { left: auto; right: 8px; }

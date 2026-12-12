@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = pageMetadata({
-  title: "CGU",
-  description:
-    "Conditions générales d'utilisation du site Studio Jenial : accès au site, propriété intellectuelle, responsabilité et données personnelles.",
-  path: "/cgu",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "CGU",
+    description:
+      "Conditions générales d'utilisation du site Studio Jenial : accès au site, propriété intellectuelle, responsabilité et données personnelles.",
+    path: "/cgu",
+  });
+}
 
 export default function CGUPage() {
   return (

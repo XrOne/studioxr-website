@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import WeatherComparison from "@/components/WeatherComparison";
 import Link from "next/link";
 import { Offers, type Offer } from "@/components/Offers";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Tournage",
-  description: "Previz des plans à effets, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
-  path: "/parcours/tournage",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Tournage",
+    description: "Previz des plans à effets, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
+    path: "/parcours/tournage",
+  });
+}
 
 const offers: Offer[] = [
   {

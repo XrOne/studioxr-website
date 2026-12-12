@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import { Offers, Steps, type Offer, type Step } from "@/components/Offers";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Post-prod",
-  description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, doublage et musique, livrés au format de votre conformation.",
-  path: "/parcours/post-prod",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    title: "Post-prod",
+    description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, doublage et musique, livrés au format de votre conformation.",
+    path: "/parcours/post-prod",
+  });
+}
 
 const offers: Offer[] = [
   {

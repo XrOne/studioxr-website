@@ -16,12 +16,12 @@ import StartupSupport from "@/components/StartupSupport";
 
 import type { Metadata } from "next";
 import {
-  DEFAULT_DESCRIPTION,
-  DEFAULT_TITLE,
   organizationJsonLd,
   pageMetadata,
   serializeJsonLd,
+  asLocale,
 } from "@/lib/seo";
+import { getDictionary } from "@/i18n";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import {
   ALL_LEGACY_PROJECTS_QUERY,
@@ -41,11 +41,19 @@ import { resolveBookingUrl } from "@/lib/booking";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  description: DEFAULT_DESCRIPTION,
-  path: "/",
-  socialTitle: DEFAULT_TITLE,
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const locale = asLocale((await params).lang);
+  return pageMetadata({
+    locale,
+    description: getDictionary(locale).seo.description,
+    path: "/",
+    socialTitle: getDictionary(locale).seo.title,
+  });
+}
 
 interface SanityPartner {
   _id: string;
