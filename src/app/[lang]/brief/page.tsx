@@ -7,6 +7,8 @@ import { fetchSanity } from "@/sanity/lib/fetch";
 import { SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { FALLBACK_SETTINGS } from "@/lib/content-fallback";
 import { resolveBookingUrl } from "@/lib/booking";
+import { getDictionary } from "@/i18n";
+import { BRIEF_PAGE_COPY } from "@/i18n/content/brief";
 
 export const revalidate = 60;
 
@@ -18,9 +20,8 @@ export async function generateMetadata({
   const locale = asLocale((await params).lang);
   return pageMetadata({
     locale,
-    title: "Démarrer un projet",
-    description:
-      "Long métrage, série TV, plateforme : storyboard, tournage hybride, SFX, workflow IA. Décrivez votre projet en 2 minutes, proposition sous 48 h ou 30 minutes avec l'équipe Jenial.",
+    title: BRIEF_PAGE_COPY[locale].title,
+    description: BRIEF_PAGE_COPY[locale].description,
     path: "/brief",
   });
 }
@@ -31,13 +32,14 @@ interface SanitySettings {
   linkedinUrl?: string;
 }
 
-const NEXT_STEPS = [
-  ["48 h", "On lit votre brief et on vous envoie une première proposition : approche, budget, planning."],
-  ["30 min", "Un appel pour affiner ensemble. On vous dit ce qu'on peut faire, et ce qu'on déconseille."],
-  ["Go", "Vous validez, on lance l'étape 02 : la direction artistique."],
-] as const;
-
-export default async function BriefPage() {
+export default async function BriefPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const locale = asLocale((await params).lang);
+  const t = BRIEF_PAGE_COPY[locale];
+  const dict = getDictionary(locale);
   const settings = await fetchSanity<SanitySettings>({
     query: SETTINGS_QUERY,
     tags: ["settings"],
@@ -48,7 +50,7 @@ export default async function BriefPage() {
   return (
     <>
       <a href="#content" className="skip-link">
-        Aller au contenu
+        {dict.a11y.skipToContent}
       </a>
       <Header />
       <main id="content" tabIndex={-1} style={{ background: "#fff" }}>
@@ -56,26 +58,25 @@ export default async function BriefPage() {
           <div className="container-x brief-layout">
             <div>
               <div className="section-eyebrow">
-                <span className="mono">ÉTAPE 01 · BRIEF</span>
+                <span className="mono">{t.eyebrow}</span>
               </div>
               <h1 className="display section-title" style={{ marginBottom: 24 }}>
-                PARLEZ-NOUS
+                {t.h1a}
                 <br />
-                DE VOTRE <em style={{ fontStyle: "normal", color: "var(--corail)" }}>PROJET.</em>
+                {t.h1b} <em style={{ fontStyle: "normal", color: "var(--corail)" }}>{t.h1accent}</em>
               </h1>
               <p className="section-sub" style={{ marginBottom: 48 }}>
-                Six questions, deux minutes. Pas besoin de savoir comment ça
-                marche : c&apos;est notre travail.
+                {t.sub}
               </p>
               <BriefForm contactEmail={contactEmail} bookingUrl={bookingUrl} />
             </div>
 
             <aside className="brief-aside" aria-labelledby="brief-next">
               <h2 id="brief-next" className="mono" style={{ color: "var(--anse)", marginBottom: 24 }}>
-                ↳ ET ENSUITE ?
+                {t.nextTitle}
               </h2>
               <ol style={{ listStyle: "none" }}>
-                {NEXT_STEPS.map(([k, v]) => (
+                {t.steps.map(([k, v]) => (
                   <li key={k} className="brief-aside-step">
                     <span className="display" style={{ fontSize: 32, color: "var(--corail)" }}>
                       {k}
@@ -86,7 +87,7 @@ export default async function BriefPage() {
               </ol>
               <div className="brief-aside-booking">
                 <p style={{ marginBottom: 16 }}>
-                  Plutôt en parler de vive voix ?
+                  {t.talk}
                 </p>
                 {bookingUrl ? (
                   <a
@@ -95,14 +96,14 @@ export default async function BriefPage() {
                     rel="noopener noreferrer"
                     className="cta-btn"
                   >
-                    Réserver 30 min
+                    {t.book}
                   </a>
                 ) : (
                   <a
-                    href={`mailto:${contactEmail}?subject=${encodeURIComponent("Demande de rendez-vous")}`}
+                    href={`mailto:${contactEmail}?subject=${encodeURIComponent(t.requestCallSubject)}`}
                     className="cta-btn"
                   >
-                    Demander un appel
+                    {t.requestCall}
                   </a>
                 )}
               </div>

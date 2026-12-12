@@ -565,11 +565,15 @@ footer *:focus-visible {
 }
 .brief-link { text-decoration: underline; text-underline-offset: 3px; color: var(--lagon-text); }
 .brief-hp {
+  /* Masqué sans décalage hors écran : un left négatif crée un défilement
+     horizontal géant en arabe (RTL). */
   position: absolute;
-  left: -10000px;
   width: 1px;
   height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
 }
 .brief-submit {
   display: flex;

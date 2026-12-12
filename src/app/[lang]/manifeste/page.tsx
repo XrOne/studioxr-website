@@ -14,6 +14,8 @@ import {
   type EngagementFallback,
 } from "@/lib/content-fallback";
 import { resolveBookingUrl } from "@/lib/booking";
+import { localePath } from "@/i18n/config";
+import { MANIFESTE_COPY, type Para } from "@/i18n/content/manifeste";
 
 export const revalidate = 60;
 
@@ -25,9 +27,8 @@ export async function generateMetadata({
   const locale = asLocale((await params).lang);
   return pageMetadata({
     locale,
-    title: "Manifeste",
-    description:
-      "Tourner à l'ère de l'IA. Sans la subir. Sans la fétichiser. Onze ans à manipuler les outils — Studio Jenial.",
+    title: MANIFESTE_COPY[locale].metaTitle,
+    description: MANIFESTE_COPY[locale].metaDescription,
     path: "/manifeste",
   });
 }
@@ -51,14 +52,39 @@ interface SanitySettings {
   manifestoVideo?: SanityManifestoVideo;
 }
 
-export default async function ManifestePage() {
+/** Paragraphe du manifeste : segments simples et passages en exergue. */
+function Paragraph({ para }: { para: Para }) {
+  return (
+    <p style={para.quote ? quoteStyle : paragraphStyle}>
+      {para.parts.map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <strong key={i} style={strongStyle}>
+            {part.b}
+          </strong>
+        )
+      )}
+    </p>
+  );
+}
+
+export default async function ManifestePage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const locale = asLocale((await params).lang);
+  const t = MANIFESTE_COPY[locale];
   const settings = await fetchSanity<SanitySettings>({
     query: SETTINGS_QUERY,
     tags: ["settings"],
   });
 
-  const engagements: EngagementFallback[] =
-    settings?.engagements && settings.engagements.length > 0
+  // Sanity est en français : les autres langues affichent leur traduction.
+  const engagements: EngagementFallback[] = t.engagements
+    ? t.engagements
+    : settings?.engagements && settings.engagements.length > 0
       ? settings.engagements.map((e, i) => ({
           number: e.number || String(i + 1).padStart(2, "0"),
           title: e.title || "",
@@ -115,9 +141,9 @@ export default async function ManifestePage() {
             }}
           >
             <Link
-              href="/"
+              href={localePath(locale, "/")}
               className="display"
-              aria-label="Studio Jenial — Accueil"
+              aria-label={t.homeAria}
               style={{
                 fontSize: 24,
                 color: "var(--air)",
@@ -127,11 +153,11 @@ export default async function ManifestePage() {
               JEN<span style={{ color: "var(--corail)" }}>IA</span>L
             </Link>
             <Link
-              href="/"
+              href={localePath(locale, "/")}
               className="mono"
               style={{ color: "rgba(248,251,252,0.6)" }}
             >
-              ← Retour à l&apos;accueil
+              {t.back}
             </Link>
           </nav>
         </div>
@@ -258,7 +284,7 @@ export default async function ManifestePage() {
             zIndex: 2,
           }}
         >
-          MANIFESTE.
+          {t.h1}
         </h1>
 
         {/* 4. BASELINE MONO — 3 cols sous fine ligne */}
@@ -296,7 +322,7 @@ export default async function ManifestePage() {
                 textTransform: "uppercase",
               }}
             >
-              Studio Jenial · Manifeste
+              {t.baselineLeft}
             </span>
             <span
               className="mono"
@@ -315,10 +341,10 @@ export default async function ManifestePage() {
                 fontSize: 10,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                textAlign: "right",
+                textAlign: "end",
               }}
             >
-              Du script au pixel · 2026
+              {t.baselineRight}
             </span>
           </div>
         </div>
@@ -342,16 +368,16 @@ export default async function ManifestePage() {
               lineHeight: 0.95,
             }}
           >
-            L&apos;IA NE REMPLACE
+            {t.statement.l1}
             <br />
-            PAS LE{" "}
+            {t.statement.l2}{" "}
             <em style={{ fontStyle: "normal", color: "var(--corail)" }}>
-              RÉALISATEUR.
+              {t.statement.accent}
             </em>
             <br />
-            ELLE ÉLARGIT
+            {t.statement.l3}
             <br />
-            SON CHAMP.
+            {t.statement.l4}
           </h2>
           <p
             style={{
@@ -362,8 +388,7 @@ export default async function ManifestePage() {
               lineHeight: 1.5,
             }}
           >
-            Ce qui change, ce n&apos;est pas la machine. C&apos;est ce
-            qu&apos;on lui demande de faire.
+            {t.statement.sub}
           </p>
         </div>
       </section>
@@ -395,59 +420,14 @@ export default async function ManifestePage() {
                 top: 120,
               }}
             >
-              CE QUE NOUS
+              {t.believeA}
               <br />
-              CROYONS.
+              {t.believeB}
             </h2>
             <div className="manifeste-text">
-              <p style={paragraphStyle}>
-                Depuis <strong style={strongStyle}>2014, de Cannes à Paris</strong>,
-                nous fabriquons des images là où la frontière du réel devient
-                floue. VR. AR. Plans IA. Production hybride.
-              </p>
-              <p style={paragraphStyle}>
-                L&apos;IA générative n&apos;est pas une révolution. C&apos;est{" "}
-                <strong style={strongStyle}>une nouvelle couche</strong> dans la
-                chaîne de production — rapide, exigeante, parfois trompeuse. Elle
-                traverse l&apos;écriture, la préparation, le tournage, la
-                post-production.
-              </p>
-              <p style={quoteStyle}>
-                L&apos;IA ne crée pas du sens. Elle amplifie ce qu&apos;on lui
-                confie.
-              </p>
-              <p style={paragraphStyle}>
-                Notre métier n&apos;a pas changé.{" "}
-                <strong style={strongStyle}>Nous racontons des histoires.</strong>{" "}
-                Nous lisons des scénarios. Nous éclairons des décors. Nous
-                cadrons des regards. Nous étalonnons des images. La technologie
-                sert. Elle ne décide pas.
-              </p>
-              <p style={paragraphStyle}>
-                Mais l&apos;IA change{" "}
-                <strong style={strongStyle}>les règles du temps</strong>. Avant
-                d&apos;écrire une scène, on peut tester sa structure. Avant de
-                poser un rideau, on peut voir le décor finalisé. Avant de tourner
-                une séquence, on peut la prévisualiser. Avant la post-prod, on
-                peut tester l&apos;étalonnage. C&apos;est ça, la production
-                hybride.
-              </p>
-              <p style={quoteStyle}>Plus vite. Plus juste. Plus humain.</p>
-              <p style={paragraphStyle}>
-                Nous travaillons pour les productions qui veulent{" "}
-                <strong style={strongStyle}>élever le standard</strong>. Pas
-                pour celles qui cherchent un raccourci. Notre IA n&apos;est pas
-                un gain de productivité — c&apos;est un gain de précision.
-              </p>
-              <p style={paragraphStyle}>
-                Et nous le disons clairement :{" "}
-                <strong style={strongStyle}>
-                  il y a des choses que l&apos;IA ne fera jamais à votre place.
-                </strong>{" "}
-                Diriger des comédiens. Sentir une lumière. Trouver le bon
-                raccord. Ces choses-là restent à vous. Nous, on s&apos;occupe du
-                reste.
-              </p>
+              {t.body.map((para, k) => (
+                <Paragraph key={k} para={para} />
+              ))}
             </div>
           </div>
         </div>
@@ -463,7 +443,7 @@ export default async function ManifestePage() {
       >
         <div className="container-x">
           <div className="section-eyebrow dark">
-            <span className="mono">↳ NOTRE POSITION</span>
+            <span className="mono">{t.positionEyebrow}</span>
           </div>
           <h2
             className="display"
@@ -473,9 +453,9 @@ export default async function ManifestePage() {
               marginBottom: 32,
             }}
           >
-            CE QUI CHANGE.
+            {t.positionA}
             <br />
-            CE QU&apos;ON ENGAGE.
+            {t.positionB}
           </h2>
 
           <div
@@ -499,21 +479,14 @@ export default async function ManifestePage() {
                   letterSpacing: "0.02em",
                 }}
               >
-                Ce que{" "}
+                {t.changes.pre}{" "}
                 <span style={{ color: "var(--anse)" }}>
-                  l&apos;IA change
+                  {t.changes.accent}
                 </span>{" "}
-                vraiment.
+                {t.changes.post}
               </h3>
               <ul style={posListStyle}>
-                {[
-                  "Les décors deviennent visualisables avant tournage. Plus de mauvaises surprises sur site.",
-                  "Le découpage technique se construit en heures, plus en jours.",
-                  "Les plans IA s'intègrent aux rushes — quand le scénario les justifie.",
-                  "L'étalonnage HDR / 32-bit float devient accessible à des projets moyens.",
-                  "Chaque corps de métier peut tester avant que l'équipe technique ne soit mobilisée.",
-                  "Le standard cinéma monte. Le médiocre devient instantanément visible.",
-                ].map((line, i) => (
+                {t.changes.items.map((line, i) => (
                   <li key={i} style={posListItemStyle}>
                     <span style={posIndexStyle} aria-hidden="true">
                       —
@@ -533,19 +506,12 @@ export default async function ManifestePage() {
                   letterSpacing: "0.02em",
                 }}
               >
-                Ce que{" "}
-                <span style={{ color: "var(--corail)" }}>nous</span>{" "}
-                engageons.
+                {t.commits.pre}{" "}
+                <span style={{ color: "var(--corail)" }}>{t.commits.accent}</span>{" "}
+                {t.commits.post}
               </h3>
               <ul style={posListStyle}>
-                {[
-                  "Onze ans d'images. Avant que l'IA générative ne devienne un argument commercial.",
-                  "Maîtrise complète : développement, pré-prod, tournage, post-prod, formation des équipes.",
-                  "Direction artistique avant outil. La machine ne propose jamais en premier.",
-                  "Vos données restent vôtres. Pas de modèles entraînés sur vos rushes.",
-                  "Transparence sur ce que l'IA fait — et sur ce qu'elle ne fait pas.",
-                  "Conseil indépendant : on vous dit ce qu'il vaut mieux ne pas automatiser.",
-                ].map((line, i) => (
+                {t.commits.items.map((line, i) => (
                   <li key={i} style={posListItemStyle}>
                     <span style={posIndexStyle} aria-hidden="true">
                       —
@@ -569,7 +535,7 @@ export default async function ManifestePage() {
       >
         <div className="container-x">
           <div className="section-eyebrow">
-            <span className="mono">↳ LIGNES ROUGES</span>
+            <span className="mono">{t.redEyebrow}</span>
           </div>
           <h2
             className="display"
@@ -580,9 +546,9 @@ export default async function ManifestePage() {
               marginBottom: 32,
             }}
           >
-            CE QU&apos;ON NE
+            {t.redA}
             <br />
-            FERA PAS.
+            {t.redB}
           </h2>
 
           <div
@@ -629,16 +595,10 @@ export default async function ManifestePage() {
         contactEmail={contactEmail}
         bookingUrl={resolveBookingUrl(settings?.calendlyUrl)}
         variant="dark"
+        locale={locale}
       />
 
-      <Marquee
-        items={[
-          "Pionniers depuis 2014",
-          "L'IA n'écrit pas l'histoire",
-          "Le récit reste roi",
-          "Plus juste. Plus humain.",
-        ]}
-      />
+      <Marquee items={t.marquee} />
       </main>
 
       <style>{`
@@ -689,8 +649,8 @@ const quoteStyle: React.CSSProperties = {
   color: "var(--lagon)",
   lineHeight: 1.1,
   margin: "48px 0",
-  paddingLeft: 24,
-  borderLeft: "3px solid var(--corail)",
+  paddingInlineStart: 24,
+  borderInlineStart: "3px solid var(--corail)",
 };
 
 const posCol: React.CSSProperties = {
