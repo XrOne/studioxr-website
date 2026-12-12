@@ -62,9 +62,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: true,
     visual: {
       kind: "image",
-      src: "/realisations/nb-dj-storyboard.jpg",
-      alt: "Storyboard du plan du DJ zombie : la main sur la platine, puis le DJ",
-      caption: "Nuit blanche, le DJ : 1. l’image du storyboard",
+      src: "/realisations/nb-dj-cle_v002.jpg",
+      alt: "Image clé du plan du DJ : sur sa table blanche, entre une colonne de lumière rose et une bleue, la horde se jette sur une invitée tombée sur les platines, la lune au-dessus de la mer",
+      caption: "Nuit blanche, le plan du DJ : l’image clé",
     },
   },
   {
@@ -75,10 +75,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: false,
     visual: {
       kind: "video",
-      src: "/realisations/nb-dj-previz.mp4",
-      poster: "/realisations/nb-dj-previz.jpg",
-      alt: "Previz 3D du même plan : gros plan de la main coupée sur la platine, la caméra recule en arc, découvre le DJ zombie, puis la horde",
-      caption: "2. la previz 3D : caméra et personnage",
+      src: "/realisations/nb-dj-previz_v002.mp4",
+      poster: "/realisations/nb-dj-previz_v002.jpg",
+      alt: "Previz 3D du même plan : gros plan sur une main coupée qui mixe, la caméra recule en arc et découvre le DJ zombie, une invitée tombe sur sa table et la horde l’engloutit",
+      caption: "Le même plan, en previz 3D",
     },
   },
   {
@@ -89,9 +89,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: true,
     visual: {
       kind: "image",
-      src: "/realisations/nb-dj-final.jpg",
-      alt: "Le plan final du DJ zombie",
-      caption: "3. le plan final",
+      src: "/realisations/nb-dj-final_v002.jpg",
+      alt: "Le plan final au même instant : la horde sur la table du DJ, entre les colonnes rose et bleue, la lune au-dessus de la mer",
+      caption: "Le plan final, au même cadre",
     },
   },
   {
@@ -102,10 +102,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: false,
     visual: {
       kind: "video",
-      src: "/realisations/nb-dj-video.mp4",
-      poster: "/realisations/nb-dj-video.jpg",
-      alt: "Le plan du DJ zombie en vidéo : gros plan d’une main humaine coupée qui mixe, puis la caméra recule et découvre le DJ zombie qui la tient",
-      caption: "4. le plan livré, en vidéo",
+      src: "/realisations/nb-dj-video_v002.mp4",
+      poster: "/realisations/nb-dj-final_v002.jpg",
+      alt: "Le plan livré en vidéo : gros plan sur la main humaine coupée qui mixe, la caméra recule et découvre le DJ zombie qui la tient, puis la horde se jette sur une invitée tombée sur sa table",
+      caption: "Le plan livré, en vidéo",
     },
   },
 ];
