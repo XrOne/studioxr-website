@@ -1,17 +1,47 @@
 import Link from "next/link";
+import { localePath, type Locale } from "@/i18n/config";
+
+const COPY: Record<Locale, {
+  eyebrow: string; l1: string; l2: string; em: string; body: string;
+  send: string; book: string; call: string; subject: string;
+}> = {
+  fr: {
+    eyebrow: "↳ ON COMMENCE QUAND ?", l1: "UN PROJET ?", l2: "UN ", em: "BRIEF.",
+    body: "Décrivez votre projet en 2 minutes, ou réservez 30 minutes pour cadrer ensemble. Sans engagement. On vous dit ce qu'on peut faire — et ce qu'on refuse.",
+    send: "Envoyer mon brief", book: "Réserver 30 min", call: "Demander un appel", subject: "Demande de rendez-vous",
+  },
+  en: {
+    eyebrow: "↳ WHEN DO WE START?", l1: "A PROJECT?", l2: "A ", em: "BRIEF.",
+    body: "Describe your project in 2 minutes, or book 30 minutes to scope it together. No commitment. We'll tell you what we can do — and what we'd turn down.",
+    send: "Send my brief", book: "Book 30 min", call: "Request a call", subject: "Meeting request",
+  },
+  es: {
+    eyebrow: "↳ ¿CUÁNDO EMPEZAMOS?", l1: "¿UN PROYECTO?", l2: "UN ", em: "BRIEF.",
+    body: "Describa su proyecto en 2 minutos, o reserve 30 minutos para definirlo juntos. Sin compromiso. Le diremos lo que podemos hacer — y lo que no haríamos.",
+    send: "Enviar mi brief", book: "Reservar 30 min", call: "Pedir una llamada", subject: "Solicitud de reunión",
+  },
+  ar: {
+    eyebrow: "↳ متى نبدأ؟", l1: "لديكم مشروع؟", l2: "أرسلوا ", em: "الموجز.",
+    body: "صِفوا مشروعكم في دقيقتين، أو احجزوا 30 دقيقة لتحديد إطاره معًا. دون أي التزام. نقول لكم ما يمكننا فعله، وما نرفضه.",
+    send: "إرسال الموجز", book: "حجز 30 دقيقة", call: "طلب مكالمة", subject: "طلب موعد",
+  },
+};
 
 interface CTAFinalProps {
   contactEmail?: string;
   /** URL de prise de RDV (Calendly…). Absente → lien e-mail. */
   bookingUrl?: string;
   variant?: "light" | "dark";
+  locale?: Locale;
 }
 
 export default function CTAFinal({
   contactEmail = "contact@jenial.fr",
   bookingUrl,
   variant = "light",
+  locale = "fr",
 }: CTAFinalProps) {
+  const t = COPY[locale];
   const dark = variant === "dark";
   return (
     <section
@@ -34,7 +64,7 @@ export default function CTAFinal({
             marginBottom: 24,
           }}
         >
-          ↳ ON COMMENCE QUAND ?
+          {t.eyebrow}
         </span>
         <h2
           className="display"
@@ -45,13 +75,13 @@ export default function CTAFinal({
             color: dark ? "var(--air)" : "var(--fg)",
           }}
         >
-          UN PROJET ?
+          {t.l1}
           <br />
-          UN{" "}
+          {t.l2}
           <em
             style={{ fontStyle: "normal", color: "var(--corail)" }}
           >
-            BRIEF.
+            {t.em}
           </em>
         </h2>
         <p
@@ -62,9 +92,7 @@ export default function CTAFinal({
             margin: "0 auto 40px",
           }}
         >
-          Décrivez votre projet en 2 minutes, ou réservez 30 minutes pour
-          cadrer ensemble. Sans engagement. On vous dit ce qu&apos;on peut
-          faire — et ce qu&apos;on refuse.
+          {t.body}
         </p>
         <div
           style={{
@@ -75,13 +103,13 @@ export default function CTAFinal({
             flexWrap: "wrap",
           }}
         >
-          <Link href="/brief" className="cta-btn cta-btn-lg">
-            Envoyer mon brief
+          <Link href={localePath(locale, "/brief")} className="cta-btn cta-btn-lg">
+            {t.send}
           </Link>
           <a
             href={
               bookingUrl ??
-              `mailto:${contactEmail}?subject=${encodeURIComponent("Demande de rendez-vous")}`
+              `mailto:${contactEmail}?subject=${encodeURIComponent(t.subject)}`
             }
             {...(bookingUrl
               ? { target: "_blank", rel: "noopener noreferrer" }
@@ -96,7 +124,7 @@ export default function CTAFinal({
               color: dark ? "var(--air)" : "var(--fg)",
             }}
           >
-            {bookingUrl ? "Réserver 30 min" : "Demander un appel"}
+            {bookingUrl ? t.book : t.call}
           </a>
         </div>
       </div>
