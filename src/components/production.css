@@ -65,7 +65,7 @@
 .phase-page .weather-overlay { position:absolute; inset:0; overflow:hidden; }
 .phase-page .weather-cut { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--chalk); box-shadow:0 0 0 1px #0006; pointer-events:none; }
 /* Avant / après : on glisse partout sur l'image ; poignée ronde au milieu de la barre (WeatherComparison.tsx). */
-.phase-page .weather-frame { touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.phase-page .weather-frame { max-width:none; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .phase-page .weather-handle { position:absolute; top:50%; z-index:1; width:48px; height:48px; margin:-24px 0 0 -24px; display:grid; place-items:center; border-radius:50%; background:var(--corail); color:var(--night); border:2px solid var(--chalk); box-shadow:0 2px 14px #000a; cursor:grab; touch-action:none; transition:transform .15s ease; }
 .phase-page .weather-handle:hover, .phase-page .weather-frame.is-dragging .weather-handle { transform:scale(1.08); }
 .phase-page .weather-frame.is-dragging, .phase-page .weather-frame.is-dragging .weather-handle { cursor:grabbing; }
