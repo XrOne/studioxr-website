@@ -31,7 +31,7 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
   fr: {
     metaTitle: "Post-prod",
     metaDescription:
-      "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, étalonnage, upscale et HDR, livrés au format de votre conformation.",
+      "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, reshoots, étalonnage, upscale et HDR, livrés au format de votre conformation.",
     context: "Post-prod",
     h1: "Sauver une prise. Finir le film.",
     intro:
@@ -66,16 +66,16 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
         deliverable: "WAV 48 kHz 24 bits, voix et ambiance sur des pistes séparées, synchro d’origine.",
       },
       {
-        name: "Doubler et sous-titrer",
-        problem: "Une version étrangère à livrer, sans le budget d’un doublage complet.",
-        work: "Adaptation, enregistrement avec des comédiens, mixage. Une voix synthétique d’interprète seulement avec son accord écrit, pour les langues prévues.",
-        deliverable: "Une version mixée par langue, les stems, et les sous-titres en SRT ou STL.",
+        name: "Étalonner et livrer en HDR",
+        problem: "Un master SDR à décliner en HDR pour une plateforme, ou des sources hétérogènes à raccorder : caméras différentes, archives, plans générés.",
+        work: "Étalonnage, conversion SDR vers HDR10, raccord colorimétrique plan à plan, contrôle sur moniteur de référence.",
+        deliverable: "Les masters HDR10 et SDR au cahier des charges du diffuseur, avec le rapport de contrôle.",
       },
       {
-        name: "Composer la musique",
-        problem: "Le montage tourne sur une musique temporaire ou une maquette IA qu’il faut remplacer.",
-        work: "On reprend les points de synchro et le rôle dramatique de la maquette autorisée, puis composition et orchestration avec Scoring Orchestra, en orchestre ou en hybride.",
-        deliverable: "Les stems par pupitre, le mix stéréo et 5.1, la cue sheet pour la déclaration des droits.",
+        name: "Refaire une prise sans retourner",
+        problem: "Un reshoot s’impose après le tournage : faux raccord, jeu à reprendre, mouvement de caméra raté. Le décor ou les comédiens ne sont plus disponibles.",
+        work: "On refait le plan d’après vos rushes : même décor, même lumière, même optique. Le visage ou la voix d’un interprète, seulement avec son accord écrit.",
+        deliverable: "Le plan en ProRes au format du projet, au timecode d’origine, testé dans votre montage avec les plans voisins.",
       },
     ],
     stepsTitle: "Comment ça se passe",
@@ -104,7 +104,7 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
   en: {
     metaTitle: "Post-production",
     metaDescription:
-      "Damaged shot recovery, clean-up, added elements, rescued dialogue, color grading, upscale and HDR, delivered in your conform format.",
+      "Damaged shot recovery, clean-up, added elements, rescued dialogue, reshoots, color grading, upscale and HDR, delivered in your conform format.",
     context: "Post-production",
     h1: "Save a take. Finish the film.",
     intro:
@@ -139,16 +139,16 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
         deliverable: "48 kHz 24-bit WAV, voice and ambience on separate tracks, original sync.",
       },
       {
-        name: "Dub and subtitle",
-        problem: "A foreign-language version to deliver, without the budget for a full dub.",
-        work: "Adaptation, recording with actors, mixing. A synthetic version of a performer's voice only with their written consent, for the agreed languages.",
-        deliverable: "One mixed version per language, the stems, and subtitles in SRT or STL.",
+        name: "Grade and deliver in HDR",
+        problem: "An SDR master to version in HDR for a streamer, or mixed sources to match: different cameras, archive, generated shots.",
+        work: "Color grading, SDR to HDR10 conversion, shot-by-shot color matching, QC on a reference monitor.",
+        deliverable: "HDR10 and SDR masters to the broadcaster's delivery specs, with the QC report.",
       },
       {
-        name: "Compose the score",
-        problem: "The cut runs on temp music or an AI mock-up that needs replacing.",
-        work: "We keep the sync points and dramatic role of the approved mock-up, then compose and orchestrate with Scoring Orchestra, full orchestra or hybrid.",
-        deliverable: "Stems per section, stereo and 5.1 mix, the cue sheet for rights reporting.",
+        name: "Redo a take without going back on set",
+        problem: "A reshoot is needed after wrap: continuity error, performance to redo, botched camera move. The set or the actors are no longer available.",
+        work: "We rebuild the shot from your rushes: same set, same light, same lens. A performer's face or voice only with their written consent.",
+        deliverable: "The shot in ProRes in the project format, at the original timecode, tested in your cut with the neighboring shots.",
       },
     ],
     stepsTitle: "How it works",
@@ -177,7 +177,7 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
   es: {
     metaTitle: "Postproducción",
     metaDescription:
-      "Recuperación de planos dañados, borrados, elementos añadidos, diálogos salvados, etalonaje, upscale y HDR, entregados en el formato de su conformado.",
+      "Recuperación de planos dañados, borrados, elementos añadidos, diálogos salvados, reshoots, etalonaje, upscale y HDR, entregados en el formato de su conformado.",
     context: "Postproducción",
     h1: "Salvar una toma. Terminar la película.",
     intro:
@@ -212,16 +212,16 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
         deliverable: "WAV 48 kHz 24 bits, voz y ambiente en pistas separadas, sincronía original.",
       },
       {
-        name: "Doblar y subtitular",
-        problem: "Una versión en otro idioma que entregar, sin el presupuesto de un doblaje completo.",
-        work: "Adaptación, grabación con actores, mezcla. Una voz sintética de un intérprete solo con su consentimiento por escrito, para los idiomas previstos.",
-        deliverable: "Una versión mezclada por idioma, los stems y los subtítulos en SRT o STL.",
+        name: "Etalonar y entregar en HDR",
+        problem: "Un máster SDR que declinar en HDR para una plataforma, o fuentes heterogéneas que casar: cámaras distintas, archivo, planos generados.",
+        work: "Etalonaje, conversión de SDR a HDR10, ajuste colorimétrico plano a plano, control en monitor de referencia.",
+        deliverable: "Los másteres HDR10 y SDR según el pliego técnico del difusor, con el informe de control.",
       },
       {
-        name: "Componer la música",
-        problem: "El montaje funciona con una música temporal o una maqueta IA que hay que sustituir.",
-        work: "Retomamos los puntos de sincronía y el papel dramático de la maqueta autorizada, y luego composición y orquestación con Scoring Orchestra, en orquesta o en híbrido.",
-        deliverable: "Los stems por sección, la mezcla estéreo y 5.1, la cue sheet para la declaración de derechos.",
+        name: "Rehacer una toma sin volver a rodar",
+        problem: "Hace falta un reshoot después del rodaje: fallo de raccord, interpretación que retomar, movimiento de cámara fallido. El decorado o los actores ya no están disponibles.",
+        work: "Rehacemos el plano a partir de sus copiones: mismo decorado, misma luz, misma óptica. El rostro o la voz de un intérprete, solo con su consentimiento por escrito.",
+        deliverable: "El plano en ProRes en el formato del proyecto, con el timecode original, probado en su montaje con los planos vecinos.",
       },
     ],
     stepsTitle: "Cómo funciona",
@@ -250,7 +250,7 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
   ar: {
     metaTitle: "ما بعد الإنتاج",
     metaDescription:
-      "استعادة اللقطات التالفة، الإزالة، إضافة عناصر، إنقاذ الحوار، تصحيح الألوان، رفع الدقة وHDR، تُسلَّم بصيغة المطابقة لديكم.",
+      "استعادة اللقطات التالفة، الإزالة، إضافة عناصر، إنقاذ الحوار، إعادة التصوير، تصحيح الألوان، رفع الدقة وHDR، تُسلَّم بصيغة المطابقة لديكم.",
     context: "ما بعد الإنتاج",
     h1: "إنقاذ لقطة. إنهاء الفيلم.",
     intro:
@@ -285,16 +285,16 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
         deliverable: "ملف WAV بتردد 48 كيلوهرتز و24 بت، الصوت والأجواء على مسارين منفصلين، بالتزامن الأصلي.",
       },
       {
-        name: "الدبلجة والترجمة",
-        problem: "نسخة بلغة أجنبية يجب تسليمها، دون ميزانية دبلجة كاملة.",
-        work: "اقتباس، تسجيل مع ممثلين، ميكساج. لا نستخدم صوتًا اصطناعيًا لممثل إلا بموافقته الخطية، وللغات المتّفق عليها.",
-        deliverable: "نسخة ممزوجة لكل لغة، والمسارات المنفصلة (stems)، والترجمة بصيغة SRT أو STL.",
+        name: "تصحيح الألوان والتسليم بتقنية HDR",
+        problem: "نسخة رئيسية SDR يجب تحويلها إلى HDR لمنصة بث، أو مصادر متباينة يجب مطابقتها: كاميرات مختلفة، أرشيف، لقطات مولَّدة.",
+        work: "تصحيح الألوان، التحويل من SDR إلى HDR10، مطابقة الألوان لقطة بلقطة، والمراقبة على شاشة مرجعية.",
+        deliverable: "النسخ الرئيسية HDR10 وSDR وفق دفتر شروط جهة البث، مع تقرير المراقبة.",
       },
       {
-        name: "تأليف الموسيقى",
-        problem: "المونتاج يعمل على موسيقى مؤقتة أو نموذج مبدئي بالذكاء الاصطناعي يجب استبداله.",
-        work: "نحتفظ بنقاط التزامن وبالدور الدرامي للنموذج المعتمد، ثم التأليف والتوزيع الأوركسترالي مع Scoring Orchestra، بأوركسترا كاملة أو بصيغة هجينة.",
-        deliverable: "المسارات المنفصلة لكل مجموعة آلات، ميكساج ستيريو و5.1، وجدول المقاطع الموسيقية للتصريح بالحقوق.",
+        name: "إعادة لقطة دون العودة إلى التصوير",
+        problem: "إعادة التصوير ضرورية بعد انتهاء التصوير: خطأ في الاستمرارية، أداء يجب إعادته، حركة كاميرا فاشلة. والديكور أو الممثلون لم يعودوا متاحين.",
+        work: "نعيد صنع اللقطة انطلاقًا من موادكم المصوّرة: الديكور نفسه، الإضاءة نفسها، العدسة نفسها. ولا نستخدم وجه ممثل أو صوته إلا بموافقته الخطية.",
+        deliverable: "اللقطة بصيغة ProRes وبمواصفات المشروع، بالتوقيت الزمني الأصلي، مختبرة داخل مونتاجكم مع اللقطات المجاورة.",
       },
     ],
     stepsTitle: "كيف يجري العمل",
