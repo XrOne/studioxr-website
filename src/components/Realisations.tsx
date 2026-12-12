@@ -174,12 +174,19 @@ export default function Realisations() {
           <article className="rz-card" aria-labelledby="rz-declics">
             <div className="rz-split">
               <div className="rz-text">
-                <p className="rz-meta">Série · ARTE · 13 × 26 min · 2025</p>
+                <p className="rz-meta">Série · ARTE · 13 × 24 min · 2025</p>
                 <h3 id="rz-declics" className="display">Déclics</h3>
                 <p className="rz-tag">Là où est né Jenial</p>
+                <dl className="rz-stats">
+                  <div><dt>plans IA produits</dt><dd className="display">400+</dd></div>
+                  <div><dt>des plans de la série</dt><dd className="display">70 %</dd></div>
+                  <div><dt>du budget des premières saisons</dt><dd className="display">&lt; 50 %</dd></div>
+                  <div><dt>pour 13 × 24 min</dt><dd className="display">6 mois</dd></div>
+                </dl>
                 <p>
-                  Saison 2 de la série de vulgarisation scientifique d’ARTE : une chaîne de production en théâtre
-                  d’ombres, construite de zéro et livrée pour la diffusion.
+                  Saison 2 de la série de vulgarisation scientifique d’ARTE, en théâtre d’ombres. Le plus dur :
+                  des silhouettes qui doivent rester lisibles et identiques d’un plan à l’autre. Nous avons
+                  construit nos propres workflows pour y arriver, puis livré la série pour la diffusion.
                 </p>
                 <p className="rz-chain">
                   Storyboard → tri des plans → style par lumière et décor → composition → génération par lots →

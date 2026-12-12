@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
  * moins d'animations.
  */
 export const GENRE_CLIPS: { file: string; label: string; alt: string }[] = [
-  { file: "01-brief-western_v001", label: "Western", alt: "Duel dans la rue d'une ville de l'Ouest, la cavalerie arrive au galop" },
+  { file: "01-brief-western_v002", label: "Western", alt: "Duel dans la rue d'une ville de l'Ouest : la cavalerie charge, les deux tireurs se jettent sur le côté" },
   { file: "04-animation-espace_v001", label: "Science-fiction", alt: "Un astronaute flotte près d'une station, la Terre en fond" },
   { file: "03-images-cles-neo-noir_v001", label: "Thriller", alt: "Une enquêtrice découvre une scène de crime à la lampe torche" },
   { file: "05-post-prod-action_v001", label: "Action", alt: "Un homme saute de voiture en voiture dans un embouteillage, poursuivi par des chiens-loups" },
