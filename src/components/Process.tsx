@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProcessGenres from "./ProcessGenres";
 
 /**
  * Process en 6 étapes — version client, zéro jargon.
@@ -156,6 +157,8 @@ export default function Process({ showCta = true }: ProcessProps) {
             </li>
           ))}
         </ol>
+
+        <ProcessGenres />
 
         {showCta && (
           <div className="process-cta">
