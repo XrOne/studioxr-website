@@ -35,7 +35,7 @@
 /* === Skip link (a11y) === */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: -64px;
   left: 8px;
   background: var(--corail);
   color: var(--abysse);
