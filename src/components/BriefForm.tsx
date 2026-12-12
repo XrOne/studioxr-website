@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useLocale } from "@/i18n/useLocale";
+import { localePath } from "@/i18n/config";
+import { BRIEF_FORM_COPY, BRIEF_MESSAGES, briefOptions } from "@/i18n/content/brief";
 import {
-  BUDGETS,
-  DEADLINES,
   LIMITS,
-  PROJECT_TYPES,
-  NEEDS,
   validateBrief,
   type BriefErrors,
   type BriefField,
@@ -96,6 +95,9 @@ function ChoiceGroup({
 }
 
 export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) {
+  const locale = useLocale();
+  const t = BRIEF_FORM_COPY[locale];
+  const opts = briefOptions(locale);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<BriefErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -119,7 +121,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setServerError("");
-    const check = validateBrief(form);
+    const check = validateBrief(form, BRIEF_MESSAGES[locale]);
     if (!check.ok) {
       setErrors(check.errors);
       // Focus sur le premier champ en erreur
@@ -138,7 +140,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
       const res = await fetch("/api/brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, lang: locale }),
       });
       const json = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -149,22 +151,24 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
         setStatus("sent");
         return;
       }
-      if (json.errors) setErrors(json.errors);
+      // Les messages du serveur sont en français : ailleurs, on les remplace.
+      if (json.errors && locale === "fr") setErrors(json.errors);
       setServerError(
-        json.error ||
-          "Une erreur est survenue. Réessayez, ou écrivez-nous par e-mail."
+        res.status === 429
+          ? t.errorRateLimit
+          : res.status === 502
+            ? t.errorDelivery
+            : (locale === "fr" && json.error) || t.errorGeneric
       );
       setStatus("error");
     } catch {
-      setServerError(
-        "Connexion impossible. Réessayez, ou écrivez-nous par e-mail."
-      );
+      setServerError(t.errorNetwork);
       setStatus("error");
     }
   }
 
   const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
-    "Brief Jenial"
+    t.mailSubject
   )}`;
 
   if (status === "sent") {
@@ -177,18 +181,14 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
         aria-live="polite"
       >
         <span className="mono" style={{ color: "var(--lagon-text)" }}>
-          ↳ BRIEF REÇU
+          {t.sentEyebrow}
         </span>
         <h2 className="display" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
-          MERCI, {form.name.split(" ")[0].toUpperCase()}.
+          {t.thanks(form.name.split(" ")[0].toUpperCase())}
         </h2>
+        <p>{t.sentBody}</p>
         <p>
-          On lit votre brief et on revient vers vous sous 48 h ouvrées avec une
-          première proposition.
-        </p>
-        <p>
-          <strong>Vous voulez aller plus vite ?</strong> Réservez directement
-          30 minutes avec l&apos;équipe.
+          <strong>{t.sentFaster}</strong> {t.sentFasterBody}
         </p>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
           {bookingUrl ? (
@@ -198,15 +198,15 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
               rel="noopener noreferrer"
               className="cta-btn cta-btn-lg"
             >
-              Réserver un créneau
+              {t.bookSlot}
             </a>
           ) : (
             <a href={mailtoHref} className="cta-btn cta-btn-lg">
-              Proposer un créneau
+              {t.proposeSlot}
             </a>
           )}
-          <Link href="/" className="brief-link">
-            Retour à l&apos;accueil
+          <Link href={localePath(locale, "/")} className="brief-link">
+            {t.backHome}
           </Link>
         </div>
       </div>
@@ -219,21 +219,21 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
       onSubmit={onSubmit}
       noValidate
       className="brief-form"
-      aria-label="Formulaire de brief projet"
+      aria-label={t.formAria}
     >
       <ChoiceGroup
         name="projectType"
-        legend="1. Quel est votre projet ?"
-        options={PROJECT_TYPES}
+        legend={t.q1}
+        options={opts.projectTypes}
         value={form.projectType}
         error={errors.projectType}
         onChange={(v) => set("projectType", v)}
       />
       <ChoiceGroup
         name="needs"
-        legend="2. De quoi avez-vous besoin ?"
-        hint="Plusieurs choix possibles."
-        options={NEEDS}
+        legend={t.q2}
+        hint={t.q2Hint}
+        options={opts.needs}
         value={form.needs}
         multiple
         error={errors.needs}
@@ -248,17 +248,17 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
       />
       <ChoiceGroup
         name="deadline"
-        legend="3. Pour quand ?"
-        options={DEADLINES}
+        legend={t.q3}
+        options={opts.deadlines}
         value={form.deadline}
         error={errors.deadline}
         onChange={(v) => set("deadline", v)}
       />
       <ChoiceGroup
         name="budget"
-        legend="4. Quel budget envisagez-vous ?"
-        hint="Une fourchette suffit. Elle nous aide à vous proposer la bonne approche."
-        options={BUDGETS}
+        legend={t.q4}
+        hint={t.q4Hint}
+        options={opts.budgets}
         value={form.budget}
         error={errors.budget}
         onChange={(v) => set("budget", v)}
@@ -266,8 +266,8 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
 
       <div className="brief-field">
         <label htmlFor="brief-message" className="brief-legend">
-          5. En deux phrases, votre idée
-          <span className="brief-hint">Facultatif. Un lien de référence est bienvenu.</span>
+          {t.q5}
+          <span className="brief-hint">{t.q5Hint}</span>
         </label>
         <textarea
           id="brief-message"
@@ -275,7 +275,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
           maxLength={LIMITS.message}
           value={form.message}
           onChange={(e) => set("message", e.target.value)}
-          placeholder="Ex. : série 6 × 52 min pour une plateforme, 15 plans SFX à prévisualiser avant le tournage de mars."
+          placeholder={t.q5Placeholder}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
         />
@@ -287,20 +287,20 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
       </div>
 
       <fieldset className="brief-fieldset">
-        <legend className="brief-legend">6. Comment vous joindre ?</legend>
+        <legend className="brief-legend">{t.q6}</legend>
         <div className="brief-contact-grid">
           {(
             [
-              ["name", "Nom et prénom", "text", "name", true],
-              ["email", "E-mail professionnel", "email", "email", true],
-              ["company", "Entreprise", "text", "organization", false],
-              ["phone", "Téléphone", "tel", "tel", false],
+              ["name", t.name, "text", "name", true],
+              ["email", t.email, "email", "email", true],
+              ["company", t.company, "text", "organization", false],
+              ["phone", t.phone, "tel", "tel", false],
             ] as const
           ).map(([key, label, type, autoComplete, required]) => (
             <div key={key} className="brief-field">
               <label htmlFor={`brief-${key}`} className="brief-label">
                 {label}
-                {!required && <span className="brief-optional"> (facultatif)</span>}
+                {!required && <span className="brief-optional">{t.optional}</span>}
               </label>
               <input
                 id={`brief-${key}`}
@@ -325,7 +325,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
 
       {/* Honeypot anti-spam : invisible pour les humains */}
       <div className="brief-hp" aria-hidden="true">
-        <label htmlFor="brief-website">Site web</label>
+        <label htmlFor="brief-website">{t.honeypot}</label>
         <input
           id="brief-website"
           type="text"
@@ -346,10 +346,9 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
             aria-describedby={errors.consent ? "consent-error" : undefined}
           />
           <span>
-            J&apos;accepte que Jenial utilise ces informations pour me
-            recontacter au sujet de mon projet.{" "}
-            <Link href="/confidentialite" className="brief-link">
-              Confidentialité
+            {t.consent}{" "}
+            <Link href={localePath(locale, "/confidentialite")} className="brief-link">
+              {t.privacy}
             </Link>
           </span>
         </label>
@@ -376,10 +375,10 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
           disabled={status === "sending"}
           aria-busy={status === "sending"}
         >
-          {status === "sending" ? "Envoi…" : "Envoyer mon brief"}
+          {status === "sending" ? t.sending : t.submit}
         </button>
         <span style={{ color: "var(--muted)", fontSize: 14 }}>
-          Réponse sous 48 h ouvrées. Sans engagement.
+          {t.responseTime}
         </span>
       </div>
     </form>

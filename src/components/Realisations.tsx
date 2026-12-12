@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import "./realisations.css";
+import { useLocale } from "@/i18n/useLocale";
+import { localePath } from "@/i18n/config";
+import { REALISATIONS_COPY } from "@/i18n/content/realisations";
 
 /*
  * Réalisations · avant / après (Déclics, La Voix du Perroquet, Ado).
@@ -13,70 +16,35 @@ const R = "/realisations";
 
 type Take = { src: string; label: string };
 
+/* Médias seulement : les textes sont dans REALISATIONS_COPY (même ordre). */
 const declicsPairs = [
-  {
-    label: "Planche 3C · Kenya",
-    board: `${R}/declics-3c-planche.jpg`,
-    still: `${R}/declics-3c-plan.jpg`,
-    video: `${R}/declics-3c-plan.mp4`,
-    after: "Après · le plan animé",
-    caption:
-      "Il y a 3,3 millions d’années, au bord du lac Turkana : des chasseurs taillent la pierre. Planche 3C → plan animé SQ0020-0030.",
-    boardAlt: "Planche storyboard noir et blanc : quatre hommes taillent des pierres dans la savane",
-    afterAlt: "Plan animé : les mêmes silhouettes au coucher du soleil",
-  },
-  {
-    label: "Planche 1D · le salon",
-    board: `${R}/declics-1d-planche.jpg`,
-    still: `${R}/declics-1d-plan.jpg`,
-    video: `${R}/declics-1d-plan.mp4`,
-    after: "Après · le plan animé",
-    caption: "Le fils travaille son exposé, Sofia entre dans la pièce. Planche 1D → plan animé SQ0010-0040.",
-    boardAlt: "Planche storyboard : le fils à son bureau, Sofia debout à côté",
-    afterAlt: "Plan animé : les deux silhouettes dans un salon bleu nuit",
-  },
-  {
-    label: "Planche 3B · le doigt",
-    board: `${R}/declics-3b-planche.jpg`,
-    still: `${R}/declics-3b-concept.jpg`,
-    video: "",
-    after: "Après · le concept IA",
-    caption: "Le fils pointe l’extérieur au hasard, crash zoom. Planche 3B → concept IA SQ0020-0020.",
-    boardAlt: "Planche storyboard : silhouette du fils qui pointe du doigt",
-    afterAlt: "Concept IA : la même silhouette, lumières de la ville en bokeh",
-  },
+  { board: `${R}/declics-3c-planche.jpg`, still: `${R}/declics-3c-plan.jpg`, video: `${R}/declics-3c-plan.mp4` },
+  { board: `${R}/declics-1d-planche.jpg`, still: `${R}/declics-1d-plan.jpg`, video: `${R}/declics-1d-plan.mp4` },
+  { board: `${R}/declics-3b-planche.jpg`, still: `${R}/declics-3b-concept.jpg`, video: "" },
 ];
 
 const declicsEpisodes = [
-  { src: `${R}/declics-e202-cafe.jpg`, alt: "Silhouettes d’un couple à une table de café, lumière ambrée", label: "E202 · terrasse de café" },
-  { src: `${R}/declics-e204-usine.jpg`, alt: "Silhouette d’une usine à contre-jour", label: "E204 · usine au crépuscule" },
-  { src: `${R}/declics-e205-asie.jpg`, alt: "Silhouette d’un homme au chapeau conique, montagnes dans la brume", label: "E205 · Asie, premières poteries" },
-  { src: `${R}/declics-e205-salon.jpg`, alt: "Silhouette du fils dans un salon éclairé par un écran", label: "E205 · le salon, la nuit" },
+  `${R}/declics-e202-cafe.jpg`,
+  `${R}/declics-e204-usine.jpg`,
+  `${R}/declics-e205-asie.jpg`,
+  `${R}/declics-e205-salon.jpg`,
 ];
 
-const perroquetTakes: Take[] = [
-  { src: `${R}/perroquet-prise-1.webp`, label: "Prise 1 · retenue" },
-  { src: `${R}/perroquet-prise-2.webp`, label: "Prise 2" },
-  { src: `${R}/perroquet-prise-3.webp`, label: "Prise 3" },
-  { src: `${R}/perroquet-prise-4.webp`, label: "Prise 4" },
-  { src: `${R}/perroquet-prise-5.webp`, label: "Prise 5 · écartée (point)" },
+const perroquetTakes = [1, 2, 3, 4, 5].map((n) => `${R}/perroquet-prise-${n}.webp`);
+
+const adoTakes = [
+  `${R}/ado-p001-v1.jpg`,
+  `${R}/ado-p001-v2.jpg`,
+  `${R}/ado-p001-v3.jpg`,
+  `${R}/ado-p001-v4.jpg`,
+  `${R}/ado-plaque-lumiere.jpg`,
 ];
 
-const adoTakes: Take[] = [
-  { src: `${R}/ado-p001-v1.jpg`, label: "Version 1" },
-  { src: `${R}/ado-p001-v2.jpg`, label: "Version 2" },
-  { src: `${R}/ado-p001-v3.jpg`, label: "Version 3" },
-  { src: `${R}/ado-p001-v4.jpg`, label: "Version 4" },
-  { src: `${R}/ado-plaque-lumiere.jpg`, label: "Plaque de lumière du film" },
-];
+const withLabels = (srcs: string[], labels: string[]): Take[] =>
+  srcs.map((src, i) => ({ src, label: labels[i] ?? "" }));
 
-const filters = [
-  ["all", "Tout"],
-  ["serie", "Série"],
-  ["previs", "Prévisualisation"],
-  ["court", "Court métrage"],
-] as const;
-type Filter = (typeof filters)[number][0];
+const filters = ["all", "serie", "previs", "court"] as const;
+type Filter = (typeof filters)[number];
 
 /** Curseur avant / après : l'image « après » est dessous, l'« avant » est rognée à droite. */
 function Compare({
@@ -92,7 +60,7 @@ function Compare({
 }) {
   const [pos, setPos] = useState(50);
   return (
-    <div className="rz-compare" style={{ aspectRatio: ratio }}>
+    <div className="rz-compare" dir="ltr" style={{ aspectRatio: ratio }}>
       {after}
       <div className="rz-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         {before}
@@ -117,11 +85,13 @@ function Takes({
   selected,
   onPick,
   ratio,
+  showLabel,
 }: {
   list: Take[];
   selected: number;
   onPick: (i: number) => void;
   ratio: string;
+  showLabel: (label: string) => string;
 }) {
   return (
     <div className="rz-takes">
@@ -131,7 +101,7 @@ function Takes({
           type="button"
           className="rz-take"
           aria-pressed={i === selected}
-          aria-label={`Afficher ${t.label}`}
+          aria-label={showLabel(t.label)}
           onClick={() => onPick(i)}
         >
           <img src={t.src} alt="" loading="lazy" style={{ aspectRatio: ratio }} />
@@ -143,28 +113,30 @@ function Takes({
 }
 
 export default function Realisations() {
+  const locale = useLocale();
+  const t = REALISATIONS_COPY[locale];
   const [filter, setFilter] = useState<Filter>("all");
   const [dc, setDc] = useState(0);
   const [vdp, setVdp] = useState(0);
   const [ado, setAdo] = useState(0);
-  const pair = declicsPairs[dc];
+  const pair = { ...declicsPairs[dc], ...t.declics.pairs[dc] };
   const show = (k: Filter) => filter === "all" || filter === k;
 
   return (
     <section className="rz" id="realisations" aria-labelledby="rz-titre">
       <div className="wrap">
         <header className="rz-head">
-          <p className="rz-kicker">↳ Réalisations · du texte au plan</p>
+          <p className="rz-kicker">{t.kicker}</p>
           <h2 id="rz-titre" className="display">
-            Des films, <em>pas des démos.</em>
+            {t.title} <em>{t.titleEm}</em>
           </h2>
           <p className="rz-lede">
-            Trois projets réels. Chaque fiche montre le point de départ, le plan obtenu et les versions écartées.
+            {t.lede}
           </p>
-          <div className="rz-chips" role="group" aria-label="Filtrer les projets">
-            {filters.map(([k, l]) => (
+          <div className="rz-chips" role="group" aria-label={t.filterAria}>
+            {filters.map((k) => (
               <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>
-                {l}
+                {t.filters[k]}
               </button>
             ))}
           </div>
@@ -174,44 +146,38 @@ export default function Realisations() {
           <article className="rz-card" aria-labelledby="rz-declics">
             <div className="rz-split">
               <div className="rz-text">
-                <p className="rz-meta">Série · ARTE · 13 × 24 min · mai à décembre 2025</p>
+                <p className="rz-meta">{t.declics.meta}</p>
                 <h3 id="rz-declics" className="display">Déclics</h3>
-                <p className="rz-tag">Là où est né Jenial</p>
+                <p className="rz-tag">{t.declics.tag}</p>
                 <dl className="rz-stats">
-                  <div><dt>plans IA produits</dt><dd className="display">400+</dd></div>
-                  <div><dt>des plans de la série</dt><dd className="display">70 %</dd></div>
-                  <div><dt>du budget des premières saisons</dt><dd className="display">&lt; 50 %</dd></div>
-                  <div><dt>pour 13 × 24 min</dt><dd className="display">6 mois</dd></div>
+                  {t.declics.stats.map(([dt, dd]) => (
+                    <div key={dt}><dt>{dt}</dt><dd className="display">{dd}</dd></div>
+                  ))}
                 </dl>
-                <p>
-                  Saison 2 de la série de vulgarisation scientifique d’ARTE, en théâtre d’ombres. Le plus dur :
-                  des silhouettes qui doivent rester lisibles et identiques d’un plan à l’autre. Nous avons
-                  construit nos propres workflows pour y arriver, puis livré la série pour la diffusion.
-                </p>
+                <p>{t.declics.body}</p>
                 <p className="rz-talk">
-                  Retour d’expérience présenté au SATIS 2025.{" "}
+                  {t.declics.talk}{" "}
                   <a
                     href="https://www.moovee.tech/content/agents-ia-et-metiers-audiovisuels"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Voir la table ronde « Agents IA et métiers audiovisuels »
+                    {t.declics.talkLink}
                   </a>
                 </p>
                 <p className="rz-chain">
-                  Storyboard → tri des plans → style par lumière et décor → composition → génération par lots →
-                  reprises, contrôle et livraison
+                  {t.declics.chain}
                 </p>
               </div>
               <figure className="rz-figure">
                 <div className="rz-labels">
-                  <span>Avant · la planche storyboard</span>
+                  <span>{t.declics.before}</span>
                   <span>{pair.after}</span>
                 </div>
                 <Compare
                   key={dc}
                   ratio="16/9"
-                  label="Glisser pour comparer la planche et l’image finale"
+                  label={t.declics.compare}
                   before={<img src={pair.board} alt={pair.boardAlt} className="rz-board" />}
                   after={
                     pair.video ? (
@@ -225,27 +191,27 @@ export default function Realisations() {
                 <div className="rz-takes rz-takes-3">
                   {declicsPairs.map((p, i) => (
                     <button
-                      key={p.label}
+                      key={p.board}
                       type="button"
                       className="rz-take"
                       aria-pressed={i === dc}
-                      aria-label={`Afficher ${p.label}`}
+                      aria-label={t.show(t.declics.pairs[i].label)}
                       onClick={() => setDc(i)}
                     >
                       <img src={p.board} alt="" loading="lazy" className="rz-board" />
-                      <span>{p.label}</span>
+                      <span>{t.declics.pairs[i].label}</span>
                     </button>
                   ))}
                 </div>
               </figure>
             </div>
             <div className="rz-episodes">
-              <p className="rz-meta">Déclics · une même direction d’un épisode à l’autre</p>
+              <p className="rz-meta">{t.declics.episodesMeta}</p>
               <div>
-                {declicsEpisodes.map((e) => (
-                  <figure key={e.src}>
-                    <img src={e.src} alt={e.alt} loading="lazy" />
-                    <figcaption>{e.label}</figcaption>
+                {declicsEpisodes.map((src, i) => (
+                  <figure key={src}>
+                    <img src={src} alt={t.declics.episodes[i].alt} loading="lazy" />
+                    <figcaption>{t.declics.episodes[i].label}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -255,83 +221,80 @@ export default function Realisations() {
 
         {show("previs") && (
           <article className="rz-card" aria-labelledby="rz-perroquet">
-            <p className="rz-meta">Prévisualisation · long métrage en préparation</p>
+            <p className="rz-meta">{t.perroquet.meta}</p>
             <h3 id="rz-perroquet" className="display">La Voix du Perroquet</h3>
-            <p className="rz-tag">Storyboard réaliste · fait dans Cinem-IA</p>
+            <p className="rz-tag">{t.perroquet.tag}</p>
             <div className="rz-split">
               <div className="rz-script">
-                <p className="rz-meta">Avant · le texte</p>
-                <p className="rz-slug">INT. Maison d’UGI</p>
-                <p>UGI, 10 ans, et PACO, le perroquet vert et bleu — mémoire vivante de la maison, miroir sonore d’UGI.</p>
-                <p>Couleurs chaudes. Objets marocains, cubains, manouches.</p>
-                <p className="rz-meta">Extrait du séquencier · 34 séquences</p>
+                <p className="rz-meta">{t.perroquet.beforeText}</p>
+                <p className="rz-slug">{t.perroquet.slug}</p>
+                {t.perroquet.lines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p className="rz-meta">{t.perroquet.sequencer}</p>
               </div>
               <figure className="rz-figure">
                 <div className="rz-labels">
-                  <span>Avant · le storyboard</span>
-                  <span>Après · le plan réaliste</span>
+                  <span>{t.perroquet.beforeBoard}</span>
+                  <span>{t.perroquet.afterShot}</span>
                 </div>
                 <Compare
                   ratio="3/2"
-                  label="Glisser pour comparer le storyboard et le plan"
+                  label={t.perroquet.compare}
                   before={
                     <img
                       src={`${R}/perroquet-storyboard.jpg`}
-                      alt="Storyboard au crayon : UGI assis face à Paco sur son perchoir"
+                      alt={t.perroquet.boardAlt}
                     />
                   }
                   after={
                     <img
-                      src={perroquetTakes[vdp].src}
-                      alt="UGI assis face à Paco dans le salon, lumière de fin d’après-midi"
+                      src={perroquetTakes[vdp]}
+                      alt={t.perroquet.afterAlt}
                     />
                   }
                 />
               </figure>
             </div>
-            <p className="rz-meta rz-takes-title">Les prises · régénérer ajoute une version, rien n’est écrasé</p>
-            <Takes list={perroquetTakes} selected={vdp} onPick={setVdp} ratio="3/2" />
+            <p className="rz-meta rz-takes-title">{t.perroquet.takesTitle}</p>
+            <Takes list={withLabels(perroquetTakes, t.perroquet.takes)} selected={vdp} onPick={setVdp} ratio="3/2" showLabel={t.show} />
             <div className="rz-cta">
-              <a className="button" href="/brief">Le même pour mon film</a>
-              <a className="button secondary" href="https://jenial.app/#beta-form">Le faire moi-même</a>
-              <span className="rz-meta">Outils : Storyboard · Personnages cohérents · Versions</span>
+              <a className="button" href={localePath(locale, "/brief")}>{t.perroquet.ctaSame}</a>
+              <a className="button secondary" href="https://jenial.app/#beta-form">{t.perroquet.ctaSelf}</a>
+              <span className="rz-meta">{t.perroquet.tools}</span>
             </div>
           </article>
         )}
 
         {show("court") && (
           <article className="rz-card" aria-labelledby="rz-ado">
-            <p className="rz-meta">Court métrage IA · en préparation</p>
+            <p className="rz-meta">{t.ado.meta}</p>
             <h3 id="rz-ado" className="display">Ado</h3>
-            <p className="rz-tag">Fait avec Jenial Studio</p>
+            <p className="rz-tag">{t.ado.tag}</p>
             <dl className="rz-stats">
-              <div><dt>pages de scénario</dt><dd className="display">19</dd></div>
-              <div><dt>plans découpés</dt><dd className="display">245</dd></div>
-              <div><dt>durée du film</dt><dd className="display">18:01</dd></div>
-              <div><dt>trou ni doublon</dt><dd className="display">0</dd></div>
+              {t.ado.stats.map(([dt, dd]) => (
+                <div key={dt}><dt>{dt}</dt><dd className="display">{dd}</dd></div>
+              ))}
             </dl>
             <div className="rz-split">
               <div className="rz-script">
-                <p className="rz-meta">Avant · le scénario</p>
-                <p className="rz-slug">Séq. 1 — Ext. Parc — Jour · Flash-back</p>
-                <p>
-                  Dans un parc, deux jeunes enfants jouent. L’un, Franck, est sur un camion qu’il fait avancer avec ses
-                  pieds. L’autre, Alex, convoite le camion.
-                </p>
-                <p className="rz-meta">Découpage : plan p001 · plan d’ensemble · 24 mm</p>
+                <p className="rz-meta">{t.ado.beforeScript}</p>
+                <p className="rz-slug">{t.ado.slug}</p>
+                <p>{t.ado.text}</p>
+                <p className="rz-meta">{t.ado.breakdown}</p>
               </div>
               <figure className="rz-figure">
                 <div className="rz-labels">
-                  <span>Après · plan p001</span>
+                  <span>{t.ado.after}</span>
                 </div>
                 <img
                   className="rz-single"
-                  src={adoTakes[ado].src}
-                  alt="Plan d’ensemble d’un parc martiniquais sous un flamboyant en fleur, deux enfants et un camion jouet"
+                  src={adoTakes[ado]}
+                  alt={t.ado.alt}
                 />
               </figure>
             </div>
-            <Takes list={adoTakes} selected={ado} onPick={setAdo} ratio="16/9" />
+            <Takes list={withLabels(adoTakes, t.ado.takes)} selected={ado} onPick={setAdo} ratio="16/9" showLabel={t.show} />
           </article>
         )}
       </div>

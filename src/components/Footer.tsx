@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import Marquee from "./Marquee";
+import { asLocaleParam, getDictionary, localePath } from "@/i18n/client";
 
 interface FooterProps {
   contactEmail?: string;
@@ -16,6 +20,9 @@ export default function Footer({
   // (jamais "#"). Les pages absentes (Équipe, Journal) ne sont pas listées
   // tant qu'elles n'existent pas — pas de href="#" pour préserver la
   // confiance B2B.
+  const locale = asLocaleParam(useParams<{ lang?: string }>()?.lang);
+  const t = getDictionary(locale).footer;
+  const lp = (path: string) => localePath(locale, path);
   const hasLinkedin = !!linkedinUrl && linkedinUrl !== "#";
   const hasCalendly = !!calendlyUrl && calendlyUrl !== "#";
   return (
@@ -48,8 +55,7 @@ export default function Footer({
               JEN<span style={{ color: "var(--corail)" }}>IA</span>L
             </div>
             <p style={{ marginTop: 16, fontSize: 14, maxWidth: 320 }}>
-              Studio GenAI cinéma. Workflows IA pour la prépa, le tournage
-              et la post-prod. Du script au pixel, la vision reste humaine.
+{t.tagline}
             </p>
           </div>
           <div>
@@ -62,21 +68,21 @@ export default function Footer({
                 letterSpacing: "0.1em",
               }}
             >
-              Studio
+              {t.studio}
             </h5>
             <Link
-              href="/manifeste"
+              href={lp("/manifeste")}
               className="footer-link"
               style={footerLinkStyle}
             >
-              Manifeste
+              {t.manifeste}
             </Link>
             <Link
-              href="/#pionniers"
+              href={lp("/#pionniers")}
               className="footer-link"
               style={footerLinkStyle}
             >
-              Héritage XR-ONE
+              {t.heritage}
             </Link>
           </div>
           <div>
@@ -89,7 +95,7 @@ export default function Footer({
                 letterSpacing: "0.1em",
               }}
             >
-              Produits
+              {t.products}
             </h5>
             <a
               href="https://jenial.app"
@@ -108,10 +114,10 @@ export default function Footer({
               Cinemia
             </a>
             <Link
-              href="/#pionniers"
+              href={lp("/#pionniers")}
               style={footerLinkStyle}
             >
-              Pionniers (R&amp;D XR)
+              {t.pionniers}
             </Link>
           </div>
           <div>
@@ -124,7 +130,7 @@ export default function Footer({
                 letterSpacing: "0.1em",
               }}
             >
-              Contact
+              {t.contact}
             </h5>
             <a href={`mailto:${contactEmail}`} style={footerLinkStyle}>
               {contactEmail}
@@ -171,17 +177,17 @@ export default function Footer({
               letterSpacing: "0.06em",
             }}
           >
-            © 2026 · STUDIO JENIAL · HÉRITAGE XR-ONE DEPUIS 2014
+            {t.copyright}
           </span>
           <div style={{ display: "flex", gap: 24 }}>
-            <Link href="/mentions-legales" style={footerSmallStyle}>
-              Mentions
+            <Link href={lp("/mentions-legales")} style={footerSmallStyle}>
+              {t.legal}
             </Link>
-            <Link href="/confidentialite" style={footerSmallStyle}>
-              RGPD
+            <Link href={lp("/confidentialite")} style={footerSmallStyle}>
+              {t.privacy}
             </Link>
-            <Link href="/cgu" style={footerSmallStyle}>
-              CGU
+            <Link href={lp("/cgu")} style={footerSmallStyle}>
+              {t.terms}
             </Link>
           </div>
         </div>
@@ -189,12 +195,7 @@ export default function Footer({
 
       <div style={{ marginTop: 48 }}>
         <Marquee
-          items={[
-            "Pionniers depuis 2014",
-            "L'IA n'écrit pas l'histoire",
-            "Le récit reste roi",
-            "Plus juste. Plus humain.",
-          ]}
+          items={t.marquee}
         />
       </div>
 

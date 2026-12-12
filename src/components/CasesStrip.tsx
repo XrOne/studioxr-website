@@ -1,10 +1,20 @@
 import type { PartnerFallback } from "@/lib/content-fallback";
 
+import type { Locale } from "@/i18n/config";
+
 interface CasesStripProps {
   partners: Pick<PartnerFallback, "_id" | "name">[];
+  locale?: Locale;
 }
 
-export default function CasesStrip({ partners }: CasesStripProps) {
+const TITLE: Record<Locale, string> = {
+  fr: "↳ ILS NOUS ONT FAIT CONFIANCE",
+  en: "↳ THEY TRUSTED US",
+  es: "↳ CONFIARON EN NOSOTROS",
+  ar: "↳ وثقوا بنا",
+};
+
+export default function CasesStrip({ partners, locale = "fr" }: CasesStripProps) {
   return (
     <section
       style={{
@@ -21,7 +31,7 @@ export default function CasesStrip({ partners }: CasesStripProps) {
             color: "var(--muted)",
           }}
         >
-          ↳ ILS NOUS ONT FAIT CONFIANCE
+          {TITLE[locale]}
         </div>
         <div
           style={{
