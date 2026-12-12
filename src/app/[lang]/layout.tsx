@@ -139,6 +139,8 @@ function arabicFontStack(): React.CSSProperties {
   return {
     ["--font-anton" as string]: `${first(anton.style.fontFamily)}, ${kufiArabic.style.fontFamily}`,
     ["--font-inter" as string]: `${first(inter.style.fontFamily)}, ${plexArabic.style.fontFamily}`,
+    // Étiquettes « mono » : chiffres et latin en JetBrains, l'arabe en Plex.
+    ["--font-jetbrains" as string]: `${first(jetbrains.style.fontFamily)}, ${plexArabic.style.fontFamily}`,
   };
 }
 

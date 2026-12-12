@@ -645,5 +645,8 @@ html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] .display,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; }
 
+/* Extrait de scénario du Process : pas de Courier en arabe. */
+html[lang="ar"] .process-script { font-family: var(--font-inter), sans-serif; }
+
 /* Lien d'évitement côté début de ligne (droite en arabe). */
 [dir="rtl"] .skip-link { left: auto; right: 8px; }
