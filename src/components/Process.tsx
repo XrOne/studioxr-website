@@ -39,8 +39,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     num: "02",
-    title: "Direction créative",
-    what: "On cherche le ton et l'esthétique : références, ambiances, premiers essais visuels.",
+    title: "Direction artistique",
+    what: "On cherche le ton et l'esthétique : références, ambiances, premiers tests visuels.",
     deliverable: "2 à 3 pistes de style. Vous choisissez.",
     checkpoint: true,
     visual: {
@@ -49,7 +49,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
         { src: "/realisations/nb-fiche-star.jpg", alt: "Fiche personnage de la star de 70 ans" },
         { src: "/realisations/nb-fiche-famille.jpg", alt: "Fiche des petits-enfants" },
         { src: "/realisations/nb-fiche-zombie.jpg", alt: "Fiche de référence du style des zombies" },
-        { src: "/realisations/nb-fiche-horde.jpg", alt: "Essai des zombies en situation sur le pont" },
+        { src: "/realisations/nb-fiche-horde.jpg", alt: "Test des zombies en situation sur le pont" },
       ],
       caption: "Nuit blanche : fiches personnages et zombies",
     },
@@ -70,7 +70,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: "04",
     title: "Animation",
-    what: "Les images validées prennent vie : mouvements de caméra, personnages, effets.",
+    what: "Les images validées prennent vie : mouvements de caméra, personnages, SFX.",
     deliverable: "Vos plans vidéo, prêts pour le montage.",
     checkpoint: false,
     visual: {
@@ -84,7 +84,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: "05",
     title: "Post-production",
-    what: "Montage, couleur, son, sous-titres. Comme sur une production classique.",
+    what: "Montage, étalonnage, mixage, conformation. Comme sur une production classique.",
     deliverable: "Le film monté, à relire avec nous.",
     checkpoint: true,
     visual: {

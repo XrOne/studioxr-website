@@ -6,7 +6,7 @@ import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
   title: "Prépa prod",
-  description: "Découpage technique, storyboard, animatique, essais sur vos repérages et dossier visuel pour le financement, à partir de votre scénario.",
+  description: "Découpage technique, dépouillement, storyboard, animatique, tests sur vos repérages et dossier de présentation, à partir de votre scénario.",
   path: "/parcours/prepa-prod",
 });
 
@@ -26,7 +26,7 @@ const offers: Offer[] = [
   {
     name: "Tester vos repérages",
     problem: "Un décor trouvé, mais impossible de savoir s’il marche à l’heure, dans la lumière et la saison du scénario.",
-    work: "Essais de cadre, de lumière, d’heure et de saison sur vos photos de repérage. Premières pistes de décor à construire ou de VFX.",
+    work: "Tests de cadre, de lumière, d’heure et de saison sur vos photos de repérage. Premières pistes de décor à construire ou de VFX.",
     deliverable: "Des planches par décor, avec les options à valider par la réalisation et l’image.",
   },
   {
@@ -37,8 +37,8 @@ const offers: Offer[] = [
   },
   {
     name: "Dépouiller et chiffrer",
-    problem: "Estimer les journées et le coût des effets dès la première version du scénario.",
-    work: "Dépouillement par séquence : rôles, décors, accessoires, figuration, effets. Hypothèses de journées et chiffrage des variantes, validés par la production.",
+    problem: "Estimer les journées et le coût des SFX dès la première version du scénario.",
+    work: "Dépouillement par séquence : rôles, décors, accessoires, figuration, SFX. Hypothèses de journées et chiffrage des variantes, validés par la production.",
     deliverable: "Le dépouillement en tableur et les éléments pour le devis prévisionnel du dossier CNC.",
   },
   {
@@ -56,7 +56,7 @@ export default function Page() {
         <img className="phase-still" src="/films/extrait-03.jpg" alt="" /><div className="wrap">
         <p className="context">Prépa prod</p>
         <h1 tabIndex={-1}>Voir votre film avant de le tourner.</h1>
-        <p className="intro">À partir du scénario et de vos photos de repérage : découpage, storyboard, animatique, essais de décors et dossier visuel pour le financement.</p>
+        <p className="intro">À partir du scénario et de vos photos de repérage : découpage, dépouillement, storyboard, animatique, tests de décors et dossier de présentation.</p>
         <div className="lead-links"><Link className="button" href="/brief">Parler de mon projet</Link><a href="#realisations">Voir les réalisations</a></div>
       </div></header>
       <Realisations />
