@@ -11,13 +11,18 @@ export const viewport: Viewport = {
 };
 
 /**
- * Le Studio Sanity nécessite un layout dédié sans Header/Footer marketing
- * et avec ses propres styles globaux gérés par sanity/next-sanity.
+ * Le Studio Sanity a son propre layout racine (html/body), séparé du site
+ * multilingue (app/[lang]/layout.tsx) : pas de Header/Footer marketing,
+ * styles gérés par sanity/next-sanity.
  */
 export default function StudioLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <html lang="fr">
+      <body style={{ margin: 0 }}>{children}</body>
+    </html>
+  );
 }

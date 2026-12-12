@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, languageAlternates } from "@/lib/seo";
+import { PUBLISHED_LOCALES, localePath } from "@/i18n/config";
 
 type Entry = {
   path: string;
@@ -22,10 +23,20 @@ const ROUTES: Entry[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return ROUTES.map(({ path, changeFrequency, priority }) => ({
-    url: absoluteUrl(path),
-    lastModified: now,
-    changeFrequency,
-    priority,
-  }));
+  // Une entrée par page et par langue publiée, chacune avec ses hreflang.
+  return ROUTES.flatMap(({ path, changeFrequency, priority }) => {
+    const alternates = languageAlternates(path);
+    const languages = alternates
+      ? Object.fromEntries(
+          Object.entries(alternates).map(([k, v]) => [k, absoluteUrl(v)]),
+        )
+      : undefined;
+    return PUBLISHED_LOCALES.map((locale) => ({
+      url: absoluteUrl(localePath(locale, path)),
+      lastModified: now,
+      changeFrequency,
+      priority,
+      ...(languages ? { alternates: { languages } } : {}),
+    }));
+  });
 }

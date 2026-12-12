@@ -1,17 +1,42 @@
+import type { Locale } from "@/i18n/config";
+
 interface MarqueeProps {
   items?: string[];
+  /** Langue des textes par défaut (bandeau sous le hero). */
+  locale?: Locale;
   /** Classe optionnelle (ex. "hero-band" pour le bandeau sous le hero). */
   className?: string;
 }
 
-const DEFAULT_ITEMS = [
-  "Pionniers depuis 2014",
-  "Du brief au pixel",
-  "Production hybride",
-  "IA dirigée par les chefs de poste",
-];
+const DEFAULT_ITEMS: Record<Locale, string[]> = {
+  fr: [
+    "Pionniers depuis 2014",
+    "Du brief au pixel",
+    "Production hybride",
+    "IA dirigée par les chefs de poste",
+  ],
+  en: [
+    "Pioneers since 2014",
+    "From brief to pixel",
+    "Hybrid production",
+    "AI directed by heads of department",
+  ],
+  es: [
+    "Pioneros desde 2014",
+    "Del brief al píxel",
+    "Producción híbrida",
+    "IA dirigida por los jefes de equipo",
+  ],
+  ar: [
+    "روّاد منذ 2014",
+    "من الفكرة إلى البكسل",
+    "إنتاج هجين",
+    "ذكاء اصطناعي يوجّهه رؤساء الأقسام",
+  ],
+};
 
-export default function Marquee({ items = DEFAULT_ITEMS, className }: MarqueeProps) {
+export default function Marquee({ items, locale = "fr", className }: MarqueeProps) {
+  items ??= DEFAULT_ITEMS[locale];
   // On duplique pour boucle infinie sans saut
   const doubled = [...items, ...items];
   return (

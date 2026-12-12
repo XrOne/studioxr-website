@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./StartupSupport.module.css";
+import type { Locale } from "@/i18n/config";
 
 const logos = [
   { name: "Runware", src: "runware.svg", href: "https://runware.ai/" },
@@ -8,13 +9,20 @@ const logos = [
   { name: "MongoDB", src: "mongodb.svg", registered: true },
 ] as const;
 
-export default function StartupSupport({ lang = "fr" }: { lang?: "en" | "fr" }) {
-  const en = lang === "en";
+const COPY: Record<Locale, { eyebrow: string; title: string; newTab: string }> = {
+  fr: { eyebrow: "Soutiens startup", title: "Du scénario à l’écran, changez d’échelle.", newTab: "nouvel onglet" },
+  en: { eyebrow: "Startup support", title: "From script to screen. Think bigger.", newTab: "opens in a new tab" },
+  es: { eyebrow: "Apoyo a startups", title: "Del guion a la pantalla, cambie de escala.", newTab: "nueva pestaña" },
+  ar: { eyebrow: "دعم الشركات الناشئة", title: "من السيناريو إلى الشاشة، بحجم أكبر.", newTab: "تُفتح في علامة تبويب جديدة" },
+};
+
+export default function StartupSupport({ lang = "fr" }: { lang?: Locale }) {
+  const t = COPY[lang];
   return (
-    <section className={styles.section} aria-labelledby="startup-support-title" id="soutiens" lang={lang}>
+    <section className={styles.section} aria-labelledby="startup-support-title" id="soutiens">
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>{en ? "Startup support" : "Soutiens startup"}</p>
-        <h2 id="startup-support-title">{en ? "From script to screen. Think bigger." : "Du scénario à l’écran, changez d’échelle."}</h2>
+        <p className={styles.eyebrow}>{t.eyebrow}</p>
+        <h2 id="startup-support-title">{t.title}</h2>
         <ul className={styles.grid}>
           {logos.map((entry) => {
             const logo = <>
@@ -25,7 +33,7 @@ export default function StartupSupport({ lang = "fr" }: { lang?: "en" | "fr" }) 
               <li key={entry.name}>
                 {"href" in entry ? (
                   <a className={styles.logoBox} href={entry.href} target="_blank" rel="noopener"
-                    aria-label={`${entry.name} (${en ? "opens in a new tab" : "nouvel onglet"})`}>
+                    aria-label={`${entry.name} (${t.newTab})`}>
                     {logo}
                   </a>
                 ) : <span className={styles.logoBox}>{logo}</span>}

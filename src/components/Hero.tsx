@@ -2,9 +2,45 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import films from "@/lib/production-films.json";
+import { useLocale } from "@/i18n/useLocale";
+import type { Locale } from "@/i18n/config";
 import "./production.css";
 
-const words = ["BRIEF", "SCRIPT", "PLAN", "PREVIZ", "TEASER"];
+/** Textes du hero. Le titre est « DU <mot> AU PIXEL. », le mot change en boucle. */
+const COPY: Record<Locale, {
+  before: string; after: string; words: string[]; srWords: string;
+  section: string; prev: string; next: string; play: string; pause: string;
+  soundOn: string; soundOff: string; open: string; choose: string;
+}> = {
+  fr: {
+    before: "DU", after: "AU PIXEL.", words: ["BRIEF", "SCRIPT", "PLAN", "PREVIZ", "TEASER"],
+    srWords: "brief, du script, du plan, du previz ou du teaser,",
+    section: "Films du studio", prev: "Extrait précédent", next: "Extrait suivant",
+    play: "Lire", pause: "Mettre en pause", soundOn: "Activer le son", soundOff: "Couper le son",
+    open: "Ouvrir l’extrait", choose: "Choisir un extrait",
+  },
+  en: {
+    before: "FROM", after: "TO PIXEL.", words: ["BRIEF", "SCRIPT", "SHOT", "PREVIZ", "TEASER"],
+    srWords: "brief, script, shot, previz or teaser",
+    section: "Studio films", prev: "Previous clip", next: "Next clip",
+    play: "Play", pause: "Pause", soundOn: "Turn sound on", soundOff: "Mute",
+    open: "Open the clip", choose: "Choose a clip",
+  },
+  es: {
+    before: "DEL", after: "AL PÍXEL.", words: ["BRIEF", "GUION", "PLANO", "PREVIZ", "TEASER"],
+    srWords: "brief, del guion, del plano, de la previz o del teaser,",
+    section: "Películas del estudio", prev: "Fragmento anterior", next: "Fragmento siguiente",
+    play: "Reproducir", pause: "Pausar", soundOn: "Activar el sonido", soundOff: "Silenciar",
+    open: "Abrir el fragmento", choose: "Elegir un fragmento",
+  },
+  ar: {
+    before: "من", after: "إلى البكسل.", words: ["الفكرة", "السيناريو", "اللقطة", "التصوّر المسبق", "التيزر"],
+    srWords: "الفكرة أو السيناريو أو اللقطة أو التصوّر المسبق أو التيزر",
+    section: "أفلام الاستوديو", prev: "المقطع السابق", next: "المقطع التالي",
+    play: "تشغيل", pause: "إيقاف مؤقت", soundOn: "تشغيل الصوت", soundOff: "كتم الصوت",
+    open: "فتح المقطع", choose: "اختيار مقطع",
+  },
+};
 
 type Film = { id: string; title: string; src: string; poster: string; start?: number };
 const reel = films as Film[];
@@ -36,6 +72,7 @@ const ICONS = {
  * cause des « sauts » au début de chaque plan.
  */
 export default function Hero() {
+  const t = COPY[useLocale()];
   // Film chargé dans chaque tampon, et tampon visible.
   const [slots, setSlots] = useState<[number, number]>([0, next(0)]);
   const [active, setActive] = useState<0 | 1>(0);
@@ -161,7 +198,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="production cinema-reel" aria-label="Films du studio">
+    <section className="production cinema-reel" aria-label={t.section}>
       <div className="screen">
         {([0, 1] as const).map((slot) => {
           const clip = reel[slots[slot]];
@@ -195,26 +232,26 @@ export default function Hero() {
         })}
         <div className="screen-type container-x">
           <h1 className="display">
-            DU <span className="sr-only">brief, du script, du plan, du previz ou du teaser,</span>
-            <span className="word-cycle" aria-hidden="true">{words.map((word) => <span key={word}>{word}</span>)}</span>
-            <br />AU PIXEL.
+            {t.before} <span className="sr-only">{t.srWords}</span>
+            <span className="word-cycle" aria-hidden="true">{t.words.map((word) => <span key={word}>{word}</span>)}</span>
+            <br />{t.after}
           </h1>
         </div>
       </div>
       <div className="reel-tools container-x">
         <div className="transport">
-          <button className="icon" aria-label="Extrait précédent" onClick={() => select(prev(index))}>{ICONS.prev}</button>
-          {failed ? <a href={film.src}>Ouvrir l’extrait</a> :
-            <button className="icon" aria-label={playing ? "Mettre en pause" : "Lire"} onClick={() => {
+          <button className="icon" aria-label={t.prev} onClick={() => select(prev(index))}>{ICONS.prev}</button>
+          {failed ? <a href={film.src}>{t.open}</a> :
+            <button className="icon" aria-label={playing ? t.pause : t.play} onClick={() => {
               const v = el(active);
               if (playing) { wantsPlay.current = false; v?.pause(); }
               else { wantsPlay.current = true; v?.play().catch(() => {}); }
             }}>{playing ? ICONS.pause : ICONS.play}</button>}
-          <button className="icon" aria-label={muted ? "Activer le son" : "Couper le son"} aria-pressed={!muted} onClick={() => setMuted(!muted)}>{muted ? ICONS.soundOff : ICONS.soundOn}</button>
-          <button className="icon" aria-label="Extrait suivant" onClick={() => select(next(index))}>{ICONS.next}</button>
+          <button className="icon" aria-label={muted ? t.soundOn : t.soundOff} aria-pressed={!muted} onClick={() => setMuted(!muted)}>{muted ? ICONS.soundOff : ICONS.soundOn}</button>
+          <button className="icon" aria-label={t.next} onClick={() => select(next(index))}>{ICONS.next}</button>
         </div>
       </div>
-      <div className="reel-thumbs container-x" ref={strip} role="group" aria-label="Choisir un extrait">
+      <div className="reel-thumbs container-x" ref={strip} role="group" aria-label={t.choose}>
         {reel.map((clip, i) => <button key={clip.id} aria-label={clip.title} aria-pressed={i === index}
           onClick={() => select(i)}><img alt="" src={clip.poster} loading="lazy" width="160" height="90" /></button>)}
       </div>

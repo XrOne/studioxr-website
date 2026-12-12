@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 /**
  * Fiches d'intervention des pages parcours : pour chaque offre, le problème
  * rencontré par l'équipe, ce qu'on fait concrètement et ce qui est livré.
@@ -16,7 +18,16 @@ export type Offer = {
 
 export type Step = { title: string; text: string };
 
-export function Offers({ id, title, intro, offers }: { id: string; title: string; intro?: string; offers: Offer[] }) {
+
+const LABELS: Record<Locale, [string, string, string]> = {
+  fr: ["Le problème", "Ce qu’on fait", "Vous recevez"],
+  en: ["The problem", "What we do", "You receive"],
+  es: ["El problema", "Lo que hacemos", "Usted recibe"],
+  ar: ["المشكلة", "ما نقوم به", "ما تستلمونه"],
+};
+
+export function Offers({ id, title, intro, offers, locale = "fr" }: { id: string; title: string; intro?: string; offers: Offer[]; locale?: Locale }) {
+  const [problem, work, deliverable] = LABELS[locale];
   return (
     <section id={id} className="section" aria-labelledby={`${id}-titre`}><div className="wrap">
       <div className="section-heading"><h2 id={`${id}-titre`} tabIndex={-1}>{title}</h2>{intro && <p>{intro}</p>}</div>
@@ -25,9 +36,9 @@ export function Offers({ id, title, intro, offers }: { id: string; title: string
           <article className="offer" key={offer.name}>
             <h3>{offer.name}</h3>
             <dl>
-              <dt>Le problème</dt><dd>{offer.problem}</dd>
-              <dt>Ce qu’on fait</dt><dd>{offer.work}</dd>
-              <dt>Vous recevez</dt><dd>{offer.deliverable}</dd>
+              <dt>{problem}</dt><dd>{offer.problem}</dd>
+              <dt>{work}</dt><dd>{offer.work}</dd>
+              <dt>{deliverable}</dt><dd>{offer.deliverable}</dd>
             </dl>
           </article>
         ))}

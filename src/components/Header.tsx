@@ -2,18 +2,29 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
+import { asLocaleParam, getDictionary, localePath, type Dictionary } from "@/i18n/client";
+import { LanguageMenu, LanguagePills } from "./LanguageSwitcher";
 
-const NAV_ITEMS: { label: string; href: string }[] = [
-  { label: "Studio", href: "/#pionniers" },
-  { label: "Parcours", href: "/#capacities" },
-  { label: "Process", href: "/#process" },
-  { label: "Études", href: "/parcours/prepa-prod#realisations" },
-  { label: "Logiciels", href: "/#logiciels" },
-  { label: "Manifeste", href: "/manifeste" },
+// Libellés dans src/i18n/dictionaries/* (clé nav.*), chemins en français :
+// localePath() ajoute le préfixe de langue (/en, /es, /ar).
+const NAV_ITEMS: { key: keyof Dictionary["nav"]; href: string }[] = [
+  { key: "studio", href: "/#pionniers" },
+  { key: "parcours", href: "/#capacities" },
+  { key: "process", href: "/#process" },
+  { key: "etudes", href: "/parcours/prepa-prod#realisations" },
+  { key: "logiciels", href: "/#logiciels" },
+  { key: "manifeste", href: "/manifeste" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const locale = asLocaleParam(useParams<{ lang?: string }>()?.lang);
+  const t = getDictionary(locale);
+  const nav = NAV_ITEMS.map((item) => ({
+    label: t.nav[item.key],
+    href: localePath(locale, item.href),
+  }));
 
   return (
     <header
@@ -25,12 +36,12 @@ export default function Header() {
     >
       <div className="container-x">
         <nav
-          aria-label="Principale"
+          aria-label={t.a11y.mainNav}
           className="flex items-center justify-between h-[72px]"
         >
           <Link
-            href="/"
-            aria-label="Jenial — accueil"
+            href={localePath(locale, "/")}
+            aria-label={t.a11y.home}
             className="display"
             style={{ fontSize: 24, letterSpacing: "0.04em" }}
           >
@@ -47,7 +58,7 @@ export default function Header() {
               letterSpacing: "0.06em",
             }}
           >
-            {NAV_ITEMS.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
@@ -71,19 +82,24 @@ export default function Header() {
             ))}
           </div>
 
-          <div className="hidden md:block">
+          <div className="hidden md:flex" style={{ alignItems: "center", gap: 12 }}>
+            <LanguageMenu />
             <Link
-              href="/brief"
+              href={localePath(locale, "/brief")}
               className="cta-btn"
-              aria-label="Démarrer un brief de projet"
+              aria-label={t.nav.briefAria}
             >
-              Brief
+              {t.nav.brief}
             </Link>
+          </div>
+
+          <div className="flex md:hidden items-center" style={{ marginInlineStart: "auto" }}>
+            <LanguageMenu />
           </div>
 
           <button
             type="button"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(!open)}
@@ -128,7 +144,7 @@ export default function Header() {
               gap: 4,
             }}
           >
-            {NAV_ITEMS.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
@@ -149,14 +165,15 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/brief"
+              href={localePath(locale, "/brief")}
               className="cta-btn"
-              aria-label="Démarrer un brief de projet"
+              aria-label={t.nav.briefAria}
               onClick={() => setOpen(false)}
               style={{ alignSelf: "flex-start", marginTop: 12 }}
             >
-              Brief
+              {t.nav.brief}
             </Link>
+            <LanguagePills onSelect={() => setOpen(false)} />
           </div>
         )}
       </div>
