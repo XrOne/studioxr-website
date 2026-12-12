@@ -8,6 +8,8 @@ interface Pillar {
   href: string;
   /** Visuel réel tiré de nos projets (public/realisations, public/films). */
   image: { src: string; alt: string };
+  /** Boucle muette (public/methode/<nom>.{webm,mp4}), l'image sert d'affiche. */
+  loop: { name: string; webm: boolean };
 }
 
 const PILLARS: Pillar[] = [
@@ -16,21 +18,24 @@ const PILLARS: Pillar[] = [
     benefit: "Voir le film avant de le tourner.",
     bullets: ["Storyboard et animatique", "Essais de décors sur vos repérages"],
     href: "/parcours/prepa-prod",
-    image: { src: "/realisations/perroquet-storyboard.jpg", alt: "Planche de storyboard au crayon : un garçon et un perroquet dans un salon" },
+    image: { src: "/methode/anticiper-animatique_v001.jpg", alt: "Animatique d'un thriller : une femme braque un revolver sous la pluie, dessin animé en noir et blanc" },
+    loop: { name: "anticiper-animatique_v001", webm: false },
   },
   {
     verb: "Ajouter",
     benefit: "Les plans impossibles ou manquants, sans retourner.",
     bullets: ["Foules, effets, météo", "Le plan qui manque au montage"],
     href: "/parcours/tournage",
-    image: { src: "/realisations/ajouter-explosion.jpg", alt: "Un homme court devant une explosion, plan généré pour une séquence d’action" },
+    image: { src: "/methode/ajouter-explosion_v001.jpg", alt: "Un homme court devant une explosion, plan généré pour une séquence d’action" },
+    loop: { name: "ajouter-explosion_v001", webm: true },
   },
   {
     verb: "Affiner",
     benefit: "Sauver une prise et finir le film.",
     bullets: ["Image et son réparés", "Musique et versions étrangères"],
     href: "/parcours/post-prod",
-    image: { src: "/realisations/affiner-reverbere.jpg", alt: "Rue de nuit sous un réverbère, plan sombre étalonné" },
+    image: { src: "/methode/affiner-reverbere_v001.jpg", alt: "Rue de nuit sous un réverbère, plan sombre étalonné" },
+    loop: { name: "affiner-reverbere_v001", webm: true },
   },
 ];
 
@@ -67,14 +72,21 @@ export default function Pillars() {
                 textDecoration: "none",
               }}
             >
-              <img
-                src={p.image.src}
-                alt={p.image.alt}
-                loading="lazy"
+              <video
+                poster={p.image.src}
+                aria-label={p.image.alt}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="none"
                 width={960}
                 height={540}
-                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", marginBottom: 28 }}
-              />
+                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", marginBottom: 28, background: "var(--abysse)" }}
+              >
+                {p.loop.webm && <source src={`/methode/${p.loop.name}.webm`} type="video/webm" />}
+                <source src={`/methode/${p.loop.name}.mp4`} type="video/mp4" />
+              </video>
               <div style={{ padding: "0 36px" }}>
               <h3
                 className="display"
