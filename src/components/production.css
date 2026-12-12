@@ -19,7 +19,7 @@
 .stage-grid,.phase-page .grid,.phase-page .stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.8rem,2vw,2rem); }
 .stage-grid { margin-top:2rem; perspective:1100px; }
 .stage-card { display:block; overflow:hidden; background:#142935; border:1px solid var(--edge); transition:transform .28s,border-color .28s; }
-.stage-card img { width:100%; aspect-ratio:16/10; object-fit:cover; }
+.stage-card img,.stage-card video { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
 .stage-card > div,.phase-page .body,.phase-page .panel { padding:clamp(1rem,2vw,2rem); }
 .stage-card h3 { font-size:clamp(2rem,3.8vw,4rem); margin-bottom:.65rem; }
 .stage-card p,.phase-page p,.phase-page dd { color:var(--soft); max-width:68ch; }

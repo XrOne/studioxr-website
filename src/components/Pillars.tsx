@@ -8,6 +8,8 @@ interface Pillar {
   href: string;
   /** Visuel réel tiré de nos projets (public/realisations, public/films). */
   image: { src: string; alt: string };
+  /** Boucle muette (public/methode/<nom>.{webm,mp4}), l'image sert d'affiche. */
+  loop: { name: string; webm: boolean };
 }
 
 const PILLARS: Pillar[] = [
@@ -16,21 +18,24 @@ const PILLARS: Pillar[] = [
     benefit: "Voir le film avant de le tourner.",
     bullets: ["Storyboard et animatique", "Essais de décors sur vos repérages"],
     href: "/parcours/prepa-prod",
-    image: { src: "/realisations/perroquet-storyboard.jpg", alt: "Planche de storyboard au crayon : un garçon et un perroquet dans un salon" },
+    image: { src: "/methode/01-brief-western_v002.jpg", alt: "Western : la cavalerie charge dans la rue, les deux tireurs se jettent sur le côté" },
+    loop: { name: "01-brief-western_v002", webm: true },
   },
   {
     verb: "Ajouter",
     benefit: "Les plans impossibles ou manquants, sans retourner.",
     bullets: ["Foules, effets, météo", "Le plan qui manque au montage"],
     href: "/parcours/tournage",
-    image: { src: "/realisations/ajouter-explosion.jpg", alt: "Un homme court devant une explosion, plan généré pour une séquence d’action" },
+    image: { src: "/methode/05-post-prod-action_v001.jpg", alt: "Action : un homme saute de voiture en voiture dans un embouteillage, poursuivi par des chiens-loups" },
+    loop: { name: "05-post-prod-action_v001", webm: true },
   },
   {
     verb: "Affiner",
     benefit: "Sauver une prise et finir le film.",
     bullets: ["Image et son réparés", "Musique et versions étrangères"],
     href: "/parcours/post-prod",
-    image: { src: "/realisations/affiner-reverbere.jpg", alt: "Rue de nuit sous un réverbère, plan sombre étalonné" },
+    image: { src: "/methode/02-direction-hollywood-nb_v001.jpg", alt: "Film d'époque en noir et blanc : sur un plateau des années 40, un projecteur tombe pendant la scène" },
+    loop: { name: "02-direction-hollywood-nb_v001", webm: true },
   },
 ];
 
@@ -67,14 +72,21 @@ export default function Pillars() {
                 textDecoration: "none",
               }}
             >
-              <img
-                src={p.image.src}
-                alt={p.image.alt}
-                loading="lazy"
+              <video
+                poster={p.image.src}
+                aria-label={p.image.alt}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="none"
                 width={960}
                 height={540}
-                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", marginBottom: 28 }}
-              />
+                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", marginBottom: 28, background: "var(--abysse)" }}
+              >
+                {p.loop.webm && <source src={`/methode/${p.loop.name}.webm`} type="video/webm" />}
+                <source src={`/methode/${p.loop.name}.mp4`} type="video/mp4" />
+              </video>
               <div style={{ padding: "0 36px" }}>
               <h3
                 className="display"
