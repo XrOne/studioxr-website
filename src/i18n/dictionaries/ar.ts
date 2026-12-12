@@ -25,7 +25,7 @@ const ar: Dictionary = {
     logiciels: "البرمجيات",
     manifeste: "البيان",
     brief: "موجز المشروع",
-    briefAria: "ابدأ موجز مشروعك",
+    briefAria: "بدء موجز مشروعكم",
   },
   language: {
     label: "اللغة",

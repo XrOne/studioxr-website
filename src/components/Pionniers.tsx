@@ -1,16 +1,45 @@
 import Image from "next/image";
 import type { LegacyProjectFallback } from "@/lib/content-fallback";
+import type { Locale } from "@/i18n/config";
 
 interface PionniersProps {
   projects: LegacyProjectFallback[];
+  locale?: Locale;
 }
+
+const COPY: Record<Locale, {
+  eyebrow: string; t1: string; t2: string; t3: string; sub: string;
+  watch: string; watchAria: (title: string) => string; thumb: (title: string) => string;
+}> = {
+  fr: {
+    eyebrow: "PIONNIERS", t1: "DEPUIS 2014,", t2: "ON SIGNE", t3: "DES PREMIÈRES.",
+    sub: "Premier court-métrage français en VR 360° stéréo. Premier contest karaoké VR à Laval Virtual. Aujourd'hui, prépa et plans IA insérés dans les rushes. La techno change, l'envie d'en être les premiers reste.",
+    watch: "Voir la vidéo →", watchAria: (t) => `Voir ${t} (ouvre dans un nouvel onglet)`, thumb: (t) => `Vignette de la vidéo ${t}`,
+  },
+  en: {
+    eyebrow: "PIONEERS", t1: "SINCE 2014,", t2: "WE'VE BEEN", t3: "DOING IT FIRST.",
+    sub: "The first French stereoscopic 360° VR short film. The first VR karaoke contest at Laval Virtual. Today, AI prep and AI shots cut into the rushes. The tech changes; the drive to be first stays.",
+    watch: "Watch the video →", watchAria: (t) => `Watch ${t} (opens in a new tab)`, thumb: (t) => `Thumbnail of the video ${t}`,
+  },
+  es: {
+    eyebrow: "PIONEROS", t1: "DESDE 2014,", t2: "FIRMAMOS", t3: "PRIMICIAS.",
+    sub: "El primer cortometraje francés en VR 360° estereoscópica. El primer concurso de karaoke en VR en Laval Virtual. Hoy, preproducción y planos de IA insertados en el material rodado. La tecnología cambia; las ganas de ser los primeros siguen ahí.",
+    watch: "Ver el vídeo →", watchAria: (t) => `Ver ${t} (se abre en una pestaña nueva)`, thumb: (t) => `Miniatura del vídeo ${t}`,
+  },
+  ar: {
+    eyebrow: "الروّاد", t1: "منذ 2014،", t2: "ونحن", t3: "السبّاقون.",
+    sub: "أول فيلم قصير فرنسي بالواقع الافتراضي 360° المجسّم. أول مسابقة كاريوكي بالواقع الافتراضي في Laval Virtual. واليوم، تحضير ولقطات بالذكاء الاصطناعي تُدمج في المادة المصوّرة. تتغيّر التقنية، ويبقى الشغف بأن نكون الأوائل.",
+    watch: "مشاهدة الفيديو ←", watchAria: (t) => `مشاهدة ${t} (تُفتح في علامة تبويب جديدة)`, thumb: (t) => `صورة مصغّرة لفيديو ${t}`,
+  },
+};
 
 /**
  * Section "Pionniers" — preuves d'ADN XR/VR (2015-2021).
  * Storytelling : "Depuis 2014, XR-ONE signe des premières dans les médias innovants."
  * Copy à affiner via Sanity (ce composant n'utilise que les fallbacks pour le moment).
  */
-export default function Pionniers({ projects }: PionniersProps) {
+export default function Pionniers({ projects, locale = "fr" }: PionniersProps) {
+  const t = COPY[locale];
   return (
     <section
       id="pionniers"
@@ -22,23 +51,20 @@ export default function Pionniers({ projects }: PionniersProps) {
     >
       <div className="container-x">
         <div className="section-eyebrow">
-          <span className="mono">PIONNIERS</span>
+          <span className="mono">{t.eyebrow}</span>
         </div>
         <h2 className="display section-title">
-          DEPUIS 2014,
+          {t.t1}
           <br />
-          ON SIGNE
+          {t.t2}
           <br />
-          DES PREMIÈRES.
+          {t.t3}
         </h2>
         <p
           className="section-sub"
           style={{ color: "var(--abysse)", opacity: 0.75 }}
         >
-          Premier court-métrage français en VR 360° stéréo. Premier contest
-          karaoké VR à Laval Virtual. Aujourd&apos;hui, prépa et plans IA
-          insérés dans les rushes. La techno change, l&apos;envie d&apos;en
-          être les premiers reste.
+          {t.sub}
         </p>
 
         <ul
@@ -82,7 +108,7 @@ export default function Pionniers({ projects }: PionniersProps) {
                   {thumbUrl ? (
                     <Image
                       src={thumbUrl}
-                      alt={`Vignette de la vidéo ${p.title}`}
+                      alt={t.thumb(p.title)}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       style={{ objectFit: "cover" }}
@@ -153,7 +179,7 @@ export default function Pionniers({ projects }: PionniersProps) {
                     href={youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Voir ${p.title} (ouvre dans un nouvel onglet)`}
+                    aria-label={t.watchAria(p.title)}
                     style={{
                       color: "var(--lagon-text)",
                       fontFamily:
@@ -163,7 +189,7 @@ export default function Pionniers({ projects }: PionniersProps) {
                       textTransform: "uppercase",
                     }}
                   >
-                    {p.youtubeId ? "Voir la vidéo →" : "mizik.tech →"}
+                    {p.youtubeId ? t.watch : "mizik.tech →"}
                   </a>
                 </div>
               </li>

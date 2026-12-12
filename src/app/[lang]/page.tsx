@@ -23,6 +23,7 @@ import {
   asLocale,
 } from "@/lib/seo";
 import { getDictionary } from "@/i18n";
+import { localizeLegacyProjects } from "@/i18n/content/legacyProjects";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import {
   ALL_LEGACY_PROJECTS_QUERY,
@@ -81,7 +82,12 @@ interface SanitySettings {
   linkedinUrl?: string;
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params?: Promise<{ lang: string }>;
+}) {
+  const locale = asLocale(params ? (await params).lang : undefined);
   const [
     legacyProjectsRes,
     partnersRes,
@@ -149,27 +155,28 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <a href="#content" className="skip-link">
-        Aller au contenu
+        {getDictionary(locale).a11y.skipToContent}
       </a>
       <Header />
       <main id="content" tabIndex={-1}>
         <Hero />
-        <Marquee className="hero-band" />
-        <ProductionStages />
+        <Marquee className="hero-band" locale={locale} />
+        <ProductionStages locale={locale} />
         <GenreReel />
-        <CasesStrip partners={partners} />
-        <ManifesteTeaser />
-        <Pillars />
-        <Process />
-        <ManifesteDifference />
-        <Pionniers projects={legacyProjects} />
-        <Logiciels />
-        <Workflow />
+        <CasesStrip partners={partners} locale={locale} />
+        <ManifesteTeaser locale={locale} />
+        <Pillars locale={locale} />
+        <Process locale={locale} />
+        <ManifesteDifference locale={locale} />
+        <Pionniers projects={localizeLegacyProjects(legacyProjects, locale)} locale={locale} />
+        <Logiciels locale={locale} />
+        <Workflow locale={locale} />
         <CTAFinal
           contactEmail={settings.contactEmail}
           bookingUrl={bookingUrl}
+          locale={locale}
         />
-        <StartupSupport />
+        <StartupSupport lang={locale} />
       </main>
       <Footer
         contactEmail={settings.contactEmail}

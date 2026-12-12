@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default async function Page() {
+export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   return (
     <>
       <IntroGoutte />
-      <HomePage />
+      <HomePage params={params} />
     </>
   );
 }

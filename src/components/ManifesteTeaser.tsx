@@ -1,6 +1,31 @@
 import Link from "next/link";
+import { localePath, type Locale } from "@/i18n/config";
 
-export default function ManifesteTeaser() {
+const COPY: Record<Locale, { eyebrow: string; l1: string; l2: string; em: string; l3: string; body: string; cta: string }> = {
+  fr: {
+    eyebrow: "↳ NOTRE POSITION", l1: "L'IA NE REMPLACE PAS", l2: "LA ", em: "VISION.", l3: "ELLE L'ACCÉLÈRE.",
+    body: "Onze ans à manipuler les outils. À en connaître les forces, les angles morts, les bons et mauvais usages. Pour ne jamais laisser la machine décider à la place du réalisateur, du scénariste, des chefs de poste.",
+    cta: "Lire notre manifeste →",
+  },
+  en: {
+    eyebrow: "↳ OUR STANCE", l1: "AI DOESN'T REPLACE", l2: "THE ", em: "VISION.", l3: "IT SPEEDS IT UP.",
+    body: "Eleven years working with these tools. Knowing their strengths, their blind spots, their good and bad uses. So the machine never decides in place of the director, the screenwriter or the heads of department.",
+    cta: "Read our manifesto →",
+  },
+  es: {
+    eyebrow: "↳ NUESTRA POSTURA", l1: "LA IA NO SUSTITUYE", l2: "LA ", em: "VISIÓN.", l3: "LA ACELERA.",
+    body: "Once años trabajando con estas herramientas. Conociendo sus fortalezas, sus puntos ciegos, sus buenos y malos usos. Para que la máquina nunca decida en lugar del director, del guionista o de los jefes de equipo.",
+    cta: "Leer nuestro manifiesto →",
+  },
+  ar: {
+    eyebrow: "↳ موقفنا", l1: "الذكاء الاصطناعي لا يحلّ محلّ", l2: "", em: "الرؤية.", l3: "بل يُسرّعها.",
+    body: "أحد عشر عامًا ونحن نعمل بهذه الأدوات. نعرف نقاط قوّتها وحدودها، واستخداماتها الصائبة والخاطئة. كي لا تقرّر الآلة أبدًا مكان المخرج أو كاتب السيناريو أو رؤساء الأقسام.",
+    cta: "قراءة بياننا ←",
+  },
+};
+
+export default function ManifesteTeaser({ locale = "fr" }: { locale?: Locale }) {
+  const t = COPY[locale];
   return (
     <section
       style={{
@@ -33,7 +58,7 @@ export default function ManifesteTeaser() {
             display: "inline-block",
           }}
         >
-          ↳ NOTRE POSITION
+          {t.eyebrow}
         </span>
         <h2
           className="display"
@@ -43,16 +68,16 @@ export default function ManifesteTeaser() {
             marginBottom: 24,
           }}
         >
-          L&apos;IA NE REMPLACE PAS
+          {t.l1}
           <br />
-          LA{" "}
+          {t.l2}
           <em
             style={{ fontStyle: "normal", color: "var(--corail)" }}
           >
-            VISION.
+            {t.em}
           </em>
           <br />
-          ELLE L&apos;ACCÉLÈRE.
+          {t.l3}
         </h2>
         <p
           style={{
@@ -62,13 +87,10 @@ export default function ManifesteTeaser() {
             margin: "0 auto 40px",
           }}
         >
-          Onze ans à manipuler les outils. À en connaître les forces, les
-          angles morts, les bons et mauvais usages. Pour ne jamais laisser
-          la machine décider à la place du réalisateur, du scénariste, des
-          chefs de poste.
+          {t.body}
         </p>
-        <Link href="/manifeste" className="cta-btn cta-btn-lg">
-          Lire notre manifeste →
+        <Link href={localePath(locale, "/manifeste")} className="cta-btn cta-btn-lg">
+          {t.cta}
         </Link>
       </div>
     </section>
