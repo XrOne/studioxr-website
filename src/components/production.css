@@ -10,6 +10,10 @@
 .production .reel-tools { justify-content:flex-end; padding-block:.7rem; }
 .production .transport { gap:.25rem; }
 .production .transport button, .production .transport a { min-height:44px; min-width:44px; padding:0 .7rem; border:1px solid var(--edge); cursor:pointer; }
+/* Boutons du lecteur : icônes seules, discrètes (le nom est dans l'aria-label). */
+.production .transport button.icon { display:inline-flex; align-items:center; justify-content:center; padding:0; border:0; background:none; color:var(--soft); opacity:.75; transition:color .2s,opacity .2s; }
+.production .transport button.icon:is(:hover,:focus-visible) { color:var(--chalk); opacity:1; }
+.production .transport button.icon[aria-pressed=true] { color:#ffac87; opacity:1; }
 .production .reel-thumbs { position:relative; display:flex; overflow-x:auto; gap:.45rem; padding-bottom:.9rem; scrollbar-color:var(--edge) transparent; }
 .production .reel-thumbs button { flex:0 0 clamp(80px,10vw,145px); border:2px solid transparent; cursor:pointer; opacity:.72; }
 .production .reel-thumbs button:is(:hover,[aria-pressed=true],:focus-visible) { opacity:1; border-color:var(--corail); }
