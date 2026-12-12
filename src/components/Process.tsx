@@ -39,8 +39,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     num: "02",
-    title: "Direction créative",
-    what: "On cherche le ton et l'esthétique : références, ambiances, premiers essais visuels.",
+    title: "Direction artistique",
+    what: "On cherche le ton et l'esthétique : références, ambiances, premiers tests visuels.",
     deliverable: "2 à 3 pistes de style. Vous choisissez.",
     checkpoint: true,
     visual: {
@@ -49,7 +49,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
         { src: "/realisations/nb-fiche-star.jpg", alt: "Fiche personnage de la star de 70 ans" },
         { src: "/realisations/nb-fiche-famille.jpg", alt: "Fiche des petits-enfants" },
         { src: "/realisations/nb-fiche-zombie.jpg", alt: "Fiche de référence du style des zombies" },
-        { src: "/realisations/nb-fiche-horde.jpg", alt: "Essai des zombies en situation sur le pont" },
+        { src: "/realisations/nb-fiche-horde.jpg", alt: "Test des zombies en situation sur le pont" },
       ],
       caption: "Nuit blanche : fiches personnages et zombies",
     },
@@ -70,21 +70,21 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: "04",
     title: "Animation",
-    what: "Les images validées prennent vie : mouvements de caméra, personnages, effets.",
+    what: "Les images validées prennent vie : mouvements de caméra, personnages, SFX.",
     deliverable: "Vos plans vidéo, prêts pour le montage.",
     checkpoint: false,
     visual: {
       kind: "video",
       src: "/realisations/nb-dj-previz.mp4",
       poster: "/realisations/nb-dj-previz.jpg",
-      alt: "Previz 3D du même plan : travelling arrière de la main au DJ",
+      alt: "Previz 3D du même plan : gros plan de la main coupée sur la platine, la caméra recule en arc, découvre le DJ zombie, puis la horde",
       caption: "2. la previz 3D : caméra et personnage",
     },
   },
   {
     num: "05",
     title: "Post-production",
-    what: "Montage, couleur, son, sous-titres. Comme sur une production classique.",
+    what: "Montage, étalonnage, mixage, conformation. Comme sur une production classique.",
     deliverable: "Le film monté, à relire avec nous.",
     checkpoint: true,
     visual: {
@@ -101,10 +101,11 @@ export const PROCESS_STEPS: ProcessStep[] = [
     deliverable: "Des masters prêts à diffuser, et vos sources archivées.",
     checkpoint: false,
     visual: {
-      kind: "formats",
-      src: "/films/extrait-14.jpg",
-      alt: "Le même plan du lac gelé décliné en trois formats",
-      caption: "Un plan, trois formats : 16:9, 1:1, 9:16",
+      kind: "video",
+      src: "/realisations/nb-dj-video.mp4",
+      poster: "/realisations/nb-dj-video.jpg",
+      alt: "Le plan du DJ zombie en vidéo : gros plan d’une main humaine coupée qui mixe, puis la caméra recule et découvre le DJ zombie qui la tient",
+      caption: "4. le plan livré, en vidéo",
     },
   },
 ];

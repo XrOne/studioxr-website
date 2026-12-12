@@ -7,21 +7,21 @@ const stages = [
     "href": "/parcours/prepa-prod",
     "poster": "/methode/03-images-cles-neo-noir_v001.jpg",
     "loop": "03-images-cles-neo-noir_v001",
-    "description": "Découpage, storyboard, animatique, images pour le financement."
+    "description": "Découpage, dépouillement, storyboard, animatique, dossier de présentation."
   },
   {
     "label": "Tournage",
     "href": "/parcours/tournage",
     "poster": "/methode/tournage-foret_v001.jpg",
     "loop": "tournage-foret_v001",
-    "description": "Previz des plans à effets, plans manquants, raccords météo."
+    "description": "Prévisualisation des plans, SFX, tests avant tournage, inserts, raccords lumière et météo, figuration de masse."
   },
   {
     "label": "Post-prod",
     "href": "/parcours/post-prod",
     "poster": "/methode/06-livraison-film-musical_v001.jpg",
     "loop": "06-livraison-film-musical_v001",
-    "description": "Récupérer un plan, sauver un dialogue, composer la musique."
+    "description": "Étalonnage, upscale, HDR, sauver un dialogue ou une prise, reshoots."
   }
 ];
 

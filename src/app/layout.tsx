@@ -1,24 +1,36 @@
 import type { Metadata } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
+// Polices hébergées dans le site : sous-ensemble latin, fichiers identiques à
+// ceux que servait Google Fonts (voir src/app/fonts/README.md). Le build ne
+// télécharge plus rien chez Google, il ne peut donc plus échouer quand Google
+// Fonts répond mal (cause des builds Vercel en échec). Les graisses sont
+// déclarées une par une, comme le faisait Google, pour garder le même rendu.
+const anton = localFont({
+  src: [{ path: "./fonts/anton-latin-400.woff2", weight: "400", style: "normal" }],
   display: "swap",
   variable: "--font-anton",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// next/font exige des valeurs écrites en toutes lettres (pas de .map ni de constante).
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter-latin-var.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/inter-latin-var.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-inter",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrains = localFont({
+  src: [
+    { path: "./fonts/jetbrains-mono-latin-var.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/jetbrains-mono-latin-var.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-jetbrains",
 });

@@ -7,7 +7,7 @@ const NAV_ITEMS: { label: string; href: string }[] = [
   { label: "Studio", href: "/#pionniers" },
   { label: "Parcours", href: "/#capacities" },
   { label: "Process", href: "/#process" },
-  { label: "Études", href: "/#cases" },
+  { label: "Études", href: "/parcours/prepa-prod#realisations" },
   { label: "Logiciels", href: "/#logiciels" },
   { label: "Manifeste", href: "/manifeste" },
 ];

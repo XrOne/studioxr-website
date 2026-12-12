@@ -65,3 +65,8 @@
   .rz-episodes > div, .rz-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion:reduce) { .rz-take img { transition:none; } }
+/* Déclics : chiffres clés dans la colonne texte, en 2 × 2 */
+.rz-text .rz-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.5rem; margin:1.2rem 0 1.4rem; }
+.rz-text .rz-stats dd { font-size:clamp(2rem,3.4vw,3rem); }
+.rz-talk { font-size:.95rem; color:var(--soft); margin:.8rem 0 1rem; }
+.rz-talk a { color:var(--chalk); text-decoration:underline; text-underline-offset:3px; }

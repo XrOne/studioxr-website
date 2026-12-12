@@ -1,0 +1,215 @@
+/* Ouverture « goutte » (voir IntroGoutte.tsx).
+   --goutte-p : progression du défilement dans la goutte, de 0 à 1, posée par le script. */
+
+.goutte {
+  --goutte-p: 0;
+  --title-shift: 0px;
+  position: relative;
+  height: 210svh; /* 110svh de défilement pour traverser la goutte */
+  background: #05080b;
+  color: var(--air);
+}
+
+.goutte-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Fond : nos films, floutés et assombris (la goutte les montre nets). */
+.goutte-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.goutte-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08); /* le flou ne laisse pas de bord clair */
+  filter: blur(26px) brightness(0.42) saturate(1.15);
+}
+/* Sans WebGL : le flou se lève au défilement. */
+.goutte.no-gl .goutte-bg video {
+  filter: blur(calc(26px * (1 - var(--goutte-p)))) brightness(calc(0.42 + 0.5 * var(--goutte-p)));
+}
+
+.goutte-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.goutte.no-gl .goutte-canvas {
+  display: none;
+}
+
+/* Texte : la marque au centre de la goutte, l'accroche apparaît une fois dedans. */
+.goutte-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+.goutte-overlay::before {
+  /* Voile pour lire le texte sur l'image nette, seulement une fois ouvert. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(5, 8, 11, 0.55) 0%, rgba(5, 8, 11, 0.2) 55%, rgba(5, 8, 11, 0.45) 100%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.goutte.is-open .goutte-overlay::before {
+  opacity: 1;
+}
+
+.goutte-content {
+  position: relative;
+  text-align: center;
+  max-width: 900px;
+}
+
+.goutte-title {
+  margin: 0;
+  font-size: clamp(64px, 13vw, 200px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--air);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.45);
+  /* Centré dans la goutte tant que l'accroche est cachée. */
+  transform: translateY(var(--title-shift)) scale(calc(0.62 + 0.38 * var(--goutte-p)));
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.goutte-title span {
+  color: var(--corail);
+}
+.goutte.is-open .goutte-title {
+  transform: translateY(0) scale(1);
+}
+
+.goutte-sub,
+.goutte-actions {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.goutte.is-open .goutte-sub,
+.goutte.is-open .goutte-actions {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.goutte.is-open .goutte-actions {
+  transition-delay: 0.12s;
+}
+
+.goutte-sub {
+  margin: 22px auto 0;
+  max-width: 560px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: rgba(248, 251, 252, 0.88);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+}
+
+.goutte-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.goutte-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-anton), "Anton", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--air);
+  border: 1px solid rgba(248, 251, 252, 0.55);
+  background: rgba(5, 8, 11, 0.25);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.goutte-btn:is(:hover, :focus-visible) {
+  background: rgba(248, 251, 252, 0.12);
+  border-color: var(--air);
+}
+.goutte-btn--main {
+  background: var(--corail);
+  border-color: var(--corail);
+  color: var(--abysse);
+}
+.goutte-btn--main:is(:hover, :focus-visible) {
+  background: #ff9c7d;
+  border-color: #ff9c7d;
+  color: var(--abysse);
+}
+/* Liens cachés tant que l'accroche n'est pas ouverte : hors de la tabulation visuelle. */
+.goutte:not(.is-open) .goutte-actions {
+  visibility: hidden;
+}
+
+/* Indication de défilement, discrète, qui s'efface en entrant. */
+.goutte-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 3;
+  width: 1px;
+  height: 56px;
+  background: rgba(248, 251, 252, 0.25);
+  overflow: hidden;
+  opacity: calc(1 - var(--goutte-p) * 4);
+}
+.goutte-cue span {
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--air);
+  animation: goutte-cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes goutte-cue {
+  to {
+    top: 100%;
+  }
+}
+
+/* Réduire les animations : une image fixe nette et le texte, sans défilement imposé. */
+.goutte.is-static {
+  height: 100svh;
+}
+.goutte.is-static .goutte-bg video {
+  filter: brightness(0.62);
+}
+.goutte.is-static .goutte-canvas,
+.goutte.is-static .goutte-cue {
+  display: none;
+}
+.goutte.is-static .goutte-title,
+.goutte.is-static .goutte-sub,
+.goutte.is-static .goutte-actions {
+  transition: none;
+}
+
+/* Le lien d'évitement de l'accueil dépasse de 4 px au-dessus de l'ouverture : on le cache mieux. */
+.goutte ~ .skip-link:not(:focus) {
+  top: -64px;
+}

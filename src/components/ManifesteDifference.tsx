@@ -1,5 +1,5 @@
 /**
- * Bloc "manifeste de la différence" — interlude entre Pillars et CaseStudies.
+ * Bloc "manifeste de la différence" — interlude après le Process.
  * Positionne XR-ONE comme studio + editor (rare dans l'audiovisuel).
  * Volontairement minimaliste : une punchline en grosse typo Anton, fond Abysse.
  */

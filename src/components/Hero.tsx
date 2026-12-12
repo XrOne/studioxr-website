@@ -14,6 +14,20 @@ const FADE_MS = 450;
 const next = (i: number) => (i + 1) % reel.length;
 const prev = (i: number) => (i + reel.length - 1) % reel.length;
 
+/** Icônes du lecteur : pas de mots à l'écran, le nom du bouton est dans son aria-label. */
+const svg = (children: React.ReactNode) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>
+);
+const ICONS = {
+  prev: svg(<path d="M15 5l-7 7 7 7" />),
+  next: svg(<path d="M9 5l7 7-7 7" />),
+  play: svg(<path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none" />),
+  pause: svg(<><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none" /><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none" /></>),
+  soundOn: svg(<><path d="M3.5 9.5h3.5l5-4v13l-5-4H3.5z" fill="currentColor" stroke="none" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></>),
+  soundOff: svg(<><path d="M3.5 9.5h3.5l5-4v13l-5-4H3.5z" fill="currentColor" stroke="none" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></>),
+};
+
 /**
  * Lecteur du hero en double tampon : deux balises <video> superposées.
  * Le plan suivant est préchargé dans la balise cachée, calé sur sa première
@@ -189,15 +203,15 @@ export default function Hero() {
       </div>
       <div className="reel-tools container-x">
         <div className="transport">
-          <button aria-label="Extrait précédent" onClick={() => select(prev(index))}>‹</button>
+          <button className="icon" aria-label="Extrait précédent" onClick={() => select(prev(index))}>{ICONS.prev}</button>
           {failed ? <a href={film.src}>Ouvrir l’extrait</a> :
-            <button onClick={() => {
+            <button className="icon" aria-label={playing ? "Mettre en pause" : "Lire"} onClick={() => {
               const v = el(active);
               if (playing) { wantsPlay.current = false; v?.pause(); }
               else { wantsPlay.current = true; v?.play().catch(() => {}); }
-            }}>{playing ? "Pause" : "Lecture"}</button>}
-          <button aria-label={muted ? "Activer le son" : "Couper le son"} aria-pressed={!muted} onClick={() => setMuted(!muted)}>Son</button>
-          <button aria-label="Extrait suivant" onClick={() => select(next(index))}>›</button>
+            }}>{playing ? ICONS.pause : ICONS.play}</button>}
+          <button className="icon" aria-label={muted ? "Activer le son" : "Couper le son"} aria-pressed={!muted} onClick={() => setMuted(!muted)}>{muted ? ICONS.soundOff : ICONS.soundOn}</button>
+          <button className="icon" aria-label="Extrait suivant" onClick={() => select(next(index))}>{ICONS.next}</button>
         </div>
       </div>
       <div className="reel-thumbs container-x" ref={strip} role="group" aria-label="Choisir un extrait">

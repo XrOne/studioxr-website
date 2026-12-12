@@ -16,7 +16,7 @@ const PILLARS: Pillar[] = [
   {
     verb: "Anticiper",
     benefit: "Voir le film avant de le tourner.",
-    bullets: ["Storyboard et animatique", "Essais de décors sur vos repérages"],
+    bullets: ["Storyboard et animatique", "Tests de décors sur vos repérages"],
     href: "/parcours/prepa-prod",
     image: { src: "/methode/01-brief-western_v002.jpg", alt: "Western : la cavalerie charge dans la rue, les deux tireurs se jettent sur le côté" },
     loop: { name: "01-brief-western_v002", webm: true },
@@ -24,7 +24,7 @@ const PILLARS: Pillar[] = [
   {
     verb: "Ajouter",
     benefit: "Les plans impossibles ou manquants, sans retourner.",
-    bullets: ["Foules, effets, météo", "Le plan qui manque au montage"],
+    bullets: ["Foules, SFX, météo", "Le plan qui manque au montage"],
     href: "/parcours/tournage",
     image: { src: "/methode/05-post-prod-action_v001.jpg", alt: "Action : un homme saute de voiture en voiture dans un embouteillage, poursuivi par des chiens-loups" },
     loop: { name: "05-post-prod-action_v001", webm: true },
@@ -32,7 +32,7 @@ const PILLARS: Pillar[] = [
   {
     verb: "Affiner",
     benefit: "Sauver une prise et finir le film.",
-    bullets: ["Image et son réparés", "Musique et versions étrangères"],
+    bullets: ["Image et son réparés", "Étalonnage, upscale, HDR"],
     href: "/parcours/post-prod",
     image: { src: "/methode/02-direction-hollywood-nb_v001.jpg", alt: "Film d'époque en noir et blanc : sur un plateau des années 40, un projecteur tombe pendant la scène" },
     loop: { name: "02-direction-hollywood-nb_v001", webm: true },

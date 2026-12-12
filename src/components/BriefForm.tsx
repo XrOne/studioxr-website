@@ -275,7 +275,7 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
           maxLength={LIMITS.message}
           value={form.message}
           onChange={(e) => set("message", e.target.value)}
-          placeholder="Ex. : série 6 × 52 min pour une plateforme, 15 plans d’effets à prévisualiser avant le tournage de mars."
+          placeholder="Ex. : série 6 × 52 min pour une plateforme, 15 plans SFX à prévisualiser avant le tournage de mars."
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
         />

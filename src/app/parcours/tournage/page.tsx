@@ -6,13 +6,13 @@ import { Offers, type Offer } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
   title: "Tournage",
-  description: "Previz des plans à effets, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
+  description: "Previz des plans SFX, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
   path: "/parcours/tournage",
 });
 
 const offers: Offer[] = [
   {
-    name: "Préparer un plan à effets",
+    name: "Préparer un plan SFX",
     problem: "Foule, incendie, cascade, accident ou tempête : un plan cher, qu’on ne peut tourner qu’une fois.",
     work: "Previz animée avec la focale, la hauteur et le mouvement de caméra prévus. Test d’échelle et d’axes, liste des plaques et références à tourner.",
     deliverable: "La previz en MP4 annotée (focale, axe, durée) et la liste des plaques pour le plateau et la supervision VFX.",
@@ -20,13 +20,13 @@ const offers: Offer[] = [
   {
     name: "Tester décors, costumes et maquillage",
     problem: "Choisir entre plusieurs options sans construire, confectionner ou maquiller pour rien.",
-    work: "Essais sur vos photos de repérage et d’essayage, avec la lumière prévue par l’image.",
+    work: "Tests sur vos photos de repérage et d’essayage, avec la lumière prévue par l’image.",
     deliverable: "Des planches comparatives, une par option, pour valider avec la réalisation et les chefs de poste.",
   },
   {
     name: "Fabriquer un plan manquant",
     problem: "Au montage, il manque un insert, un plan de coupe ou un plan d’établissement, et le décor n’est plus disponible.",
-    work: "Fabrication à partir de vos rushes : mêmes accessoires, même lumière, même optique. On l’essaie monté entre ses plans voisins.",
+    work: "Fabrication à partir de vos rushes : mêmes accessoires, même lumière, même optique. On le teste monté entre ses plans voisins.",
     deliverable: "Le plan en ProRes au format du projet. Si la scène exige un nouveau jeu ou un autre cadre, on vous conseille de retourner.",
   },
   {
@@ -55,7 +55,7 @@ export default function Page() {
       <header className="lead detail">
         <img className="phase-still" src="/films/extrait-18.jpg" alt="" /><div className="wrap">
         <p className="context">Tournage</p><h1 tabIndex={-1}>Les plans difficiles. Et ceux qui manquent.</h1>
-        <p className="intro">Previz des plans à effets avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.</p>
+        <p className="intro">Previz des plans SFX avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.</p>
         <div className="lead-links"><Link className="button" href="/brief">Faire évaluer un plan</Link><Link href="/parcours/tournage#methode">Voir la méthode de raccord</Link></div>
       </div></header>
       <Offers id="interventions" title="Ce qu’on fait pour le tournage" intro="Avant le plateau pour préparer les plans difficiles. Après, pour combler ce qui manque au montage." offers={offers} />

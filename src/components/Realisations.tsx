@@ -174,12 +174,29 @@ export default function Realisations() {
           <article className="rz-card" aria-labelledby="rz-declics">
             <div className="rz-split">
               <div className="rz-text">
-                <p className="rz-meta">01 · Série · ARTE · 13 × 26 min · 2025</p>
+                <p className="rz-meta">Série · ARTE · 13 × 24 min · mai à décembre 2025</p>
                 <h3 id="rz-declics" className="display">Déclics</h3>
                 <p className="rz-tag">Là où est né Jenial</p>
+                <dl className="rz-stats">
+                  <div><dt>plans IA produits</dt><dd className="display">400+</dd></div>
+                  <div><dt>des plans de la série</dt><dd className="display">70 %</dd></div>
+                  <div><dt>du budget des premières saisons</dt><dd className="display">&lt; 50 %</dd></div>
+                  <div><dt>pour 13 × 24 min</dt><dd className="display">6 mois</dd></div>
+                </dl>
                 <p>
-                  Saison 2 de la série de vulgarisation scientifique d’ARTE : une chaîne de production en théâtre
-                  d’ombres, construite de zéro et livrée pour la diffusion.
+                  Saison 2 de la série de vulgarisation scientifique d’ARTE, en théâtre d’ombres. Le plus dur :
+                  des silhouettes qui doivent rester lisibles et identiques d’un plan à l’autre. Nous avons
+                  construit nos propres workflows pour y arriver, puis livré la série pour la diffusion.
+                </p>
+                <p className="rz-talk">
+                  Retour d’expérience présenté au SATIS 2025.{" "}
+                  <a
+                    href="https://www.moovee.tech/content/agents-ia-et-metiers-audiovisuels"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Voir la table ronde « Agents IA et métiers audiovisuels »
+                  </a>
                 </p>
                 <p className="rz-chain">
                   Storyboard → tri des plans → style par lumière et décor → composition → génération par lots →
@@ -238,7 +255,7 @@ export default function Realisations() {
 
         {show("previs") && (
           <article className="rz-card" aria-labelledby="rz-perroquet">
-            <p className="rz-meta">02 · Prévisualisation · long métrage en préparation</p>
+            <p className="rz-meta">Prévisualisation · long métrage en préparation</p>
             <h3 id="rz-perroquet" className="display">La Voix du Perroquet</h3>
             <p className="rz-tag">Storyboard réaliste · fait dans Cinem-IA</p>
             <div className="rz-split">
@@ -284,7 +301,7 @@ export default function Realisations() {
 
         {show("court") && (
           <article className="rz-card" aria-labelledby="rz-ado">
-            <p className="rz-meta">03 · Court métrage IA · en préparation</p>
+            <p className="rz-meta">Court métrage IA · en préparation</p>
             <h3 id="rz-ado" className="display">Ado</h3>
             <p className="rz-tag">Fait avec Jenial Studio</p>
             <dl className="rz-stats">
