@@ -5,7 +5,7 @@ import { Offers, Steps, type Offer, type Step } from "@/components/Offers";
 
 export const metadata: Metadata = pageMetadata({
   title: "Post-prod",
-  description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, étalonnage, upscale et HDR, livrés au format de votre conformation.",
+  description: "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, reshoots, étalonnage, upscale et HDR, livrés au format de votre conformation.",
   path: "/parcours/post-prod",
 });
 
@@ -35,16 +35,16 @@ const offers: Offer[] = [
     deliverable: "WAV 48 kHz 24 bits, voix et ambiance sur des pistes séparées, synchro d’origine.",
   },
   {
-    name: "Doubler et sous-titrer",
-    problem: "Une version étrangère à livrer, sans le budget d’un doublage complet.",
-    work: "Adaptation, enregistrement avec des comédiens, mixage. Une voix synthétique d’interprète seulement avec son accord écrit, pour les langues prévues.",
-    deliverable: "Une version mixée par langue, les stems, et les sous-titres en SRT ou STL.",
+    name: "Étalonner et livrer en HDR",
+    problem: "Un master SDR à décliner en HDR pour une plateforme, ou des sources hétérogènes à raccorder : caméras différentes, archives, plans générés.",
+    work: "Étalonnage, conversion SDR vers HDR10, raccord colorimétrique plan à plan, contrôle sur moniteur de référence.",
+    deliverable: "Les masters HDR10 et SDR au cahier des charges du diffuseur, avec le rapport de contrôle.",
   },
   {
-    name: "Composer la musique",
-    problem: "Le montage tourne sur une musique temporaire ou une maquette IA qu’il faut remplacer.",
-    work: "On reprend les points de synchro et le rôle dramatique de la maquette autorisée, puis composition et orchestration avec Scoring Orchestra, en orchestre ou en hybride.",
-    deliverable: "Les stems par pupitre, le mix stéréo et 5.1, la cue sheet pour la déclaration des droits.",
+    name: "Refaire une prise sans retourner",
+    problem: "Un reshoot s’impose après le tournage : faux raccord, jeu à reprendre, mouvement de caméra raté. Le décor ou les comédiens ne sont plus disponibles.",
+    work: "On refait le plan d’après vos rushes : même décor, même lumière, même optique. Le visage ou la voix d’un interprète, seulement avec son accord écrit.",
+    deliverable: "Le plan en ProRes au format du projet, au timecode d’origine, testé dans votre montage avec les plans voisins.",
   },
 ];
 
