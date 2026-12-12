@@ -101,10 +101,11 @@ export const PROCESS_STEPS: ProcessStep[] = [
     deliverable: "Des masters prêts à diffuser, et vos sources archivées.",
     checkpoint: false,
     visual: {
-      kind: "formats",
-      src: "/films/extrait-14.jpg",
-      alt: "Le même plan du lac gelé décliné en trois formats",
-      caption: "Un plan, trois formats : 16:9, 1:1, 9:16",
+      kind: "video",
+      src: "/realisations/nb-dj-video.mp4",
+      poster: "/realisations/nb-dj-video.jpg",
+      alt: "Le plan du DJ zombie en vidéo : de la main sur la platine au DJ, au milieu du chaos sur le pont du paquebot",
+      caption: "4. le plan livré, en vidéo",
     },
   },
 ];
