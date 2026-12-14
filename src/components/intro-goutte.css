@@ -52,17 +52,19 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 40svh; /* même taille que la goutte du script en paysage */
-  aspect-ratio: 1;
-  border-radius: 50%;
+  /* Même goutte que le script en paysage : un peu plus large que haute
+     (OVAL), le haut bien rond, le bas aplati (FLAT). */
+  width: 41.8svh;
+  aspect-ratio: 1.084;
+  border-radius: 50% 50% 47% 47% / 57% 57% 43% 43%;
   transform: translate(-50%, -50%);
-  background: #05080b var(--goutte-poster) center / 161% auto no-repeat;
+  background: #05080b var(--goutte-poster) center / 154% auto no-repeat;
   box-shadow: 0 0 0 1px rgba(248, 251, 252, 0.12), 0 0 70px rgba(0, 0, 0, 0.55);
 }
 @media (orientation: portrait) {
   .goutte-first::after {
-    width: 66vw;
-    background-size: 276% auto;
+    width: 69vw;
+    background-size: 264% auto;
   }
 }
 .goutte.has-gl {

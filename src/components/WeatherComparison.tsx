@@ -62,28 +62,104 @@ const COPY: Record<Locale, {
   },
 };
 
+/** Pas du clavier sur la poignée (en points de pourcentage). */
+const STEP = 2;
+const PAGE = 10;
+/** Au doigt : écart (px) qui distingue un glissé horizontal d'un défilement de la page. */
+const SLOP = 6;
+
 export default function WeatherComparison() {
   const t = COPY[useLocale()];
   const [cut, setCut] = useState(50);
   const [version, setVersion] = useState<Version>("neige");
   const base = useRef<HTMLVideoElement>(null);
   const after = useRef<HTMLVideoElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const handle = useRef<HTMLDivElement>(null);
+  const gesture = useRef<{ id: number; x: number; y: number; grip: number; active: boolean } | null>(null);
 
   useEffect(() => {
-    let frame = 0;
+    let raf = 0;
     const sync = () => {
       const a = base.current, b = after.current;
       if (a && b && b.readyState >= 2) {
         if (Math.abs(b.currentTime - a.currentTime) > 0.08) b.currentTime = a.currentTime;
         if (a.paused !== b.paused) (a.paused ? b.pause() : b.play().catch(() => {}));
       }
-      frame = requestAnimationFrame(sync);
+      raf = requestAnimationFrame(sync);
     };
-    frame = requestAnimationFrame(sync);
-    return () => cancelAnimationFrame(frame);
+    raf = requestAnimationFrame(sync);
+    return () => cancelAnimationFrame(raf);
   }, [version]);
 
+  /** Place la barre sous le pointeur (moins l'écart pris en saisissant la poignée). */
+  const moveTo = (clientX: number) => {
+    const box = frame.current?.getBoundingClientRect();
+    if (!box || box.width === 0) return;
+    const x = clientX - (gesture.current?.grip ?? 0);
+    setCut(Math.round(Math.min(100, Math.max(0, ((x - box.left) / box.width) * 100)) * 10) / 10);
+  };
+  const grab = (el: HTMLDivElement, id: number) => {
+    if (gesture.current) gesture.current.active = true;
+    el.setPointerCapture?.(id);
+    el.classList.add("is-dragging");
+  };
+
+  // On glisse partout sur l'image. Souris : tout de suite. Doigt : sur la poignée
+  // tout de suite, ailleurs dès que le geste part à l'horizontale (un geste
+  // vertical laisse défiler la page) ; un simple toucher place la barre.
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const onHandle = handle.current?.contains(e.target as Node) ?? false;
+    const knob = handle.current?.getBoundingClientRect();
+    const grip = onHandle && knob ? e.clientX - (knob.left + knob.width / 2) : 0;
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, grip, active: false };
+    if (e.pointerType === "mouse" || onHandle) {
+      grab(e.currentTarget, e.pointerId);
+      if (!onHandle) moveTo(e.clientX);
+    }
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    if (!g.active) {
+      const dx = e.clientX - g.x;
+      const dy = e.clientY - g.y;
+      if (Math.abs(dx) < SLOP || Math.abs(dx) < Math.abs(dy)) return;
+      grab(e.currentTarget, e.pointerId);
+    }
+    moveTo(e.clientX);
+  };
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    if (!g.active && Math.hypot(e.clientX - g.x, e.clientY - g.y) < SLOP) moveTo(e.clientX);
+    gesture.current = null;
+    e.currentTarget.classList.remove("is-dragging");
+  };
+  const onPointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    gesture.current = null;
+    e.currentTarget.classList.remove("is-dragging");
+  };
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, (v: number) => number> = {
+      ArrowLeft: (v) => v - STEP,
+      ArrowDown: (v) => v - STEP,
+      ArrowRight: (v) => v + STEP,
+      ArrowUp: (v) => v + STEP,
+      PageDown: (v) => v - PAGE,
+      PageUp: (v) => v + PAGE,
+      Home: () => 0,
+      End: () => 100,
+    };
+    const next = keys[e.key];
+    if (!next) return;
+    e.preventDefault();
+    setCut((v) => Math.min(100, Math.max(0, Math.round(next(v)))));
+  };
+
   const current = { ...VERSIONS[version], label: t.labels[version] };
+  const value = Math.round(cut);
   return (
     <figure className="weather-study">
       <div className="weather-switch" role="group" aria-label={t.choose}>
@@ -93,7 +169,9 @@ export default function WeatherComparison() {
           </button>
         ))}
       </div>
-      <div className="compare-frame" dir="ltr">
+      <div ref={frame} className="compare-frame weather-frame" dir="ltr"
+        onPointerDown={onPointerDown} onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
         <video ref={base} src="/films/raccord-meteo/original.mp4" poster="/films/raccord-meteo/original.jpg"
           width="1280" height="720" autoPlay muted loop playsInline preload="metadata"
           aria-label={t.shotAria} />
@@ -105,11 +183,16 @@ export default function WeatherComparison() {
         <span className="weather-tag weather-tag-left" aria-hidden="true">{t.shot}</span>
         <span className="weather-tag weather-tag-right" aria-hidden="true">{current.label}</span>
         <span className="weather-cut" aria-hidden="true" style={{ left: `${cut}%` }} />
+        <div ref={handle} className="weather-handle" style={{ left: `${cut}%` }}
+          role="slider" tabIndex={0} aria-orientation="horizontal"
+          aria-label={t.slider(current.label)} aria-valuemin={0} aria-valuemax={100}
+          aria-valuenow={value} aria-valuetext={t.valueText(value)} onKeyDown={onKeyDown}>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+            <path d="M10 5.5 2.5 12l7.5 6.5zM14 5.5l7.5 6.5-7.5 6.5z" fill="currentColor" />
+          </svg>
+        </div>
       </div>
-      <figcaption><label>{t.slider(current.label)}
-        <input dir="ltr" className="compare-control" type="range" min="0" max="100" value={cut}
-          onChange={event => setCut(Number(event.target.value))} aria-valuetext={t.valueText(cut)} />
-      </label></figcaption>
+      <figcaption>{t.slider(current.label)}</figcaption>
     </figure>
   );
 }

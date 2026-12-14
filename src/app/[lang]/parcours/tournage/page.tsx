@@ -32,6 +32,10 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <p className="intro">{t.intro}</p>
         <div className="lead-links"><Link className="button" href={lp("/brief")}>{t.ctaPrimary}</Link><Link href={lp("/parcours/tournage#methode")}>{t.ctaMethod}</Link></div>
       </div></header>
+      {/* Même plan, autre météo : l'effet le plus parlant de la page, juste sous l'en-tête (demande de Charly). */}
+      <section id="meteo" className="section weather-section"><div className="wrap">
+        <div className="section-heading"><h2>{t.weatherTitle}</h2><p>{t.weatherText}</p></div><WeatherComparison />
+      </div></section>
       <Offers id="interventions" title={t.offersTitle} intro={t.offersIntro} offers={t.offers} locale={locale} />
       <section className="section"><div className="wrap">
         <div className="section-heading"><h2>{t.examplesTitle}</h2></div>
@@ -40,9 +44,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             <article className="case" key={c.title}><div className="body"><p className="context">{t.caseContext}</p><h3>{c.title}</h3><dl><dt>{t.caseFrom}</dt><dd>{c.from}</dd><dt>{t.caseDeliver}</dt><dd>{c.deliver}</dd></dl></div></article>
           ))}
         </div>
-      </div></section>
-      <section className="section"><div className="wrap">
-        <div className="section-heading"><h2>{t.weatherTitle}</h2><p>{t.weatherText}</p></div><WeatherComparison />
       </div></section>
       <section className="method">
         <div className="wrap">

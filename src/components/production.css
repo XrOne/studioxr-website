@@ -64,6 +64,14 @@
 .phase-page .compare-frame video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#071016; }
 .phase-page .weather-overlay { position:absolute; inset:0; overflow:hidden; }
 .phase-page .weather-cut { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--chalk); box-shadow:0 0 0 1px #0006; pointer-events:none; }
+/* Avant / après : on glisse partout sur l'image ; poignée ronde au milieu de la barre (WeatherComparison.tsx). */
+.phase-page .weather-frame { max-width:none; touch-action:pan-y; cursor:ew-resize; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.phase-page .weather-handle { position:absolute; top:50%; z-index:1; width:48px; height:48px; margin:-24px 0 0 -24px; display:grid; place-items:center; border-radius:50%; background:var(--corail); color:var(--night); border:2px solid var(--chalk); box-shadow:0 2px 14px #000a; cursor:grab; touch-action:none; transition:transform .15s ease; }
+.phase-page .weather-handle:hover, .phase-page .weather-frame.is-dragging .weather-handle { transform:scale(1.08); }
+.phase-page .weather-frame.is-dragging, .phase-page .weather-frame.is-dragging .weather-handle { cursor:grabbing; }
+.phase-page .weather-handle:focus-visible { outline:3px solid #ffac87; outline-offset:3px; }
+@media (max-width:600px) { .phase-page .weather-handle { width:44px; height:44px; margin:-22px 0 0 -22px; } }
+@media (prefers-reduced-motion:reduce) { .phase-page .weather-handle { transition:none; } }
 .phase-page .weather-tag { position:absolute; top:.75rem; padding:.2rem .55rem; font-size:.8rem; background:#071016b3; color:var(--chalk); border-radius:2px; pointer-events:none; }
 .phase-page .weather-tag-left { left:.75rem; } .phase-page .weather-tag-right { right:.75rem; }
 .phase-page .weather-switch { display:flex; gap:.5rem; margin-bottom:.75rem; }

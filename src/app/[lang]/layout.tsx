@@ -61,6 +61,7 @@ const kufiArabic = localFont({
 import { SITE_URL, SITE_NAME, asLocale } from "@/lib/seo";
 import { LOCALES, LOCALE_INFO, getDictionary } from "@/i18n";
 import LocaleDraftNotice from "@/components/LocaleDraftNotice";
+import MediaLightbox from "@/components/MediaLightbox";
 
 // Les 4 langues sont pré-générées ; toute autre valeur de [lang] → 404.
 export function generateStaticParams() {
@@ -158,6 +159,8 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       <body>
         <LocaleDraftNotice locale={locale} />
         {children}
+        {/* Agrandissement au clic des clips et des vignettes, pour tout le site. */}
+        <MediaLightbox locale={locale} />
       </body>
     </html>
   );
