@@ -90,10 +90,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: true,
     visual: {
       kind: "video",
-      src: "/realisations/nb-dj-anim_v003.mp4",
-      poster: "/realisations/nb-dj-anim_v003.jpg",
-      alt: "Le plan final du DJ, en temps réel : gros plan sur une main qui mixe, puis le plan large, une invitée court vers la table du DJ et la horde se jette sur elle",
-      caption: "Le plan final",
+      src: "/realisations/nb-sequence-montee_v003.mp4",
+      poster: "/realisations/nb-sequence-montee_v003.jpg",
+      alt: "La séquence montée : une invitée mordue rouvre des yeux blancs, la piscine rouge vue d’en haut, une nageuse zombie sous l’eau, puis la horde qui enjambe le bastingage",
+      caption: "La séquence montée",
     },
   },
   {
@@ -104,10 +104,10 @@ export const PROCESS_STEPS: ProcessStep[] = [
     checkpoint: false,
     visual: {
       kind: "video",
-      src: "/realisations/nb-sequence-montee_v003.mp4",
-      poster: "/realisations/nb-sequence-montee_v003.jpg",
-      alt: "La séquence livrée, montée : une invitée mordue rouvre des yeux blancs, la piscine rouge vue d’en haut, une nageuse zombie sous l’eau, puis la horde qui enjambe le bastingage",
-      caption: "La séquence livrée",
+      src: "/realisations/nb-sequence-piscine_v003.mp4",
+      poster: "/realisations/nb-sequence-piscine_v003.jpg",
+      alt: "La séquence de la piscine livrée en entier, 50 secondes : un baiser au bord du bassin, l’attaque des zombies sur le pont, le bar, le DJ, la piscine rouge, puis la horde qui descend le long de la coque",
+      caption: "La séquence piscine livrée, en entier",
     },
   },
 ];
@@ -131,9 +131,9 @@ const STEP_COPY: Record<Exclude<Locale, "fr">, StepCopy[]> = {
     { title: "Animation", what: "The approved frames come to life: camera moves, characters, SFX.", deliverable: "Your video shots, ready for the edit.",
       visual: ["3D previz of the same shot: close-up of a hand mixing, the camera pulls back and reveals the zombie DJ, a guest falls onto his booth and the horde pounces on her", "The same shot, in 3D previz"] },
     { title: "Post-production", what: "Editing, color grading, sound mix, conform. Just like a traditional production.", deliverable: "The cut film, to review with us.",
-      visual: ["The final DJ shot, in real time: close-up of a hand mixing, then the wide shot, a guest runs to the DJ booth and the horde pounces on her", "The final shot"] },
+      visual: ["The edited sequence: a bitten guest opens white eyes, the red pool from above, a zombie swimmer underwater, then the horde climbing over the railing", "The edited sequence"] },
     { title: "Delivery", what: "We deliver to your broadcaster's specs: cinema, TV or streaming platform, then promo versions if needed. Revisions are planned from the start.", deliverable: "Broadcast-ready masters, and your source files archived.",
-      visual: ["The delivered sequence, edited: a bitten guest opens white eyes, the red pool from above, a zombie swimmer underwater, then the horde climbing over the railing", "The delivered sequence"] },
+      visual: ["The full pool sequence as delivered, 50 seconds: a kiss by the pool, the zombie attack on deck, the bar, the DJ, the red pool, then the horde climbing down the hull", "The full pool sequence, as delivered"] },
   ],
   es: [
     { title: "Brief", what: "Nos cuenta qué quiere mostrar, a quién, dónde y para cuándo. Bastan 30 minutos.", deliverable: "Una propuesta clara: presupuesto, calendario, entregables.",
@@ -145,9 +145,9 @@ const STEP_COPY: Record<Exclude<Locale, "fr">, StepCopy[]> = {
     { title: "Animación", what: "Las imágenes validadas cobran vida: movimientos de cámara, personajes, SFX.", deliverable: "Sus planos en vídeo, listos para el montaje.",
       visual: ["Previz 3D del mismo plano: primer plano de una mano que mezcla, la cámara retrocede y descubre al DJ zombi, una invitada cae sobre su cabina y la horda se abalanza sobre ella", "El mismo plano, en previz 3D"] },
     { title: "Posproducción", what: "Montaje, etalonaje, mezcla, conformado. Como en una producción clásica.", deliverable: "La película montada, para revisarla con nosotros.",
-      visual: ["El plano final del DJ, en tiempo real: primer plano de una mano que mezcla, luego el plano general, una invitada corre hacia la cabina del DJ y la horda se abalanza sobre ella", "El plano final"] },
+      visual: ["La secuencia montada: una invitada mordida abre unos ojos blancos, la piscina roja vista desde arriba, una nadadora zombi bajo el agua y la horda que salta la barandilla", "La secuencia montada"] },
     { title: "Entrega", what: "Entregamos según las normas de su difusión: cine, TV o plataforma, y después las versiones promocionales si hace falta. Los retoques están previstos desde el principio.", deliverable: "Másteres listos para emitir y sus fuentes archivadas.",
-      visual: ["La secuencia entregada, montada: una invitada mordida abre unos ojos blancos, la piscina roja vista desde arriba, una nadadora zombi bajo el agua y la horda que salta la barandilla", "La secuencia entregada"] },
+      visual: ["La secuencia de la piscina entregada completa, 50 segundos: un beso junto a la piscina, el ataque zombi en la cubierta, la barra, el DJ, la piscina roja y la horda que baja por el casco", "La secuencia de la piscina, completa"] },
   ],
   ar: [
     { title: "الموجز", what: "تخبروننا بما تريدون عرضه، ولمن، وأين، ومتى. تكفي 30 دقيقة.", deliverable: "عرض واضح: الميزانية، الجدول الزمني، المخرجات.",
@@ -159,9 +159,9 @@ const STEP_COPY: Record<Exclude<Locale, "fr">, StepCopy[]> = {
     { title: "التحريك", what: "تدبّ الحياة في الصور المعتمدة: حركات الكاميرا، الشخصيات، المؤثرات الخاصة.", deliverable: "لقطاتكم بالفيديو، جاهزة للمونتاج.",
       visual: ["تصوّر مسبق ثلاثي الأبعاد للّقطة نفسها: لقطة قريبة ليد تمزج الموسيقى، ترجع الكاميرا فتكشف الدي جي الزومبي، تسقط ضيفة على طاولته فينقضّ عليها الحشد", "اللقطة نفسها، بتصوّر مسبق ثلاثي الأبعاد"] },
     { title: "ما بعد الإنتاج", what: "المونتاج، تصحيح الألوان، المكساج، المطابقة. تمامًا كما في الإنتاج التقليدي.", deliverable: "الفيلم بعد المونتاج، لمراجعته معنا.",
-      visual: ["اللقطة النهائية للدي جي بالسرعة الحقيقية: لقطة قريبة ليد تمزج الموسيقى، ثم اللقطة الواسعة، تركض ضيفة نحو طاولة الدي جي فينقضّ عليها الحشد", "اللقطة النهائية"] },
+      visual: ["المشهد بعد المونتاج: ضيفة معضوضة تفتح عينين بيضاوين، المسبح الأحمر من الأعلى، سبّاحة زومبي تحت الماء، ثم الحشد يتسلّق الدرابزين", "المشهد بعد المونتاج"] },
     { title: "التسليم", what: "نسلّم وفق معايير جهة العرض: سينما أو تلفزيون أو منصّة، ثم النسخ الترويجية عند الحاجة. والتعديلات مخطّط لها منذ البداية.", deliverable: "نسخ ماستر جاهزة للبث، مع أرشفة ملفاتكم المصدرية.",
-      visual: ["المشهد المسلَّم بعد المونتاج: ضيفة معضوضة تفتح عينين بيضاوين، المسبح الأحمر من الأعلى، سبّاحة زومبي تحت الماء، ثم الحشد يتسلّق الدرابزين", "المشهد المسلَّم"] },
+      visual: ["مشهد المسبح كاملًا كما سُلِّم، 50 ثانية: قبلة عند المسبح، هجوم الزومبي على السطح، البار، الدي جي، المسبح الأحمر، ثم الحشد ينزل على طول هيكل السفينة", "مشهد المسبح كاملًا، كما سُلِّم"] },
   ],
 };
 
