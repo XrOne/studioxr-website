@@ -4,7 +4,7 @@ import "./production.css";
 
 const STAGES = [
   { key: "prepa", href: "/parcours/prepa-prod", poster: "/methode/prepa-reunion-piscine_v002.jpg", loop: "prepa-reunion-piscine_v002" },
-  { key: "tournage", href: "/parcours/tournage", poster: "/methode/tournage-foret_v001.jpg", loop: "tournage-foret_v001" },
+  { key: "tournage", href: "/parcours/tournage", poster: "/methode/tournage-piscine_v001.jpg", loop: "tournage-piscine_v001" },
   { key: "post", href: "/parcours/post-prod", poster: "/methode/post-prod-salle_v002.jpg", loop: "post-prod-salle_v002" },
 ] as const;
 
