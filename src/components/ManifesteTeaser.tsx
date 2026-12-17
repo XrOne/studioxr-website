@@ -3,23 +3,23 @@ import { localePath, type Locale } from "@/i18n/config";
 
 const COPY: Record<Locale, { eyebrow: string; l1: string; l2: string; em: string; l3: string; body: string; cta: string }> = {
   fr: {
-    eyebrow: "↳ NOTRE POSITION", l1: "L'IA NE REMPLACE PAS", l2: "LA ", em: "VISION.", l3: "ELLE L'ACCÉLÈRE.",
-    body: "Onze ans à manipuler les outils. À en connaître les forces, les angles morts, les bons et mauvais usages. Pour ne jamais laisser la machine décider à la place du réalisateur, du scénariste, des chefs de poste.",
+    eyebrow: "NOTRE POSITION", l1: "L'IA NE REMPLACE PAS", l2: "LA ", em: "VISION.", l3: "ELLE L'ACCÉLÈRE.",
+    body: "Elle ne réduit pas l'ambition artistique. Elle accélère sa mise en œuvre. Onze ans à manipuler les outils. À en connaître les forces, les angles morts, les bons et mauvais usages. Pour ne jamais laisser la machine décider à la place du réalisateur, du scénariste, des chefs de poste.",
     cta: "Lire notre manifeste →",
   },
   en: {
-    eyebrow: "↳ OUR STANCE", l1: "AI DOESN'T REPLACE", l2: "THE ", em: "VISION.", l3: "IT SPEEDS IT UP.",
-    body: "Eleven years working with these tools. Knowing their strengths, their blind spots, their good and bad uses. So the machine never decides in place of the director, the screenwriter or the heads of department.",
+    eyebrow: "OUR STANCE", l1: "AI DOESN'T REPLACE", l2: "THE ", em: "VISION.", l3: "IT SPEEDS IT UP.",
+    body: "It doesn't shrink artistic ambition. It speeds up how it gets made. Eleven years working with these tools. Knowing their strengths, their blind spots, their good and bad uses. So the machine never decides in place of the director, the screenwriter or the heads of department.",
     cta: "Read our manifesto →",
   },
   es: {
-    eyebrow: "↳ NUESTRA POSTURA", l1: "LA IA NO SUSTITUYE", l2: "LA ", em: "VISIÓN.", l3: "LA ACELERA.",
-    body: "Once años trabajando con estas herramientas. Conociendo sus fortalezas, sus puntos ciegos, sus buenos y malos usos. Para que la máquina nunca decida en lugar del director, del guionista o de los jefes de equipo.",
+    eyebrow: "NUESTRA POSTURA", l1: "LA IA NO SUSTITUYE", l2: "LA ", em: "VISIÓN.", l3: "LA ACELERA.",
+    body: "No reduce la ambición artística. Acelera su puesta en práctica. Once años trabajando con estas herramientas. Conociendo sus fortalezas, sus puntos ciegos, sus buenos y malos usos. Para que la máquina nunca decida en lugar del director, del guionista o de los jefes de equipo.",
     cta: "Leer nuestro manifiesto →",
   },
   ar: {
-    eyebrow: "↳ موقفنا", l1: "الذكاء الاصطناعي لا يحلّ محلّ", l2: "", em: "الرؤية.", l3: "بل يُسرّعها.",
-    body: "أحد عشر عامًا ونحن نعمل بهذه الأدوات. نعرف نقاط قوّتها وحدودها، واستخداماتها الصائبة والخاطئة. كي لا تقرّر الآلة أبدًا مكان المخرج أو كاتب السيناريو أو رؤساء الأقسام.",
+    eyebrow: "موقفنا", l1: "الذكاء الاصطناعي لا يحلّ محلّ", l2: "", em: "الرؤية.", l3: "بل يُسرّعها.",
+    body: "لا يقلّص الطموح الفني، بل يُسرّع تحقيقه. أحد عشر عامًا ونحن نعمل بهذه الأدوات. نعرف نقاط قوّتها وحدودها، واستخداماتها الصائبة والخاطئة. كي لا تقرّر الآلة أبدًا مكان المخرج أو كاتب السيناريو أو رؤساء الأقسام.",
     cta: "قراءة بياننا ←",
   },
 };

@@ -3,6 +3,7 @@ import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import Marquee from "@/components/Marquee";
+import Header from "@/components/Header";
 import CTAFinal from "@/components/CTAFinal";
 
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
@@ -120,48 +121,8 @@ export default async function ManifestePage({
 
   return (
     <div style={{ background: "var(--abysse)", color: "var(--air)" }}>
-      {/* Header transparent fixed */}
-      <header
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          background: "transparent",
-          zIndex: 50,
-          padding: "32px 0",
-        }}
-      >
-        <div className="container-x">
-          <nav
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Link
-              href={localePath(locale, "/")}
-              className="display"
-              aria-label={t.homeAria}
-              style={{
-                fontSize: 24,
-                color: "var(--air)",
-                letterSpacing: "0.04em",
-              }}
-            >
-              <img src="/brand/jenial-logo-fond-sombre.svg" alt="Jenial" width={137} height={32} style={{ display: "block", height: 32, width: "auto" }} />
-            </Link>
-            <Link
-              href={localePath(locale, "/")}
-              className="mono"
-              style={{ color: "rgba(248,251,252,0.6)" }}
-            >
-              {t.back}
-            </Link>
-          </nav>
-        </div>
-      </header>
+      {/* Menu du site (17/12, Charly : remettre le menu sur le manifeste) */}
+      <Header />
 
       <main id="content">
       {/* HERO — pattern affiche cinéma : image dominante, titre assumé.
@@ -170,11 +131,19 @@ export default async function ManifestePage({
         data-no-zoom
         style={{
           position: "relative",
-          minHeight: "100vh",
+          minHeight: "calc(100vh - 72px)",
           overflow: "hidden",
           color: "var(--air)",
         }}
       >
+        {/* Retour à l'accueil, bien visible */}
+        <Link
+          href={localePath(locale, "/")}
+          aria-label={t.homeAria}
+          className="mono manifeste-back"
+        >
+          {t.back}
+        </Link>
         {/* 1. BACKGROUND MEDIA Sanity-driven — couche desktop/tablette */}
         {heroVideoUrl ? (
           <video
@@ -381,17 +350,21 @@ export default async function ManifestePage({
             <br />
             {t.statement.l4}
           </h2>
-          <p
-            style={{
-              fontSize: 21,
-              color: "rgba(248,251,252,0.7)",
-              maxWidth: 720,
-              margin: "0 auto",
-              lineHeight: 1.5,
-            }}
-          >
-            {t.statement.sub}
-          </p>
+          {/* Image choisie par Charly (17/12) : aucune incrustation de texte,
+              image entière (pas de recadrage) pour qu'aucune pancarte ne soit coupée. */}
+          <figure className="manifeste-still">
+            <picture>
+              <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v001.webp" type="image/webp" />
+              <img
+                src="/manifeste/manifeste-mai-68-super-8_v001.webp"
+                alt={t.imageAlt}
+                width={1672}
+                height={941}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
         </div>
       </section>
 
@@ -616,6 +589,18 @@ export default async function ManifestePage({
             bottom: 64px !important;
             padding: 0 16px !important;
           }
+        }
+        .manifeste-back {
+          position: absolute; top: 24px; inset-inline-start: 24px; z-index: 3;
+          display: inline-block; padding: 10px 16px; font-size: 12px; letter-spacing: .08em;
+          text-transform: uppercase; color: var(--air); background: rgba(10,31,44,0.6);
+          border: 1px solid rgba(248,251,252,0.35); backdrop-filter: blur(6px);
+        }
+        .manifeste-back:hover { background: var(--corail); color: var(--abysse); border-color: var(--corail); }
+        .manifeste-still { margin: 64px auto 0; max-width: 1200px; }
+        .manifeste-still img { display: block; width: 100%; height: auto; }
+        @media (max-width: 767px) {
+          .manifeste-still { margin-top: 40px; }
         }
         @media (max-width: 768px) {
           .manifeste-grid { grid-template-columns: 1fr !important; gap: 32px !important; }

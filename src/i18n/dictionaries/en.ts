@@ -45,7 +45,7 @@ const en: Dictionary = {
       "Pioneers since 2014",
       "AI doesn't write the story",
       "Story is still king",
-      "Sharper. More human.",
+      "Faster. Sharper. More human.",
     ],
   },
   parcours: {

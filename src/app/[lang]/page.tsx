@@ -14,7 +14,6 @@ import Workflow from "@/components/Workflow";
 import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 import StartupSupport from "@/components/StartupSupport";
-import IntroGoutte from "@/components/IntroGoutte";
 
 import type { Metadata } from "next";
 import {
@@ -152,7 +151,6 @@ export default async function HomePage({
   return (
     <>
       {/* Ouverture « goutte » (v003, validée par Charly le 16/12) : se passe toute seule si animations réduites, ancre, page défilée ou sans WebGL. */}
-      <IntroGoutte />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}

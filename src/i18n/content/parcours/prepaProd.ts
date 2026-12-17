@@ -30,7 +30,7 @@ export const PREPA_PROD_COPY: Record<Locale, PrepaProdCopy> = {
     metaDescription:
       "Découpage technique, dépouillement, storyboard, animatique, tests sur vos repérages et dossier de présentation, à partir de votre scénario.",
     context: "Prépa prod",
-    h1: "Voir votre film avant de le tourner.",
+    h1: "Visualisez votre film.",
     intro:
       "À partir du scénario et de vos photos de repérage : découpage, dépouillement, storyboard, animatique, tests de décors et dossier de présentation.",
     ctaPrimary: "Parler de mon projet",
@@ -90,7 +90,7 @@ export const PREPA_PROD_COPY: Record<Locale, PrepaProdCopy> = {
     metaDescription:
       "Shot list, script breakdown, storyboard, animatic, tests on your location scouts and pitch deck, from your script.",
     context: "Pre-production",
-    h1: "See your film before you shoot it.",
+    h1: "Visualize your film.",
     intro:
       "From the script and your location photos: shot list, script breakdown, storyboard, animatic, set tests and pitch deck.",
     ctaPrimary: "Discuss my project",
@@ -150,7 +150,7 @@ export const PREPA_PROD_COPY: Record<Locale, PrepaProdCopy> = {
     metaDescription:
       "Planificación técnica, desglose, storyboard, animática, pruebas sobre sus localizaciones y dossier de presentación, a partir de su guion.",
     context: "Preproducción",
-    h1: "Ver su película antes de rodarla.",
+    h1: "Visualice su película.",
     intro:
       "A partir del guion y de sus fotos de localización: planificación técnica, desglose, storyboard, animática, pruebas de decorados y dossier de presentación.",
     ctaPrimary: "Hablar de mi proyecto",
@@ -210,7 +210,7 @@ export const PREPA_PROD_COPY: Record<Locale, PrepaProdCopy> = {
     metaDescription:
       "التقطيع الفني، تفريغ السيناريو، الستوري بورد، الأنيماتيك، اختبارات على مواقع التصوير، وملف العرض، انطلاقًا من السيناريو.",
     context: "ما قبل الإنتاج",
-    h1: "شاهدوا فيلمكم قبل تصويره.",
+    h1: "تصوّروا فيلمكم.",
     intro:
       "انطلاقًا من السيناريو وصور مواقع التصوير لديكم: التقطيع الفني، تفريغ السيناريو، الستوري بورد، الأنيماتيك، اختبارات الديكور، وملف العرض.",
     ctaPrimary: "الحديث عن مشروعي",

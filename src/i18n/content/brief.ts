@@ -39,6 +39,7 @@ const OPTION_LABELS: Partial<Record<Locale, OptionLabels>> = {
       plateforme: "Streaming / VOD series or film",
       "court-metrage": "Short film",
       pub: "Commercial / brand film",
+      workflow: "AI workflow for your teams",
       autre: "Other",
     },
     needs: {
@@ -70,6 +71,7 @@ const OPTION_LABELS: Partial<Record<Locale, OptionLabels>> = {
       plateforme: "Serie o película para plataforma (streaming, VOD)",
       "court-metrage": "Cortometraje",
       pub: "Publicidad / film de marca",
+      workflow: "Workflow IA para sus equipos",
       autre: "Otro",
     },
     needs: {
@@ -101,6 +103,7 @@ const OPTION_LABELS: Partial<Record<Locale, OptionLabels>> = {
       plateforme: "مسلسل أو فيلم لمنصة بث (VOD)",
       "court-metrage": "فيلم قصير",
       pub: "إعلان / فيلم للعلامة التجارية",
+      workflow: "سير عمل بالذكاء الاصطناعي لفرقكم",
       autre: "غير ذلك",
     },
     needs: {
@@ -195,6 +198,8 @@ export interface BriefFormCopy {
   q5Hint: string;
   q5Placeholder: string;
   q6: string;
+  about: string;
+  aboutHint: string;
   name: string;
   email: string;
   company: string;
@@ -235,6 +240,8 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
     q5Placeholder:
       "Ex. : série 6 × 52 min pour une plateforme, 15 plans SFX à prévisualiser avant le tournage de mars.",
     q6: "6. Comment vous joindre ?",
+    about: "Parlez-nous de vous",
+    aboutHint: "Votre rôle, votre société, vos projets en cours.",
     name: "Nom et prénom",
     email: "E-mail professionnel",
     company: "Entreprise",
@@ -253,7 +260,7 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
       "Votre brief n'a pas pu être transmis. Écrivez-nous directement par e-mail, on vous répond sous 24 h.",
     errorRateLimit: "Trop de tentatives. Réessayez dans quelques minutes.",
     mailSubject: "Brief Jenial",
-    sentEyebrow: "↳ BRIEF REÇU",
+    sentEyebrow: "BRIEF REÇU",
     thanks: (n) => `MERCI, ${n}.`,
     sentBody:
       "On lit votre brief et on revient vers vous sous 48 h ouvrées avec une première proposition.",
@@ -276,6 +283,8 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
     q5Placeholder:
       "E.g. 6 × 52 min series for a streamer, 15 SFX shots to previz before the March shoot.",
     q6: "6. How can we reach you?",
+    about: "Tell us about you",
+    aboutHint: "Your role, your company, your current projects.",
     name: "Full name",
     email: "Work email",
     company: "Company",
@@ -292,7 +301,7 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
     errorDelivery: "Your brief couldn't be sent. Email us directly, we reply within 24 hours.",
     errorRateLimit: "Too many attempts. Try again in a few minutes.",
     mailSubject: "Jenial brief",
-    sentEyebrow: "↳ BRIEF RECEIVED",
+    sentEyebrow: "BRIEF RECEIVED",
     thanks: (n) => `THANK YOU, ${n}.`,
     sentBody:
       "We'll read your brief and get back to you within 2 business days with a first proposal.",
@@ -315,6 +324,8 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
     q5Placeholder:
       "Ej.: serie de 6 × 52 min para una plataforma, 15 planos SFX que previsualizar antes del rodaje de marzo.",
     q6: "6. ¿Cómo contactarle?",
+    about: "Háblenos de usted",
+    aboutHint: "Su función, su empresa, sus proyectos en curso.",
     name: "Nombre y apellidos",
     email: "E-mail profesional",
     company: "Empresa",
@@ -333,7 +344,7 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
       "No se ha podido enviar su brief. Escríbanos directamente por e-mail, le respondemos en 24 h.",
     errorRateLimit: "Demasiados intentos. Inténtelo de nuevo en unos minutos.",
     mailSubject: "Brief Jenial",
-    sentEyebrow: "↳ BRIEF RECIBIDO",
+    sentEyebrow: "BRIEF RECIBIDO",
     thanks: (n) => `GRACIAS, ${n}.`,
     sentBody:
       "Leemos su brief y le respondemos en 48 h hábiles con una primera propuesta.",
@@ -356,6 +367,8 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
     q5Placeholder:
       "مثال: مسلسل من 6 حلقات × 52 دقيقة لمنصة بث، و15 لقطة مؤثرات خاصة نريد تصوّرها مسبقًا قبل تصوير شهر مارس.",
     q6: "6. كيف نتواصل معكم؟",
+    about: "حدّثونا عنكم",
+    aboutHint: "دوركم، شركتكم، مشاريعكم الحالية.",
     name: "الاسم الكامل",
     email: "البريد الإلكتروني المهني",
     company: "الشركة",
@@ -373,7 +386,7 @@ export const BRIEF_FORM_COPY: Record<Locale, BriefFormCopy> = {
       "تعذّر إرسال موجزكم. راسلونا مباشرة عبر البريد الإلكتروني، ونردّ خلال 24 ساعة.",
     errorRateLimit: "محاولات كثيرة. حاولوا مجددًا بعد بضع دقائق.",
     mailSubject: "موجز Jenial",
-    sentEyebrow: "↳ تم استلام الموجز",
+    sentEyebrow: "تم استلام الموجز",
     thanks: (n) => `شكرًا، ${n}.`,
     sentBody: "سنقرأ موجزكم ونعود إليكم خلال يومَي عمل بمقترح أوّلي.",
     sentFaster: "تريدون التقدّم أسرع؟",
@@ -410,7 +423,7 @@ export const BRIEF_PAGE_COPY: Record<Locale, BriefPageCopy> = {
     h1b: "DE VOTRE",
     h1accent: "PROJET.",
     sub: "Six questions, deux minutes. Pas besoin de savoir comment ça marche : c'est notre travail.",
-    nextTitle: "↳ ET ENSUITE ?",
+    nextTitle: "ET ENSUITE ?",
     steps: [
       ["48 h", "On lit votre brief et on vous envoie une première proposition : approche, budget, planning."],
       ["30 min", "Un appel pour affiner ensemble. On vous dit ce qu'on peut faire, et ce qu'on déconseille."],
@@ -430,7 +443,7 @@ export const BRIEF_PAGE_COPY: Record<Locale, BriefPageCopy> = {
     h1b: "ABOUT YOUR",
     h1accent: "PROJECT.",
     sub: "Six questions, two minutes. No need to know how it works: that's our job.",
-    nextTitle: "↳ WHAT HAPPENS NEXT?",
+    nextTitle: "WHAT HAPPENS NEXT?",
     steps: [
       ["48 h", "We read your brief and send a first proposal: approach, budget, schedule."],
       ["30 min", "A call to refine it together. We tell you what we can do, and what we'd advise against."],
@@ -450,7 +463,7 @@ export const BRIEF_PAGE_COPY: Record<Locale, BriefPageCopy> = {
     h1b: "DE SU",
     h1accent: "PROYECTO.",
     sub: "Seis preguntas, dos minutos. No necesita saber cómo funciona: ese es nuestro trabajo.",
-    nextTitle: "↳ ¿Y DESPUÉS?",
+    nextTitle: "¿Y DESPUÉS?",
     steps: [
       ["48 h", "Leemos su brief y le enviamos una primera propuesta: enfoque, presupuesto, calendario."],
       ["30 min", "Una llamada para afinarlo juntos. Le decimos lo que podemos hacer y lo que le desaconsejamos."],
@@ -470,7 +483,7 @@ export const BRIEF_PAGE_COPY: Record<Locale, BriefPageCopy> = {
     h1b: "عن",
     h1accent: "مشروعكم.",
     sub: "ستة أسئلة، دقيقتان. لا حاجة لمعرفة طريقة العمل: هذه مهمتنا.",
-    nextTitle: "↳ وماذا بعد؟",
+    nextTitle: "وماذا بعد؟",
     steps: [
       ["48 س", "نقرأ موجزكم ونرسل إليكم مقترحًا أوّليًا: المقاربة، الميزانية، الجدول الزمني."],
       ["30 د", "مكالمة لنضبط التفاصيل معًا. نقول لكم ما نستطيع فعله، وما لا ننصح به."],

@@ -33,9 +33,9 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
     metaDescription:
       "Récupération de plans abîmés, effacements, ajout d’éléments, dialogues sauvés, reshoots, étalonnage, upscale et HDR, livrés au format de votre conformation.",
     context: "Post-prod",
-    h1: "Sauver une prise. Finir le film.",
+    h1: "Finir le film. Sauver une prise.",
     intro:
-      "Plan sous-exposé, perche dans le champ, réplique couverte par le vent, archive HD à livrer en 4K. On traite le plan ou la piste, on le teste dans votre montage, et on livre au format de votre conformation.",
+      "Effets visuels, optimisation de plans, et tout ce qui peut sauver une prise : plan sous-exposé, perche dans le champ, réplique couverte par le vent, archive HD à livrer en 4K. On traite le plan ou la piste, on le teste dans votre montage, et on livre au format de votre conformation.",
     ctaPrimary: "Envoyer un plan à tester",
     ctaManifeste: "Lire nos engagements sur les interprètes",
     offersTitle: "Ce qu’on traite",
@@ -106,9 +106,9 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
     metaDescription:
       "Damaged shot recovery, clean-up, added elements, rescued dialogue, reshoots, color grading, upscale and HDR, delivered in your conform format.",
     context: "Post-production",
-    h1: "Save a take. Finish the film.",
+    h1: "Finish the film. Save a take.",
     intro:
-      "Underexposed shot, boom in frame, a line drowned by wind, HD archive to deliver in 4K. We treat the shot or the track, test it in your cut, and deliver in your conform format.",
+      "Visual effects, shot optimization, and everything that can save a take: underexposed shot, boom in frame, a line drowned by wind, HD archive to deliver in 4K. We treat the shot or the track, test it in your cut, and deliver in your conform format.",
     ctaPrimary: "Send us a shot to test",
     ctaManifeste: "Read our commitments to performers",
     offersTitle: "What we handle",
@@ -179,9 +179,9 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
     metaDescription:
       "Recuperación de planos dañados, borrados, elementos añadidos, diálogos salvados, reshoots, etalonaje, upscale y HDR, entregados en el formato de su conformado.",
     context: "Postproducción",
-    h1: "Salvar una toma. Terminar la película.",
+    h1: "Terminar la película. Salvar una toma.",
     intro:
-      "Plano subexpuesto, pértiga en cuadro, una réplica tapada por el viento, archivo HD que entregar en 4K. Tratamos el plano o la pista, lo probamos en su montaje y lo entregamos en el formato de su conformado.",
+      "Efectos visuales, optimización de planos y todo lo que puede salvar una toma: plano subexpuesto, pértiga en cuadro, una réplica tapada por el viento, archivo HD que entregar en 4K. Tratamos el plano o la pista, lo probamos en su montaje y lo entregamos en el formato de su conformado.",
     ctaPrimary: "Enviar un plano para probar",
     ctaManifeste: "Leer nuestros compromisos con los intérpretes",
     offersTitle: "Lo que tratamos",
@@ -252,9 +252,9 @@ export const POST_PROD_COPY: Record<Locale, PostProdCopy> = {
     metaDescription:
       "استعادة اللقطات التالفة، الإزالة، إضافة عناصر، إنقاذ الحوار، إعادة التصوير، تصحيح الألوان، رفع الدقة وHDR، تُسلَّم بصيغة المطابقة لديكم.",
     context: "ما بعد الإنتاج",
-    h1: "إنقاذ لقطة. إنهاء الفيلم.",
+    h1: "إنهاء الفيلم. إنقاذ لقطة.",
     intro:
-      "لقطة ناقصة التعريض، ذراع ميكروفون داخل الكادر، جملة حوار غطّتها الريح، أرشيف HD يجب تسليمه بدقة 4K. نعالج اللقطة أو المسار الصوتي، نختبره داخل مونتاجكم، ونسلّمه بصيغة المطابقة لديكم.",
+      "مؤثرات بصرية، وتحسين اللقطات، وكل ما يمكن أن ينقذ لقطة: لقطة ناقصة التعريض، ذراع ميكروفون داخل الكادر، جملة حوار غطّتها الريح، أرشيف HD يجب تسليمه بدقة 4K. نعالج اللقطة أو المسار الصوتي، نختبره داخل مونتاجكم، ونسلّمه بصيغة المطابقة لديكم.",
     ctaPrimary: "أرسلوا لقطة للاختبار",
     ctaManifeste: "اقرأوا التزاماتنا تجاه الممثلين",
     offersTitle: "ما نعالجه",

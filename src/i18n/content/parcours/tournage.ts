@@ -47,9 +47,9 @@ export const TOURNAGE_COPY: Record<Locale, TournageCopy> = {
     metaDescription:
       "Previz des plans SFX, plans manquants fabriqués d’après vos rushes, raccords météo et extensions de décor, testés dans votre montage.",
     context: "Tournage",
-    h1: "Les plans difficiles. Et ceux qui manquent.",
+    h1: "Du plan manquant à l’ensemble de la production exécutive de votre projet.",
     intro:
-      "Previz des plans SFX avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.",
+      "Du plan qui manque jusqu’à la production exécutive de séquences entières, ou de tout le projet. Previz des plans SFX avant le plateau. Plans manquants, raccords météo et extensions de décor après. Chaque plan est fabriqué d’après vos rushes et testé dans votre montage.",
     ctaPrimary: "Faire évaluer un plan",
     ctaMethod: "Voir la méthode de raccord",
     offersTitle: "Ce qu’on fait pour le tournage",
@@ -139,9 +139,9 @@ export const TOURNAGE_COPY: Record<Locale, TournageCopy> = {
     metaDescription:
       "Previz for SFX shots, missing shots built from your rushes, weather continuity and set extensions, tested in your cut.",
     context: "Shoot",
-    h1: "The hard shots. And the missing ones.",
+    h1: "From the missing shot to the full executive production of your project.",
     intro:
-      "Previz for SFX shots before you're on set. Missing shots, weather continuity and set extensions after. Every shot is built from your rushes and tested in your cut.",
+      "From the one missing shot to the executive production of whole sequences, or of the entire project. Previz for SFX shots before you're on set. Missing shots, weather continuity and set extensions after. Every shot is built from your rushes and tested in your cut.",
     ctaPrimary: "Get a shot assessed",
     ctaMethod: "See our continuity method",
     offersTitle: "What we do for the shoot",
@@ -231,9 +231,9 @@ export const TOURNAGE_COPY: Record<Locale, TournageCopy> = {
     metaDescription:
       "Previz de planos SFX, planos que faltan fabricados a partir de sus copiones, raccords de clima y extensiones de decorado, probados en su montaje.",
     context: "Rodaje",
-    h1: "Los planos difíciles. Y los que faltan.",
+    h1: "Del plano que falta a toda la producción ejecutiva de su proyecto.",
     intro:
-      "Previz de los planos SFX antes del rodaje. Planos que faltan, raccords de clima y extensiones de decorado después. Cada plano se fabrica a partir de sus copiones y se prueba en su montaje.",
+      "Desde el plano que falta hasta la producción ejecutiva de secuencias enteras, o de todo el proyecto. Previz de los planos SFX antes del rodaje. Planos que faltan, raccords de clima y extensiones de decorado después. Cada plano se fabrica a partir de sus copiones y se prueba en su montaje.",
     ctaPrimary: "Evaluar un plano",
     ctaMethod: "Ver el método de raccord",
     offersTitle: "Lo que hacemos para el rodaje",
@@ -323,9 +323,9 @@ export const TOURNAGE_COPY: Record<Locale, TournageCopy> = {
     metaDescription:
       "تصوّر مسبق للقطات المؤثرات الخاصة، لقطات ناقصة تُصنع انطلاقًا من موادكم المصوّرة، مطابقة الطقس وتوسيع الديكورات، مع اختبارها داخل مونتاجكم.",
     context: "التصوير",
-    h1: "اللقطات الصعبة. واللقطات الناقصة.",
+    h1: "من اللقطة الناقصة إلى الإنتاج التنفيذي الكامل لمشروعكم.",
     intro:
-      "تصوّر مسبق للقطات المؤثرات الخاصة قبل يوم التصوير. وبعده: اللقطات الناقصة، مطابقة الطقس، وتوسيع الديكورات. كل لقطة تُصنع انطلاقًا من موادكم المصوّرة وتُختبر داخل مونتاجكم.",
+      "من اللقطة الناقصة إلى الإنتاج التنفيذي لمشاهد كاملة، أو للمشروع بأكمله. تصوّر مسبق للقطات المؤثرات الخاصة قبل يوم التصوير. وبعده: اللقطات الناقصة، مطابقة الطقس، وتوسيع الديكورات. كل لقطة تُصنع انطلاقًا من موادكم المصوّرة وتُختبر داخل مونتاجكم.",
     ctaPrimary: "اطلبوا تقييم لقطة",
     ctaMethod: "اطّلعوا على منهجية المطابقة",
     offersTitle: "ما نقوم به للتصوير",

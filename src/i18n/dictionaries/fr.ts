@@ -51,7 +51,7 @@ const fr = {
       "Pionniers depuis 2014",
       "L'IA n'écrit pas l'histoire",
       "Le récit reste roi",
-      "Plus juste. Plus humain.",
+      "Plus vite. Plus juste. Plus humain.",
     ],
   },
   parcours: {
