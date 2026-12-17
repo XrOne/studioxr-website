@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata, asLocale } from "@/lib/seo";
 import Link from "next/link";
-import Image from "next/image";
 import Marquee from "@/components/Marquee";
 import Header from "@/components/Header";
 import CTAFinal from "@/components/CTAFinal";
@@ -9,7 +8,6 @@ import CTAFinal from "@/components/CTAFinal";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import { fetchSanity } from "@/sanity/lib/fetch";
 import { SETTINGS_QUERY } from "@/sanity/lib/queries";
-import { urlFor } from "@/sanity/lib/image";
 import {
   FALLBACK_ENGAGEMENTS,
   type EngagementFallback,
@@ -95,29 +93,6 @@ export default async function ManifestePage({
 
   const contactEmail = settings?.contactEmail || "contact@jenial.fr";
 
-  const manifestoVideo = settings?.manifestoVideo;
-  const manifestoEnabled = manifestoVideo?.isEnabled === true;
-  const manifestoVideoUrl =
-    manifestoVideo?.source === "externalUrl"
-      ? manifestoVideo.externalUrl
-      : manifestoVideo?.fileUrl;
-  const manifestoPosterUrl = manifestoVideo?.poster
-    ? urlFor(manifestoVideo.poster).width(1600).url()
-    : undefined;
-  const manifestoFallbackImageUrl = manifestoVideo?.fallbackImage
-    ? urlFor(manifestoVideo.fallbackImage).width(2000).url()
-    : undefined;
-  const manifestoMobileImageUrl = manifestoVideo?.mobileImage
-    ? urlFor(manifestoVideo.mobileImage).width(1200).url()
-    : undefined;
-  // Média de fond du hero : priorité vidéo, sinon image de repli.
-  const heroVideoUrl = manifestoEnabled ? manifestoVideoUrl : undefined;
-  const heroImageUrl =
-    manifestoEnabled && !heroVideoUrl ? manifestoFallbackImageUrl : undefined;
-  // Image mobile dédiée : remplace la couche desktop sur smartphone (<768px).
-  const heroMobileImageUrl = manifestoEnabled
-    ? manifestoMobileImageUrl
-    : undefined;
 
   return (
     <div style={{ background: "var(--abysse)", color: "var(--air)" }}>
@@ -125,198 +100,34 @@ export default async function ManifestePage({
       <Header />
 
       <main id="content">
-      {/* HERO — pattern affiche cinéma : image dominante, titre assumé.
-          data-no-zoom : le fond du hero ne s'agrandit pas au clic (MediaLightbox). */}
-      <section
-        data-no-zoom
-        style={{
-          position: "relative",
-          minHeight: "calc(100vh - 72px)",
-          overflow: "hidden",
-          color: "var(--air)",
-        }}
-      >
-        {/* Retour à l'accueil, bien visible */}
-        <Link
-          href={localePath(locale, "/")}
-          aria-label={t.homeAria}
-          className="mono manifeste-back"
-        >
-          {t.back}
-        </Link>
-        {/* 1. BACKGROUND MEDIA Sanity-driven — couche desktop/tablette */}
-        {heroVideoUrl ? (
-          <video
-            aria-hidden="true"
-            className={
-              heroMobileImageUrl
-                ? "hero-bg-desktop hero-bg-desktop--hide"
-                : "hero-bg-desktop"
-            }
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={manifestoPosterUrl}
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center 40%",
-              zIndex: 0,
-            }}
-          >
-            <source src={heroVideoUrl} />
-          </video>
-        ) : heroImageUrl ? (
-          <Image
-            className={
-              heroMobileImageUrl
-                ? "hero-bg-desktop hero-bg-desktop--hide"
-                : "hero-bg-desktop"
-            }
-            src={heroImageUrl}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center 40%",
-              zIndex: 0,
-            }}
-          />
-        ) : (
-          /* Sans média Sanity : une image réelle de nos films, assombrie pour le titre */
-          <>
-            <Image
-              src="/films/hero-v2.jpg"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              style={{ objectFit: "cover", objectPosition: "center 30%", zIndex: 0 }}
+      {/* HERO (17/12, Charly) : l'image Super 8 du manifeste remplace l'ancien
+          fond. Affichée entière, sans recadrage ni texte posé dessus, pour
+          qu'aucune pancarte ne soit masquée en bureau comme en mobile ; le
+          titre et le retour à l'accueil passent sous l'image.
+          data-no-zoom : l'image ne s'agrandit pas au clic (MediaLightbox). */}
+      <section data-no-zoom style={{ color: "var(--air)" }}>
+        <figure className="manifeste-hero-img">
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v001.webp" type="image/webp" />
+            <img
+              src="/manifeste/manifeste-mai-68-super-8_v001.webp"
+              alt={t.imageAlt}
+              width={1672}
+              height={941}
+              fetchPriority="high"
+              decoding="async"
             />
-            <div
-              aria-hidden="true"
-              style={{ position: "absolute", inset: 0, zIndex: 0, background: "rgba(10,31,44,0.55)" }}
-            />
-          </>
-        )}
-
-        {/* 1b. Couche mobile dédiée — affichée < 768px uniquement si configurée */}
-        {heroMobileImageUrl && (
-          <Image
-            className="hero-bg-mobile"
-            src={heroMobileImageUrl}
-            alt=""
-            fill
-            sizes="100vw"
-            style={{
-              objectFit: "cover",
-              objectPosition: "center center",
-              zIndex: 0,
-            }}
-          />
-        )}
-
-        {/* 2. OVERLAY — quasi-invisible, fondu uniquement tiers bas */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(180deg, transparent 0%, transparent 65%, rgba(10,31,44,0.20) 80%, rgba(10,31,44,0.55) 100%)",
-            zIndex: 1,
-            pointerEvents: "none",
-          }}
-        />
-
-        {/* 3. TITRE — énorme, déborde, ancré bas */}
-        <h1
-          className="display hero-title"
-          style={{
-            position: "absolute",
-            bottom: 80,
-            left: 0,
-            right: 0,
-            padding: "0 24px",
-            margin: 0,
-            fontSize: "clamp(80px, 18vw, 280px)",
-            lineHeight: 0.85,
-            letterSpacing: "-0.02em",
-            color: "var(--air)",
-            whiteSpace: "nowrap",
-            overflow: "visible",
-            zIndex: 2,
-          }}
-        >
-          {t.h1}
-        </h1>
-
-        {/* 4. BASELINE MONO — 3 cols sous fine ligne */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 24,
-            left: 24,
-            right: 24,
-            zIndex: 2,
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              height: 1,
-              background: "rgba(248,251,252,0.18)",
-              marginBottom: 16,
-            }}
-          />
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr auto 1fr",
-              alignItems: "center",
-              gap: 24,
-            }}
-          >
-            <span
-              className="mono"
-              style={{
-                color: "rgba(248,251,252,0.9)",
-                fontSize: 10,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-              }}
-            >
-              {t.baselineLeft}
-            </span>
-            <span
-              className="mono"
-              aria-hidden="true"
-              style={{
-                color: "rgba(248,251,252,0.6)",
-                fontSize: 14,
-              }}
-            >
-              ↓
-            </span>
-            <span
-              className="mono"
-              style={{
-                color: "rgba(248,251,252,0.9)",
-                fontSize: 10,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                textAlign: "end",
-              }}
-            >
-              {t.baselineRight}
-            </span>
+          </picture>
+        </figure>
+        <div className="container-x manifeste-hero-band">
+          <Link href={localePath(locale, "/")} aria-label={t.homeAria} className="mono manifeste-back">
+            {t.back}
+          </Link>
+          <h1 className="display hero-title">{t.h1}</h1>
+          <div className="manifeste-baseline mono">
+            <span>{t.baselineLeft}</span>
+            <span aria-hidden="true">↓</span>
+            <span>{t.baselineRight}</span>
           </div>
         </div>
       </section>
@@ -350,21 +161,6 @@ export default async function ManifestePage({
             <br />
             {t.statement.l4}
           </h2>
-          {/* Image choisie par Charly (17/12) : aucune incrustation de texte,
-              image entière (pas de recadrage) pour qu'aucune pancarte ne soit coupée. */}
-          <figure className="manifeste-still">
-            <picture>
-              <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v001.webp" type="image/webp" />
-              <img
-                src="/manifeste/manifeste-mai-68-super-8_v001.webp"
-                alt={t.imageAlt}
-                width={1672}
-                height={941}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </figure>
         </div>
       </section>
 
@@ -577,31 +373,22 @@ export default async function ManifestePage({
       </main>
 
       <style>{`
-        /* Hero /manifeste — couche mobile dédiée (cf. champ Sanity mobileImage) */
-        .hero-bg-mobile { display: none; }
-        @media (max-width: 767px) {
-          .hero-bg-mobile { display: block !important; }
-          .hero-bg-desktop--hide { display: none !important; }
-          /* Si pas d'image mobile dédiée : crop plus sûr du visuel desktop */
-          .hero-bg-desktop { object-position: center 35% !important; }
-          .hero-title {
-            font-size: clamp(64px, 22vw, 112px) !important;
-            bottom: 64px !important;
-            padding: 0 16px !important;
-          }
+        .manifeste-hero-img { margin: 0; background: #000; }
+        .manifeste-hero-img img { display: block; width: 100%; height: auto; max-height: calc(100vh - 72px); object-fit: contain; margin: 0 auto; }
+        .manifeste-hero-band { padding-top: 32px; padding-bottom: 24px; }
+        .hero-title { margin: 24px 0 32px; font-size: clamp(64px, 16vw, 240px); line-height: 0.85; letter-spacing: -0.02em; color: var(--air); }
+        .manifeste-baseline {
+          display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
+          padding-top: 16px; border-top: 1px solid rgba(248,251,252,0.18);
+          font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,251,252,0.9);
         }
+        .manifeste-baseline span:last-child { text-align: end; }
         .manifeste-back {
-          position: absolute; top: 24px; inset-inline-start: 24px; z-index: 3;
           display: inline-block; padding: 10px 16px; font-size: 12px; letter-spacing: .08em;
           text-transform: uppercase; color: var(--air); background: rgba(10,31,44,0.6);
           border: 1px solid rgba(248,251,252,0.35); backdrop-filter: blur(6px);
         }
         .manifeste-back:hover { background: var(--corail); color: var(--abysse); border-color: var(--corail); }
-        .manifeste-still { margin: 64px auto 0; max-width: 1200px; }
-        .manifeste-still img { display: block; width: 100%; height: auto; }
-        @media (max-width: 767px) {
-          .manifeste-still { margin-top: 40px; }
-        }
         @media (max-width: 768px) {
           .manifeste-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
           .manifeste-grid h2.display { position: static !important; }
