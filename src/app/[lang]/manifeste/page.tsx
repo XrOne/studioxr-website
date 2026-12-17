@@ -108,9 +108,9 @@ export default async function ManifestePage({
       <section data-no-zoom style={{ color: "var(--air)" }}>
         <figure className="manifeste-hero-img">
           <picture>
-            <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v001.webp" type="image/webp" />
+            <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v002.webp" type="image/webp" />
             <img
-              src="/manifeste/manifeste-mai-68-super-8_v001.webp"
+              src="/manifeste/manifeste-mai-68-super-8_v002.webp"
               alt={t.imageAlt}
               width={1672}
               height={941}
