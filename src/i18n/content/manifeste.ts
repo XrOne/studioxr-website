@@ -54,7 +54,7 @@ export const MANIFESTE_COPY: Record<Locale, ManifesteCopy> = {
       l3: "ELLE ÉLARGIT",
       l4: "SON CHAMP.",
     },
-    imageAlt: "Reconstitution fictive, façon film Super 8 de Mai 68 : des manifestants brandissent des pancartes « Cinéma, pas Cinémia ! », « À bas l'IA ! », « L'IA ne fait pas le moine », « Hasta la vista, baby ! », « Si vous ne m'aimez pas… », « IA-t-il un réal pour sauver le monde ? », filmés par un opérateur caméra à l'épaule.",
+    imageAlt: "Reconstitution fictive, façon film Super 8 de Mai 68 : des manifestants brandissent des pancartes « Cinéma, pas Cinémia ! », « L'IA ne fait pas le moine », « Hasta la vista, baby ! », « Si vous ne m'aimez pas… », « IA-t-il un réal pour sauver le monde ? », et une banderole « Manifeste », filmés par un opérateur caméra à l'épaule.",
     believeA: "CE QUE NOUS",
     believeB: "CROYONS.",
     body: [
@@ -117,7 +117,7 @@ export const MANIFESTE_COPY: Record<Locale, ManifesteCopy> = {
       l3: "IT WIDENS",
       l4: "THE FRAME.",
     },
-    imageAlt: "Fictional reconstruction, in the style of a May 1968 Super 8 film: protesters hold up French placards reading “Cinema, not Cinémia!”, “Down with AI!”, “AI doesn't make the monk”, “Hasta la vista, baby!”, “If you don't love me…”, “Is there a director to save the world?”, filmed by a camera operator.",
+    imageAlt: "Fictional reconstruction, in the style of a May 1968 Super 8 film: protesters hold up French placards reading “Cinema, not Cinémia!”, “AI doesn't make the monk”, “Hasta la vista, baby!”, “If you don't love me…”, “Is there a director to save the world?”, and a “Manifeste” banner, filmed by a camera operator.",
     believeA: "WHAT WE",
     believeB: "BELIEVE.",
     body: [
@@ -188,7 +188,7 @@ export const MANIFESTE_COPY: Record<Locale, ManifesteCopy> = {
       l3: "AMPLÍA",
       l4: "SU CAMPO.",
     },
-    imageAlt: "Reconstrucción ficticia, al estilo de una película Super 8 de Mayo del 68: manifestantes con pancartas en francés «¡Cine, no Cinémia!», «¡Abajo la IA!», «La IA no hace al monje», «¡Hasta la vista, baby!», «Si no me quieren…», «¿Hay un director para salvar el mundo?», filmados por un operador de cámara.",
+    imageAlt: "Reconstrucción ficticia, al estilo de una película Super 8 de Mayo del 68: manifestantes con pancartas en francés «¡Cine, no Cinémia!», «La IA no hace al monje», «¡Hasta la vista, baby!», «Si no me quieren…», «¿Hay un director para salvar el mundo?», y una pancarta «Manifeste», filmados por un operador de cámara.",
     believeA: "LO QUE",
     believeB: "CREEMOS.",
     body: [
@@ -259,7 +259,7 @@ export const MANIFESTE_COPY: Record<Locale, ManifesteCopy> = {
       l3: "بل يوسّع",
       l4: "مجال رؤيته.",
     },
-    imageAlt: "إعادة تمثيل خيالية بأسلوب فيلم Super 8 من أحداث مايو 1968: متظاهرون يرفعون لافتات بالفرنسية «سينما، لا Cinémia!»، «يسقط الذكاء الاصطناعي!»، «الذكاء الاصطناعي لا يصنع الراهب»، «Hasta la vista, baby!»، «إن لم تحبّوني…»، «هل من مخرج لينقذ العالم؟»، يصوّرهم مصوّر بكاميرا.",
+    imageAlt: "إعادة تمثيل خيالية بأسلوب فيلم Super 8 من أحداث مايو 1968: متظاهرون يرفعون لافتات بالفرنسية «سينما، لا Cinémia!»، «الذكاء الاصطناعي لا يصنع الراهب»، «Hasta la vista, baby!»، «إن لم تحبّوني…»، «هل من مخرج لينقذ العالم؟»، ولافتة «Manifeste»، يصوّرهم مصوّر بكاميرا.",
     believeA: "ما",
     believeB: "نؤمن به.",
     body: [
