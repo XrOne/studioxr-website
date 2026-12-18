@@ -135,7 +135,7 @@ export default async function ManifestePage({
       {/* STATEMENT */}
       <section
         style={{
-          padding: "200px 0",
+          padding: "clamp(24px, 3vw, 44px) 0 clamp(56px, 8vw, 120px)",
           textAlign: "center",
           borderBlock: "1px solid var(--line-dark)",
         }}
@@ -375,10 +375,12 @@ export default async function ManifestePage({
       <style>{`
         .manifeste-hero-img { margin: 0; background: #000; }
         .manifeste-hero-img img { display: block; width: 100%; height: auto; max-height: calc(100vh - 72px); object-fit: contain; margin: 0 auto; }
-        .manifeste-hero-band { padding-top: 32px; padding-bottom: 24px; }
+        .manifeste-hero-band {
+          display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+          gap: 24px; padding-top: 12px; padding-bottom: 12px;
+        }
         .manifeste-baseline {
           display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
-          margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(248,251,252,0.18);
           font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,251,252,0.9);
         }
         .manifeste-baseline span:last-child { text-align: end; }
@@ -389,6 +391,9 @@ export default async function ManifestePage({
         }
         .manifeste-back:hover { background: var(--corail); color: var(--abysse); border-color: var(--corail); }
         @media (max-width: 768px) {
+          .manifeste-hero-band { grid-template-columns: 1fr; gap: 10px; }
+          .manifeste-back { justify-self: start; }
+          .manifeste-baseline { gap: 10px; }
           .manifeste-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
           .manifeste-grid h2.display { position: static !important; }
           .position-grid { grid-template-columns: 1fr !important; }
