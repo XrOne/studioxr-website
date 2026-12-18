@@ -103,9 +103,10 @@ export default async function ManifestePage({
       {/* HERO (17/12, Charly) : l'image Super 8 du manifeste remplace l'ancien
           fond. Affichée entière, sans recadrage ni texte posé dessus, pour
           qu'aucune pancarte ne soit masquée en bureau comme en mobile ; le
-          titre et le retour à l'accueil passent sous l'image.
+          titre est dans l'image ; seul le retour et la baseline sont visibles dessous.
           data-no-zoom : l'image ne s'agrandit pas au clic (MediaLightbox). */}
       <section data-no-zoom style={{ color: "var(--air)" }}>
+        <h1 className="sr-only">{t.h1}</h1>
         <figure className="manifeste-hero-img">
           <picture>
             <source media="(max-width: 767px)" srcSet="/manifeste/manifeste-mai-68-super-8-900_v002.webp" type="image/webp" />
@@ -123,7 +124,6 @@ export default async function ManifestePage({
           <Link href={localePath(locale, "/")} aria-label={t.homeAria} className="mono manifeste-back">
             {t.back}
           </Link>
-          <h1 className="display hero-title">{t.h1}</h1>
           <div className="manifeste-baseline mono">
             <span>{t.baselineLeft}</span>
             <span aria-hidden="true">↓</span>
@@ -376,10 +376,9 @@ export default async function ManifestePage({
         .manifeste-hero-img { margin: 0; background: #000; }
         .manifeste-hero-img img { display: block; width: 100%; height: auto; max-height: calc(100vh - 72px); object-fit: contain; margin: 0 auto; }
         .manifeste-hero-band { padding-top: 32px; padding-bottom: 24px; }
-        .hero-title { margin: 24px 0 32px; font-size: clamp(64px, 16vw, 240px); line-height: 0.85; letter-spacing: -0.02em; color: var(--air); }
         .manifeste-baseline {
           display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
-          padding-top: 16px; border-top: 1px solid rgba(248,251,252,0.18);
+          margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(248,251,252,0.18);
           font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,251,252,0.9);
         }
         .manifeste-baseline span:last-child { text-align: end; }
