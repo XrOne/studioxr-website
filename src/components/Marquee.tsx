@@ -13,25 +13,25 @@ const DEFAULT_ITEMS: Record<Locale, string[]> = {
     "Pionniers depuis 2014",
     "Du brief au pixel",
     "Production hybride",
-    "IA dirigée par les chefs de poste",
+    "IA dirigée par des équipes dédiées",
   ],
   en: [
     "Pioneers since 2014",
     "From brief to pixel",
     "Hybrid production",
-    "AI directed by heads of department",
+    "AI directed by dedicated teams",
   ],
   es: [
     "Pioneros desde 2014",
     "Del brief al píxel",
     "Producción híbrida",
-    "IA dirigida por los jefes de equipo",
+    "IA dirigida por equipos dedicados",
   ],
   ar: [
     "روّاد منذ 2014",
     "من الفكرة إلى البكسل",
     "إنتاج هجين",
-    "ذكاء اصطناعي يوجّهه رؤساء الأقسام",
+    "ذكاء اصطناعي تقوده فرق مخصّصة",
   ],
 };
 

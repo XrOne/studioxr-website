@@ -21,6 +21,7 @@ export const PROJECT_TYPES: BriefOption[] = [
   { value: "plateforme", label: "Série ou film plateforme (streaming, VOD)" },
   { value: "court-metrage", label: "Court métrage" },
   { value: "pub", label: "Pub / film de marque" },
+  { value: "workflow", label: "Workflow IA pour vos équipes" },
   { value: "autre", label: "Autre" },
 ];
 
@@ -55,6 +56,7 @@ export const LIMITS = {
   email: 254,
   phone: 40,
   message: 3000,
+  about: 1000,
 } as const;
 
 export interface BriefInput {
@@ -63,6 +65,8 @@ export interface BriefInput {
   deadline: string;
   budget: string;
   message: string;
+  /** « Parlez-nous de vous » : facultatif (rôle, société, projets). */
+  about: string;
   name: string;
   company: string;
   email: string;
@@ -144,6 +148,7 @@ export function validateBrief(
     deadline: str(r.deadline),
     budget: str(r.budget),
     message: str(r.message),
+    about: str(r.about),
     name: str(r.name),
     company: str(r.company),
     email: str(r.email).toLowerCase(),
@@ -177,6 +182,8 @@ export function validateBrief(
   if (data.phone.length > LIMITS.phone) errors.phone = m.phoneTooLong;
   if (data.message.length > LIMITS.message)
     errors.message = m.messageTooLong(LIMITS.message);
+  if (data.about.length > LIMITS.about)
+    errors.about = m.messageTooLong(LIMITS.about);
 
   if (!data.consent)
     errors.consent = m.consent;
@@ -203,5 +210,8 @@ export function formatBriefText(b: BriefInput): string {
     ``,
     `Message :`,
     b.message || "—",
+    ``,
+    `À propos :`,
+    b.about || "—",
   ].join("\n");
 }

@@ -102,7 +102,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     beforeLabel: "DÉCOR BRUT",
     afterLabel: "PROJECTION IA",
     caption:
-      "↳ glissez le séparateur · placeholder · Declics 2 (production Inevitable)",
+      "glissez le séparateur · placeholder · Declics 2 (production Inevitable)",
   },
   {
     _id: "cap-2",
@@ -114,7 +114,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "EXTRAIT SCRIPT",
     afterLabel: "STORYBOARD GÉNÉRÉ",
-    caption: "↳ glissez · découpage technique illustré (pipeline Cinemia)",
+    caption: "glissez · découpage technique illustré (pipeline Cinemia)",
   },
   {
     _id: "cap-3",
@@ -126,7 +126,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "STORYBOARD",
     afterLabel: "ANIMATIC",
-    caption: "↳ glissez · animatic généré (référence Cinemia)",
+    caption: "glissez · animatic généré (référence Cinemia)",
   },
   {
     _id: "cap-4",
@@ -138,7 +138,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "8 BITS LDR",
     afterLabel: "32 BITS HDR",
-    caption: "↳ glissez · pipeline HDR XR-ONE (référence interne)",
+    caption: "glissez · pipeline HDR XR-ONE (référence interne)",
   },
   {
     _id: "cap-5",
@@ -151,7 +151,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "PLAN SOURCE",
     afterLabel: "AMBIANCE RELIGHT",
-    caption: "↳ glissez · relight météo IA — décor extérieur",
+    caption: "glissez · relight météo IA — décor extérieur",
   },
   {
     _id: "cap-6",
@@ -164,7 +164,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "RÉFÉRENCES PERSO",
     afterLabel: "SÉQUENCE COHÉRENTE",
-    caption: "↳ glissez · cohérence personnages — séquence multi-plans",
+    caption: "glissez · cohérence personnages — séquence multi-plans",
   },
   {
     _id: "cap-7",
@@ -176,7 +176,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "RUSH BRUT",
     afterLabel: "PLAN IA INTÉGRÉ",
-    caption: "↳ glissez · plan complémentaire IA (projet client, NDA)",
+    caption: "glissez · plan complémentaire IA (projet client, NDA)",
   },
   {
     _id: "cap-8",
@@ -188,7 +188,7 @@ export const FALLBACK_CAPACITIES: CapacityFallback[] = [
     mode: "comparator",
     beforeLabel: "RÉFÉRENCES BRUTES",
     afterLabel: "PLANCHE STYLISÉE",
-    caption: "↳ glissez · moodboard IA (pipeline Jenial)",
+    caption: "glissez · moodboard IA (pipeline Jenial)",
   },
 ];
 

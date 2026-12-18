@@ -6,22 +6,22 @@ const COPY: Record<Locale, {
   send: string; book: string; call: string; subject: string;
 }> = {
   fr: {
-    eyebrow: "↳ ON COMMENCE QUAND ?", l1: "UN PROJET ?", l2: "UN ", em: "BRIEF.",
+    eyebrow: "ON COMMENCE QUAND ?", l1: "UN PROJET ?", l2: "UN ", em: "BRIEF.",
     body: "Décrivez votre projet en 2 minutes, ou réservez 30 minutes pour cadrer ensemble. Sans engagement. On vous dit ce qu'on peut faire — et ce qu'on refuse.",
     send: "Envoyer mon brief", book: "Réserver 30 min", call: "Demander un appel", subject: "Demande de rendez-vous",
   },
   en: {
-    eyebrow: "↳ WHEN DO WE START?", l1: "A PROJECT?", l2: "A ", em: "BRIEF.",
+    eyebrow: "WHEN DO WE START?", l1: "A PROJECT?", l2: "A ", em: "BRIEF.",
     body: "Describe your project in 2 minutes, or book 30 minutes to scope it together. No commitment. We'll tell you what we can do — and what we'd turn down.",
     send: "Send my brief", book: "Book 30 min", call: "Request a call", subject: "Meeting request",
   },
   es: {
-    eyebrow: "↳ ¿CUÁNDO EMPEZAMOS?", l1: "¿UN PROYECTO?", l2: "UN ", em: "BRIEF.",
+    eyebrow: "¿CUÁNDO EMPEZAMOS?", l1: "¿UN PROYECTO?", l2: "UN ", em: "BRIEF.",
     body: "Describa su proyecto en 2 minutos, o reserve 30 minutos para definirlo juntos. Sin compromiso. Le diremos lo que podemos hacer — y lo que no haríamos.",
     send: "Enviar mi brief", book: "Reservar 30 min", call: "Pedir una llamada", subject: "Solicitud de reunión",
   },
   ar: {
-    eyebrow: "↳ متى نبدأ؟", l1: "لديكم مشروع؟", l2: "أرسلوا ", em: "الموجز.",
+    eyebrow: "متى نبدأ؟", l1: "لديكم مشروع؟", l2: "أرسلوا ", em: "الموجز.",
     body: "صِفوا مشروعكم في دقيقتين، أو احجزوا 30 دقيقة لتحديد إطاره معًا. دون أي التزام. نقول لكم ما يمكننا فعله، وما نرفضه.",
     send: "إرسال الموجز", book: "حجز 30 دقيقة", call: "طلب مكالمة", subject: "طلب موعد",
   },

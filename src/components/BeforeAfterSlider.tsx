@@ -15,7 +15,7 @@ export default function BeforeAfterSlider({
   afterImage,
   beforeLabel = "DÉCOR BRUT",
   afterLabel = "DÉCOR SCÉNARISÉ",
-  caption = "↳ glissez le séparateur · placeholder · Declics 2 (production Inevitable)",
+  caption = "glissez le séparateur · placeholder · Declics 2 (production Inevitable)",
 }: BeforeAfterSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(50);

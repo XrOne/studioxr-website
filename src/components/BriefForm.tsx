@@ -27,6 +27,7 @@ const EMPTY = {
   deadline: "",
   budget: "",
   message: "",
+  about: "",
   name: "",
   company: "",
   email: "",
@@ -104,6 +105,18 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
   const [serverError, setServerError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+
+  // « Parler de votre workflow » (accueil) arrive avec ?sujet=workflow :
+  // on coche Workflow dès la question 1 et dans les besoins, la question 2
+  // reste modifiable.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("sujet") !== "workflow") return;
+    setForm((f) => ({
+      ...f,
+      projectType: f.projectType || "workflow",
+      needs: f.needs.includes("workflow-ia") ? f.needs : [...f.needs, "workflow-ia"],
+    }));
+  }, []);
 
   // Après envoi : ramener la confirmation dans le viewport et y placer le focus
   useEffect(() => {
@@ -320,6 +333,27 @@ export default function BriefForm({ contactEmail, bookingUrl }: BriefFormProps) 
               )}
             </div>
           ))}
+        </div>
+        <div className="brief-field">
+          <label htmlFor="brief-about" className="brief-label">
+            {t.about}
+            <span className="brief-optional">{t.optional}</span>
+          </label>
+          <span className="brief-hint">{t.aboutHint}</span>
+          <textarea
+            id="brief-about"
+            rows={3}
+            maxLength={LIMITS.about}
+            value={form.about}
+            onChange={(e) => set("about", e.target.value)}
+            aria-invalid={!!errors.about}
+            aria-describedby={errors.about ? "about-error" : undefined}
+          />
+          {errors.about && (
+            <p id="about-error" className="brief-error" role="alert">
+              {errors.about}
+            </p>
+          )}
         </div>
       </fieldset>
 

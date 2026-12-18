@@ -34,7 +34,7 @@ export default function CGUPage() {
         <section style={{ padding: "120px 0 96px" }}>
           <div className="container-x" style={{ maxWidth: 760 }}>
             <span className="mono" style={{ color: "var(--lagon-text)" }}>
-              <span aria-hidden="true">↳ </span>CGU
+              <span aria-hidden="true"></span>CGU
             </span>
             <h1
               className="display"

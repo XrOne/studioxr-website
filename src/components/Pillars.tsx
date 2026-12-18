@@ -66,15 +66,10 @@ export default function Pillars({ locale = "fr" }: { locale?: Locale }) {
     loop: b.loop,
   }));
   return (
-    <section style={{ padding: "120px 0", background: "#fff" }}>
+    // Allégé (17/12) : les trois verbes sont déjà le titre de chaque carte,
+    // on ne les répète plus en gros titre ni en puces.
+    <section aria-label={t.title.join(" ")} style={{ padding: "96px 0", background: "#fff" }}>
       <div className="container-x">
-        <h2 className="display section-title">
-          {t.title[0]}
-          <br />
-          {t.title[1]}
-          <br />
-          {t.title[2]}
-        </h2>
 
         <div
           style={{
@@ -123,41 +118,12 @@ export default function Pillars({ locale = "fr" }: { locale?: Locale }) {
                 style={{
                   color: "var(--fg)",
                   fontSize: 17,
-                  marginBottom: 20,
+                  marginBottom: 0,
                   lineHeight: 1.5,
                 }}
               >
                 {p.benefit}
               </p>
-              <ul style={{ listStyle: "none", margin: 0 }}>
-                {p.bullets.map((b) => (
-                  <li
-                    key={b}
-                    style={{
-                      paddingBlock: 8,
-                      paddingInlineStart: 20,
-                      fontSize: 14.5,
-                      color: "var(--muted)",
-                      borderTop: "1px solid var(--line)",
-                      position: "relative",
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        insetInlineStart: 0,
-                        top: 8,
-                        color: "var(--corail)",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      +
-                    </span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
               </div>
             </a>
           ))}

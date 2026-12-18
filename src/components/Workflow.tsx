@@ -96,7 +96,7 @@ export default function Workflow({ locale = "fr" }: { locale?: Locale }) {
           <p className="workflow-sub">
             {t.sub}
           </p>
-          <Link href={localePath(locale, "/brief")} className="cta-btn cta-btn-lg">
+          <Link href={`${localePath(locale, "/brief")}?sujet=workflow`} className="cta-btn cta-btn-lg">
             {t.cta}
           </Link>
         </div>

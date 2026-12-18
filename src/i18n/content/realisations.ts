@@ -65,7 +65,7 @@ export interface RealisationsCopy {
 
 export const REALISATIONS_COPY: Record<Locale, RealisationsCopy> = {
   fr: {
-    kicker: "↳ Réalisations · du texte au plan",
+    kicker: "Réalisations · du texte au plan",
     title: "Des films,",
     titleEm: "pas des démos.",
     lede: "Trois projets réels. Chaque fiche montre le point de départ, le plan obtenu et les versions écartées.",
@@ -161,7 +161,7 @@ export const REALISATIONS_COPY: Record<Locale, RealisationsCopy> = {
     },
   },
   en: {
-    kicker: "↳ Our work · from page to shot",
+    kicker: "Our work · from page to shot",
     title: "Films,",
     titleEm: "not demos.",
     lede: "Three real projects. Each one shows the starting point, the final shot and the versions we discarded.",
@@ -257,7 +257,7 @@ export const REALISATIONS_COPY: Record<Locale, RealisationsCopy> = {
     },
   },
   es: {
-    kicker: "↳ Trabajos · del texto al plano",
+    kicker: "Trabajos · del texto al plano",
     title: "Películas,",
     titleEm: "no demos.",
     lede: "Tres proyectos reales. Cada ficha muestra el punto de partida, el plano obtenido y las versiones descartadas.",
@@ -353,7 +353,7 @@ export const REALISATIONS_COPY: Record<Locale, RealisationsCopy> = {
     },
   },
   ar: {
-    kicker: "↳ أعمالنا · من النص إلى اللقطة",
+    kicker: "أعمالنا · من النص إلى اللقطة",
     title: "أفلام،",
     titleEm: "لا عروض تجريبية.",
     lede: "ثلاثة مشاريع حقيقية. كل بطاقة تُظهر نقطة الانطلاق، واللقطة النهائية، والنسخ المستبعدة.",

@@ -46,7 +46,7 @@ const es: Dictionary = {
       "Pioneros desde 2014",
       "La IA no escribe la historia",
       "El relato sigue mandando",
-      "Más preciso. Más humano.",
+      "Más rápido. Más preciso. Más humano.",
     ],
   },
   parcours: {
