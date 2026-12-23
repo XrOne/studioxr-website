@@ -22,7 +22,6 @@ const ROUTES: Entry[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   // Une entrée par page et par langue publiée, chacune avec ses hreflang.
   return ROUTES.flatMap(({ path, changeFrequency, priority }) => {
     const alternates = languageAlternates(path);
@@ -33,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : undefined;
     return PUBLISHED_LOCALES.map((locale) => ({
       url: absoluteUrl(localePath(locale, path)),
-      lastModified: now,
       changeFrequency,
       priority,
       ...(languages ? { alternates: { languages } } : {}),

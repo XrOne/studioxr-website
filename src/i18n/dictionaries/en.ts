@@ -2,9 +2,9 @@ import type { Dictionary } from "./fr";
 
 const en: Dictionary = {
   seo: {
-    title: "Jenial — From script to pixel.",
+    title: "Jenial — AI production studio for film and TV",
     description:
-      "GenAI film studio. AI workflows for pre-production, the shoot and post. Eleven years directing the tools. From script to pixel, the vision stays human.",
+      "Jenial works with film and TV crews from previsualization through production and post. Share a script or a sequence to discuss your project with our team.",
   },
   a11y: {
     skipToContent: "Skip to content",

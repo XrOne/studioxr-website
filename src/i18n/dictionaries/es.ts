@@ -3,9 +3,9 @@ import type { Dictionary } from "./fr";
 // Español neutro (España + Latinoamérica) : « rodaje », « posproducción ».
 const es: Dictionary = {
   seo: {
-    title: "Jenial — Del guion al píxel.",
+    title: "Jenial — Estudio de IA para cine y series",
     description:
-      "Estudio de GenAI para cine. Flujos de trabajo con IA para la preproducción, el rodaje y la posproducción. Once años dirigiendo las herramientas. Del guion al píxel, la visión sigue siendo humana.",
+      "Jenial acompaña a equipos de cine y series desde la previsualización hasta la posproducción. Comparte un guion o una secuencia para hablar de tu proyecto.",
   },
   a11y: {
     skipToContent: "Ir al contenido",
