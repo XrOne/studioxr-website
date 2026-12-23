@@ -139,15 +139,15 @@ export function organizationJsonLd({
 }: OrganizationJsonLdInput = {}) {
   const orgId = `${SITE_URL}/#organization`;
   const services = [
-    "Moodboards et direction artistique",
-    "Storyboards automatisés",
-    "Animatics et prévisualisation",
-    "Décors avant / après",
-    "Plans vidéo générés par IA",
-    "Cohérence personnages",
-    "Lumière et météo",
-    "Uprez HDR 8 vers 32 bits",
-  ];
+    ["Moodboards et direction artistique", "prepa-prod"],
+    ["Storyboards automatisés", "prepa-prod"],
+    ["Animatics et prévisualisation", "prepa-prod"],
+    ["Décors avant / après", "post-prod"],
+    ["Plans vidéo générés par IA", "post-prod"],
+    ["Cohérence personnages", "post-prod"],
+    ["Lumière et météo", "tournage"],
+    ["Uprez HDR 8 vers 32 bits", "post-prod"],
+  ] as const;
 
   return {
     "@context": "https://schema.org",
@@ -183,11 +183,13 @@ export function organizationJsonLd({
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services Jenial",
-          itemListElement: services.map((name) => ({
+          itemListElement: services.map(([name, stage]) => ({
             "@type": "Offer",
+            url: absoluteUrl("/brief"),
             itemOffered: {
               "@type": "Service",
               name,
+              url: absoluteUrl(`/parcours/${stage}`),
               provider: { "@id": orgId },
             },
           })),
@@ -198,7 +200,7 @@ export function organizationJsonLd({
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_NAME,
-        inLanguage: "fr-FR",
+        inLanguage: PUBLISHED_LOCALES.map((locale) => LOCALE_INFO[locale].hreflang),
         publisher: { "@id": orgId },
       },
     ],
