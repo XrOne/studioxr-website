@@ -21,10 +21,10 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Jenial";
 
-export const DEFAULT_TITLE = "Jenial — Du script au pixel.";
+export const DEFAULT_TITLE = "Jenial — Studio IA pour le cinéma et les séries";
 
 export const DEFAULT_DESCRIPTION =
-  "Studio GenAI cinéma. Workflows IA pour la prépa, le tournage et la post-prod. Onze ans à diriger les outils. Du script au pixel, la vision reste humaine.";
+  "Jenial accompagne les productions de films et de séries, de la prévisualisation à la postproduction. Présentez votre scénario ou une séquence à notre équipe.";
 
 export const DEFAULT_CONTACT_EMAIL = "contact@jenial.fr";
 

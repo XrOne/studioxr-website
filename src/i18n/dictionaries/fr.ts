@@ -8,9 +8,9 @@
  */
 const fr = {
   seo: {
-    title: "Jenial — Du script au pixel.",
+    title: "Jenial — Studio IA pour le cinéma et les séries",
     description:
-      "Studio GenAI cinéma. Workflows IA pour la prépa, le tournage et la post-prod. Onze ans à diriger les outils. Du script au pixel, la vision reste humaine.",
+      "Jenial accompagne les productions de films et de séries, de la prévisualisation à la postproduction. Présentez votre scénario ou une séquence à notre équipe.",
   },
   a11y: {
     skipToContent: "Aller au contenu",
