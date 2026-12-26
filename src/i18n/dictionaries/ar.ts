@@ -38,6 +38,7 @@ const ar: Dictionary = {
     studio: "الاستوديو",
     manifeste: "البيان",
     heritage: "إرث XR-ONE",
+    rights: "الحقوق والضمانات",
     products: "المنتجات",
     pionniers: "الروّاد (بحث وتطوير XR)",
     contact: "تواصل معنا",

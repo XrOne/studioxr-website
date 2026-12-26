@@ -34,6 +34,7 @@ const en: Dictionary = {
     studio: "Studio",
     manifeste: "Manifesto",
     heritage: "XR-ONE heritage",
+    rights: "Rights and guarantees",
     products: "Products",
     pionniers: "Pioneers (XR R&D)",
     contact: "Contact",
