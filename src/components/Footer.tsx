@@ -84,6 +84,13 @@ export default function Footer({
             >
               {t.heritage}
             </Link>
+            <Link
+              href={lp("/droits")}
+              className="footer-link"
+              style={footerLinkStyle}
+            >
+              {t.rights}
+            </Link>
           </div>
           <div>
             <h5

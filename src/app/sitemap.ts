@@ -13,6 +13,7 @@ const ROUTES: Entry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/brief", changeFrequency: "monthly", priority: 0.9 },
   { path: "/manifeste", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/droits", changeFrequency: "monthly", priority: 0.7 },
   { path: "/parcours/prepa-prod", changeFrequency: "monthly", priority: 0.8 },
   { path: "/parcours/tournage", changeFrequency: "monthly", priority: 0.8 },
   { path: "/parcours/post-prod", changeFrequency: "monthly", priority: 0.8 },

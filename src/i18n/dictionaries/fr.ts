@@ -40,6 +40,7 @@ const fr = {
     studio: "Studio",
     manifeste: "Manifeste",
     heritage: "Héritage XR-ONE",
+    rights: "Droits et garanties",
     products: "Produits",
     pionniers: "Pionniers (R&D XR)",
     contact: "Contact",
