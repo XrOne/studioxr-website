@@ -21,7 +21,7 @@ export const settings = defineType({
       name: "contactEmail",
       title: "Email de contact",
       type: "string",
-      initialValue: "contact@jenial.fr",
+      initialValue: "contact@jenial.app",
     }),
     defineField({
       name: "calendlyUrl",

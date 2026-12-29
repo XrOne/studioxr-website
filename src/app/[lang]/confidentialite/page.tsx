@@ -62,8 +62,8 @@ export default function ConfidentialitePage() {
               <p>
                 XR-ONE SAS — RCS Paris 881&nbsp;808&nbsp;828 — joignable à
                 l&apos;adresse{" "}
-                <a href="mailto:contact@jenial.fr" style={linkStyle}>
-                  contact@jenial.fr
+                <a href="mailto:contact@jenial.app" style={linkStyle}>
+                  contact@jenial.app
                 </a>
                 . Pour les coordonnées complètes, voir les{" "}
                 <Link href="/mentions-legales" style={linkStyle}>
@@ -136,8 +136,8 @@ export default function ConfidentialitePage() {
                 d&apos;accès, de rectification, d&apos;effacement,
                 d&apos;opposition, de limitation et de portabilité de vos
                 données. Pour les exercer, écrivez à{" "}
-                <a href="mailto:contact@jenial.fr" style={linkStyle}>
-                  contact@jenial.fr
+                <a href="mailto:contact@jenial.app" style={linkStyle}>
+                  contact@jenial.app
                 </a>
                 .
               </p>
@@ -158,7 +158,7 @@ export default function ConfidentialitePage() {
                 .
               </p>
 
-              <p style={updatedStyle}>Dernière mise à jour : mai 2026.</p>
+              <p style={updatedStyle}>Dernière mise à jour : décembre 2026.</p>
             </div>
           </div>
         </section>

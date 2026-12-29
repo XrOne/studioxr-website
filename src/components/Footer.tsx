@@ -12,7 +12,7 @@ interface FooterProps {
 }
 
 export default function Footer({
-  contactEmail = "contact@jenial.fr",
+  contactEmail = "contact@jenial.app",
   linkedinUrl,
   calendlyUrl,
 }: FooterProps) {

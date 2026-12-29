@@ -119,13 +119,13 @@ export default function CGUPage() {
               <h2 style={h2Style}>8. Contact</h2>
               <p>
                 Pour toute question relative aux présentes conditions :{" "}
-                <a href="mailto:contact@jenial.fr" style={linkStyle}>
-                  contact@jenial.fr
+                <a href="mailto:contact@jenial.app" style={linkStyle}>
+                  contact@jenial.app
                 </a>
                 .
               </p>
 
-              <p style={updatedStyle}>Dernière mise à jour : mai 2026.</p>
+              <p style={updatedStyle}>Dernière mise à jour : décembre 2026.</p>
             </div>
           </div>
         </section>

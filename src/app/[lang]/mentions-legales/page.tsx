@@ -57,10 +57,11 @@ export default function MentionsLegalesPage() {
                 30&nbsp;500&nbsp;€, exploitant la marque{" "}
                 <strong>Studio Jenial</strong>.
                 <br />
-                Siège social : 11 rue de Lourmel, 75015 Paris, France.
+                Siège social : Bureau 326, 59 rue de Ponthieu, 75008 Paris,
+                France.
                 <br />
                 RCS Paris 881&nbsp;808&nbsp;828. SIRET (siège) :
-                881&nbsp;808&nbsp;828&nbsp;00019.
+                881&nbsp;808&nbsp;828&nbsp;00027.
                 <br />
                 N°&nbsp;TVA intracommunautaire : FR10881808828.
                 <br />
@@ -71,8 +72,8 @@ export default function MentionsLegalesPage() {
               <h2 style={h2Style}>Contact</h2>
               <p>
                 Email :{" "}
-                <a href="mailto:contact@jenial.fr" style={linkStyle}>
-                  contact@jenial.fr
+                <a href="mailto:contact@jenial.app" style={linkStyle}>
+                  contact@jenial.app
                 </a>
               </p>
 
@@ -113,7 +114,7 @@ export default function MentionsLegalesPage() {
                 .
               </p>
 
-              <p style={updatedStyle}>Dernière mise à jour : mai 2026.</p>
+              <p style={updatedStyle}>Dernière mise à jour : décembre 2026.</p>
             </div>
           </div>
         </section>
