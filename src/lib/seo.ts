@@ -26,7 +26,7 @@ export const DEFAULT_TITLE = "Jenial — Du script au pixel.";
 export const DEFAULT_DESCRIPTION =
   "Studio GenAI cinéma. Workflows IA pour la prépa, le tournage et la post-prod. Onze ans à diriger les outils. Du script au pixel, la vision reste humaine.";
 
-export const DEFAULT_CONTACT_EMAIL = "contact@jenial.fr";
+export const DEFAULT_CONTACT_EMAIL = "contact@jenial.app";
 
 /**
  * Vignette de partage : src/app/opengraph-image.jpg (logo à la loutre,
@@ -166,8 +166,8 @@ export function organizationJsonLd({
         foundingDate: "2014",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "11 rue de Lourmel",
-          postalCode: "75015",
+          streetAddress: "Bureau 326, 59 rue de Ponthieu",
+          postalCode: "75008",
           addressLocality: "Paris",
           addressCountry: "FR",
         },

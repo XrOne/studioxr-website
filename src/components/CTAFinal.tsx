@@ -36,7 +36,7 @@ interface CTAFinalProps {
 }
 
 export default function CTAFinal({
-  contactEmail = "contact@jenial.fr",
+  contactEmail = "contact@jenial.app",
   bookingUrl,
   variant = "light",
   locale = "fr",

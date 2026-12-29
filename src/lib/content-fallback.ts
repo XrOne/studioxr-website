@@ -339,6 +339,6 @@ export const FALLBACK_ENGAGEMENTS: EngagementFallback[] = [
 export const FALLBACK_SETTINGS: SettingsFallback = {
   siteTitle: "Jenial",
   tagline: "Du script au pixel.",
-  contactEmail: "contact@jenial.fr",
+  contactEmail: "contact@jenial.app",
   engagements: FALLBACK_ENGAGEMENTS,
 };

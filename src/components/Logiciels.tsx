@@ -365,7 +365,7 @@ export default function Logiciels({ locale = "fr" }: { locale?: Locale }) {
             </a>
             {/* TODO[forme-supabase] : remplacer par /api/lead-cinemia */}
             <a
-              href={`mailto:contact@jenial.fr?subject=${encodeURIComponent(t.demoSubject)}`}
+              href={`mailto:contact@jenial.app?subject=${encodeURIComponent(t.demoSubject)}`}
               style={{
                 color: "var(--anse)",
                 fontFamily:

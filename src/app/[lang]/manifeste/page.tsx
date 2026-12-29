@@ -92,7 +92,7 @@ export default async function ManifestePage({
         }))
       : FALLBACK_ENGAGEMENTS;
 
-  const contactEmail = settings?.contactEmail || "contact@jenial.fr";
+  const contactEmail = settings?.contactEmail || "contact@jenial.app";
 
   const manifestoVideo = settings?.manifestoVideo;
   const manifestoEnabled = manifestoVideo?.isEnabled === true;
